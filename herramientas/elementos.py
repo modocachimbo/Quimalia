@@ -8,6 +8,13 @@ F = {'Alkali metals': 0, 'Alkaline earth metals': 1, 'Transition metals': 2, 'Po
 OX = {'O': [-1, -2], 'Cr': [2, 3, 6], 'Mn': [2, 3, 4, 6, 7], 'Ni': [2, 3], 'Cu': [1, 2], 'Au': [1, 3], 'Re': [4, 7], 'Os': [4, 8], 'Kr': [], 'Sn': [2, 4], 'Ge': [2, 4], 'No': [2, 3]}
 AN = {'Nd': 1885, 'Nh': 2004}
 PT = {'S': (388.36, 717.76), 'Se': (493.95, 958.15), 'Sn': (505.08, 2859.15), 'C': (None, None), 'As': (None, None)}
+# Afinidad electrónica (kJ/mol): 0 si no forma un anión estable; null donde el valor es dudoso (lantánidos, actínidos y período 7)
+AF = {'At': 233.1, 'Po': 136, 'Hf': 17.2, 'Re': 5.8, 'Tl': 30.9, 'Ti': 7.3}
+def afin(e):
+    z = e.atomic_number
+    if z >= 87 or 57 <= z <= 71: return None
+    v = AF.get(e.symbol, (e.electron_affinity or 0) * 96.485)
+    return round(max(v, 0), 1)
 sup = []
 def r(v, d): return None if v is None else round(float(v), d)
 for z in range(1, 119):
@@ -22,6 +29,6 @@ for z in range(1, 119):
     iso = [[i.mass_number, round(i.abundance, 4)] for i in e.isotopes if i.abundance]
     m = e.atomic_weight
     masa = str(round(m)) if e.is_radioactive and not iso else {'H': '1.008'}.get(s, repr(m))
-    sup.append([N[z-1], masa, ox, r(e.en_pauling, 2), re.sub(r'(\d[spdf])(\d*)(?= |$)', lambda t: t[1] + '^' + (t[2] or '1'), e.econf), [sh[k] for k in sorted(sh)], c(pt[0]), c(pt[1]), float('%.4g' % e.density) if z < 100 and e.density else None, r(e.ionenergies.get(1), 2), AN.get(s, e.discovery_year), fam, int(bool(e.is_radioactive)), iso, round(e.covalent_radius_pyykko)])
-out = '// Generado por herramientas/elementos.py. Datos: librería mendeleev 1.4.0 (licencia MIT). No editar a mano.\n// nombre, masa, estados de oxidación, electronegatividad, configuración, capas, fusión °C, ebullición °C, densidad g/cm³, ionización eV, año, familia, radiactivo, isótopos [A, %], radio covalente pm\nconst ELEM = [\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in sup) + '\n];\n'
+    sup.append([N[z-1], masa, ox, r(e.en_pauling, 2), re.sub(r'(\d[spdf])(\d*)(?= |$)', lambda t: t[1] + '^' + (t[2] or '1'), e.econf), [sh[k] for k in sorted(sh)], c(pt[0]), c(pt[1]), float('%.4g' % e.density) if z < 100 and e.density else None, r(e.ionenergies.get(1), 2), AN.get(s, e.discovery_year), fam, int(bool(e.is_radioactive)), iso, round(e.covalent_radius_pyykko), afin(e)])
+out = '// Generado por herramientas/elementos.py. Datos: librería mendeleev 1.4.0 (licencia MIT). No editar a mano.\n// nombre, masa, estados de oxidación, electronegatividad, configuración, capas, fusión °C, ebullición °C, densidad g/cm³, ionización eV, año, familia, radiactivo, isótopos [A, %], radio covalente pm, afinidad electrónica kJ/mol\nconst ELEM = [\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in sup) + '\n];\n'
 open(sys.argv[1], 'w').write(out)
