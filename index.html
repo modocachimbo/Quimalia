@@ -219,6 +219,15 @@ body{background:var(--mesa)}
 .ebot{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}.ebot b{display:inline-block;min-width:24px}#dlg.ancho2,#dlg.etq{width:min(540px,94vw)}#dlg h3{margin:12px 0 4px}.tres{display:grid;grid-template-columns:1fr 1.300fr 1fr;gap:10px}
 .esim{display:flex;gap:4px;margin:8px 0}.esim button{min-width:36px;padding:4px}#ei{width:100%}#ep{height:58px}#el{display:flex;flex-wrap:wrap;gap:5px;max-height:150px;overflow:auto;margin:10px 0;align-content:start}#el button{padding:4px 9px}#el .mia{border-color:var(--ac)}#el sub,#el sup{font-size:.75em;line-height:0}
 @media(max-width:860px){.tira .conv{flex:0 0 48px}.tira .conv button{height:44px;min-height:44px}#volante>button,.gels button{height:44px}.ebot{grid-template-columns:1fr 1fr}.esim button,#el button{min-height:44px;min-width:44px}}
+
+/* modo Dibujo */
+body.dib #atomos,body.dib #grupos,body:not(.dib) #dibs,body.nodo .mg,body:not(.nodo) .mn{display:none!important}#dibs{border-right:1px solid var(--lin)}#dibs button{min-height:24px}#dibs .ii{width:24px;height:24px}
+body.dib main{grid-template-columns:40px minmax(0,1fr) 300px}body.dib.sinpanel main{grid-template-columns:40px minmax(0,1fr)}#barra2 .conv2{position:relative;padding-right:9px}.conv2 b{position:absolute;right:2px;bottom:3px;border:solid transparent;border-width:0 0 6px 6px;border-bottom-color:#7a80a8}
+#volante.garc{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
+#volante.est{min-width:0}#volante.est h4{margin:4px 6px 0;font-size:12px;color:var(--sua);font-weight:600}#volante.e-ds>button,#volante.e-lw>button{grid-template-columns:80px 1fr}#volante .fila{display:flex;gap:2px}#volante .fila button{padding:2px;height:34px;min-width:34px;border-color:transparent;background:none;display:grid;place-items:center;border-radius:6px}#volante .fila button:hover{background:var(--hov)}#volante .fila button.on{background:#e4e6ff;border-color:var(--ac)}
+#volante .col{display:grid;grid-template-columns:repeat(7,34px)}#volante .col span{width:24px;height:24px;border-radius:5px;border:1px solid #0f172a40}#volante .sinr{background:linear-gradient(to top right,#fff 47%,#cf1f38 47% 53%,#fff 53%)}.otroc{display:flex;align-items:center;justify-content:space-between;padding:6px;font-size:13px}.otroc input,.campo input[type=color]{width:56px;height:30px;padding:2px}
+#tg{display:grid;gap:4px;max-height:38dvh;overflow:auto;padding:2px}#tg input{min-width:0;width:100%;padding:4px 6px}#ck button{font-size:17px;min-height:38px}
+@media(max-width:860px){body.dib main,body.dib.sinpanel main{grid-template-columns:minmax(0,1fr)}#dibs{border:0!important}#dibs button{min-height:44px}#volante .fila button{min-width:44px;height:44px}#volante .col{grid-template-columns:repeat(7,44px)}#tg input,#ck button{min-height:44px}.otroc input{height:44px}#volante.garc>button em{font-size:12px}}
 </style></head><body>
 <header id="top">
   <button class="marca" data-cmd="acerca" title="Acerca de Quimalia"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjY1IDEzMSAxMDgxIDI4NiIgcm9sZT0iaW1nIj48dGl0bGU+UXVpbWFsaWE8L3RpdGxlPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0IDEzMCkgc2NhbGUoLjI1KSI+PGcgZmlsbD0iIzEwMTQ5YyI+PHBhdGggZD0iTTk4OS43IDM4NC45TDk4OS43IDM1OC41QTg4IDg4IDAgMCAwIDk0NS43IDI4Mi4zTDU2Mi4wIDYwLjhBODggODggMCAwIDAgNDc0LjAgNjAuOEw5MC4zIDI4Mi4zQTg4IDg4IDAgMCAwIDQ2LjMgMzU4LjVMNDYuMyA4MDEuNUE4OCA4OCAwIDAgMCA5MC4zIDg3Ny43TDQ3NC4wIDEwOTkuMkE4OCA4OCAwIDAgMCA1NjIuMCAxMDk5LjJMOTQ1LjcgODc3LjdBODggODggMCAwIDAgOTg5LjcgODAxLjVMOTg5LjcgNjkwLjdMOTAwLjMgNzg1LjBMOTAwLjMgNzg1LjdBMjYgMjYgMCAwIDEgODg3LjMgODA4LjJMNTMxLjAgMTAxMy45QTI2IDI2IDAgMCAxIDUwNS4wIDEwMTMuOUwxNDguNyA4MDguMkEyNiAyNiAwIDAgMSAxMzUuNyA3ODUuN0wxMzUuNyAzNzQuM0EyNiAyNiAwIDAgMSAxNDguNyAzNTEuOEw1MDUuMCAxNDYuMUEyNiAyNiAwIDAgMSA1MzEuMCAxNDYuMUw4ODcuMyAzNTEuOEEyNiAyNiAwIDAgMSA5MDAuMyAzNzQuM0w5MDAuMyA0NzQuM1oiLz48cGF0aCBkPSJNNTE4LjIgMjcyLjhBMjcuNSAyNy41IDAgMCAxIDU0NS44IDIyNS4yTDgxMC44IDM3OS4yQTI3LjUgMjcuNSAwIDAgMSA3ODMuMiA0MjYuOFpNMjAwLjUgNDM4LjBBMjcuNSAyNy41IDAgMCAxIDI1NS41IDQzOC4wTDI1NS41IDczMS4wQTI3LjUgMjcuNSAwIDAgMSAyMDAuNSA3MzEuMFpNNTQ1LjggOTM0LjhBMjcuNSAyNy41IDAgMCAxIDUxOC4yIDg4Ny4yTDY3My4yIDc5Ny4xQTQyIDQyIDAgMCAwIDY3NC45IDg1OS44WiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwOC40MCAtNzUuMzIpIHNjYWxlKDAuODYpIj48cGF0aCBkPSJNOTQwIDU0OUw5NjQgNTI2QTkxIDkxIDAgMCAxIDEwOTIgNjU0TDEwNjcgNjc4WiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTkxMiA1NzZMMTA0OCA2OThMNzkwIDk3MEw1ODIgMTA2MlE1NjAgMTA2OSA1NTYgMTA0Nkw2MzYgODQzWk03MDggODE0TDYyNiA5NTVRNjU0IDk2NiA2NjIgOTkxTDc3NSA5NDBMODA2IDkwN1oiLz48L2c+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTM4IC01OCkgc2NhbGUoMS4zKSI+PHBhdGggZmlsbD0iIzEwMTQ5YyIgZD0iTTQ4Mi4yOCAzMDYuNzJBNTguOCA1OC40IDAgMSAxIDUwNS40OCAyODguNzJMNDg4LjI4IDI3MC41MkEzMyAzNC42IDAgMSAwIDQ2NC42IDI4Ny45NlpNNTI4LjggMjI1LjhINTQ3LjZRNTUwIDIyNS44IDU1MCAyMjguMlYyNzEuOEExMyAxMyAwIDAgMCA1NzYgMjcxLjhWMjI4LjJRNTc2IDIyNS44IDU3OC40IDIyNS44SDU5Ni44UTU5OS4yIDIyNS44IDU5OS4yIDIyOC4yVjI2OS40QTM2LjQgMzYuNCAwIDAgMSA1MjYuNCAyNjkuNFYyMjguMlE1MjYuNCAyMjUuOCA1MjguOCAyMjUuOFpNNjEwLjggMjI1LjhINjI5LjZRNjMyIDIyNS44IDYzMiAyMjguMlYzMDIuNlE2MzIgMzA1IDYyOS42IDMwNUg2MTAuOFE2MDguNCAzMDUgNjA4LjQgMzAyLjZWMjI4LjJRNjA4LjQgMjI1LjggNjEwLjggMjI1LjhaTTYwNyAyMDQuNkExMy4yIDEzLjIgMCAxIDEgNjMzLjQgMjA0LjZBMTMuMiAxMy4yIDAgMSAxIDYwNyAyMDQuNlpNNjQzLjYgMzA1UTY0MS4yIDMwNSA2NDEuMiAzMDIuNlYyMzkuOEM2NDYgMjI5IDY1OS4yIDIyMi42IDY3NS4yIDIyMi42QzY4NS4yIDIyMi42IDY5My42IDIyNS44IDY5OS4yIDIzMS40QzcwNS42IDIyNS44IDcxNC40IDIyMyA3MjMuMiAyMjNDNzQ0LjQgMjIzIDc1Ny42IDIzNy40IDc1Ny42IDI1Ny44VjMwMi42UTc1Ny42IDMwNSA3NTUuMiAzMDVINzM2LjhRNzM0LjQgMzA1IDczNC40IDMwMi42VjI1NC42QTExLjYgMTEuNiAwIDAgMCA3MTEuMiAyNTQuNlYzMDIuNlE3MTEuMiAzMDUgNzA4LjggMzA1SDY5MFE2ODcuNiAzMDUgNjg3LjYgMzAyLjZWMjU0LjZBMTEuNiAxMS42IDAgMCAwIDY2NC40IDI1NC42VjMwMi42UTY2NC40IDMwNSA2NjIgMzA1Wk03NzIgMjMzLjRRNzcyIDIzMSA3NzQgMjI5LjhDNzgxLjIgMjI1IDc5MC40IDIyMi4yIDgwMC40IDIyMi4yQzgyMy4yIDIyMi4yIDgzNi40IDIzNSA4MzYuNCAyNTdWMzAyLjZRODM2LjQgMzA1IDgzNCAzMDVIODE3LjZRODE1LjIgMzA1IDgxNC44IDMwM0w4MTQgMzAwLjJDODA4LjQgMzAzLjggODAxLjYgMzA1LjggNzk0IDMwNS44Qzc3Ni40IDMwNS44IDc2NCAyOTUuNCA3NjQgMjc5LjhDNzY0IDI2My40IDc3Ni40IDI1My40IDc5My4yIDI1My40QzgwMC40IDI1My40IDgwNy4yIDI1NC42IDgxMy4yIDI1N1YyNTQuNkM4MTMuMiAyNDUuOCA4MDcuMiAyNDEgNzk3LjIgMjQxQzc5MCAyNDEgNzgzLjYgMjQyLjYgNzc2LjggMjQ1LjRRNzcyIDI0NyA3NzIgMjQyLjJaTTgxMy4yIDI3Mi4yQzgwOC44IDI3MC4yIDgwNC40IDI2OSA3OTkuNiAyNjlDNzkxLjIgMjY5IDc4NiAyNzMgNzg2IDI3OUM3ODYgMjg1IDc5MS4yIDI4OSA3OTkuMiAyODlDODA1LjIgMjg5IDgxMCAyODYuNiA4MTMuMiAyODNaTTg0Ny42IDE5NC42SDg2Ny4yUTg2OS42IDE5NC42IDg2OS42IDE5N1YzMDIuNlE4NjkuNiAzMDUgODY3LjIgMzA1SDg0Ny42UTg0NS4yIDMwNSA4NDUuMiAzMDIuNlYxOTdRODQ1LjIgMTk0LjYgODQ3LjYgMTk0LjZaTTg4My4yIDIyNS44SDkwMlE5MDQuNCAyMjUuOCA5MDQuNCAyMjguMlYzMDIuNlE5MDQuNCAzMDUgOTAyIDMwNUg4ODMuMlE4ODAuOCAzMDUgODgwLjggMzAyLjZWMjI4LjJRODgwLjggMjI1LjggODgzLjIgMjI1LjhaTTg3OS40IDIwNC42QTEzLjIgMTMuMiAwIDEgMSA5MDUuOCAyMDQuNkExMy4yIDEzLjIgMCAxIDEgODc5LjQgMjA0LjZaTTkyMi44IDIzMy40UTkyMi44IDIzMSA5MjQuOCAyMjkuOEM5MzIgMjI1IDk0MS4yIDIyMi4yIDk1MS4yIDIyMi4yQzk3NCAyMjIuMiA5ODcuMiAyMzUgOTg3LjIgMjU3VjMwMi42UTk4Ny4yIDMwNSA5ODQuOCAzMDVIOTY4LjRROTY2IDMwNSA5NjUuNiAzMDNMOTY0LjggMzAwLjJDOTU5LjIgMzAzLjggOTUyLjQgMzA1LjggOTQ0LjggMzA1LjhDOTI3LjIgMzA1LjggOTE0LjggMjk1LjQgOTE0LjggMjc5LjhDOTE0LjggMjYzLjQgOTI3LjIgMjUzLjQgOTQ0IDI1My40Qzk1MS4yIDI1My40IDk1OCAyNTQuNiA5NjQgMjU3VjI1NC42Qzk2NCAyNDUuOCA5NTggMjQxIDk0OCAyNDFDOTQwLjggMjQxIDkzNC40IDI0Mi42IDkyNy42IDI0NS40UTkyMi44IDI0NyA5MjIuOCAyNDIuMlpNOTY0IDI3Mi4yQzk1OS42IDI3MC4yIDk1NS4yIDI2OSA5NTAuNCAyNjlDOTQyIDI2OSA5MzYuOCAyNzMgOTM2LjggMjc5QzkzNi44IDI4NSA5NDIgMjg5IDk1MCAyODlDOTU2IDI4OSA5NjAuOCAyODYuNiA5NjQgMjgzWiIvPjxwYXRoIGZpbGw9IiMxMDE0OWMiIGQ9Ik00NjEuMiAyNzFINDgyUTQ4NC44IDI3MSA0ODYuOCAyNzNMNTI0LjQgMzEyLjJRNTI2LjQgMzE0LjYgNTI1LjYgMzE3UTUyNC40IDMxOS44IDUyMS4yIDMxOS44SDUwMi40UTUwMCAzMTkuOCA0OTggMzE3LjhMNDU4LjggMjc2LjZRNDU3LjIgMjc0LjYgNDU4IDI3Mi42UTQ1OC44IDI3MSA0NjEuMiAyNzFaIi8+PC9nPjwvc3ZnPgo=" alt="Quimalia" height="26"></button>
@@ -229,6 +238,7 @@ body{background:var(--mesa)}
 <div id="barra2" class="barra" role="toolbar" aria-label="Herramientas de dibujo"></div>
 <main>
   <nav id="atomos" class="tira" aria-label="Átomos"></nav>
+  <nav id="dibs" class="tira" aria-label="Figuras y texto"></nav>
   <div id="mesa">
     <div id="esq">mm</div><canvas id="rh" aria-hidden="true"></canvas><canvas id="rv" aria-hidden="true"></canvas>
     <section id="stage"><div id="hoja"></div></section>
@@ -706,7 +716,7 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
     rs = [...un.values()].filter(r => r.every(a => g[a].some(e => e.b.o === 2 && R[e.i]?.length === 6)));
     for (const r of rs) r.forEach((a, k) => arom.add([a, r[(k + 1) % 6]].sort((x, y) => x - y).join()));
   }
-  for (const i in p.o) if (p.o[i].t === 'fig' && vis(p.o[i], 'o' + i)) s += dibFig(p.o[i], p.o[i].sol || p.o[i].c ? col(p.o[i]) : undefined);
+  const ordO = ordenO(p); for (const i of ordO) if (capa(p.o[i]) < 0) pintaO(i);
   for (const i in p.b) {
     const b = p.b[i], A = p.a[b.a], B = p.a[b.b]; if (!vis(b, 'b' + i) || !vis(A, 'a' + b.a) || !vis(B, 'a' + b.b)) continue;
     const L = dist(A.x, A.y, B.x, B.y) || 1, ux = (B.x - A.x) / L, uy = (B.y - A.y) / L, ea = Math.min(L * .45, salida(E[b.a].rect, ux, uy)), eb = Math.min(L * .45, salida(E[b.b].rect, -ux, -uy));
@@ -744,12 +754,12 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
     for (let k = 0; k < (a.lp || 0); k++) { const d = libre(occ, D4); s += pto(d, R0, 2.6) + pto(d, R0, -2.6); }
     for (let k = 0; k < (a.rad || 0); k++) s += pto(libre(occ, D4), R0, 0);
   }
-  for (const i in p.o) {
-    const o = p.o[i], c = col(o); if (!vis(o, 'o' + i)) continue;
-    if (o.t === 'text') { const m = maqueta(o, num.get(o)); if (m.pre) s += svgT([{ s: m.pre, m: 0 }], o.x, o.y + o.size, o.size, { b: 1, col: c }); m.ls.forEach((l, k) => s += svgT(l, o.x + m.sang, o.y + o.size + k * m.lh, o.size, { b: o.b, col: c })); }
-    else if (o.t === 'line') s += ln(o.x1, o.y1, o.x2, o.y2, c, 1.1);
-    else if (o.t === 'rect' && o.k === 'oval') s += `<ellipse cx="${((o.x1 + o.x2) / 2).toFixed(1)}" cy="${((o.y1 + o.y2) / 2).toFixed(1)}" rx="${(Math.abs(o.x2 - o.x1) / 2).toFixed(1)}" ry="${(Math.abs(o.y2 - o.y1) / 2).toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.1"/>`;
-    else if (o.t === 'rect') s += `<rect x="${Math.min(o.x1, o.x2).toFixed(1)}" y="${Math.min(o.y1, o.y2).toFixed(1)}" width="${Math.abs(o.x2 - o.x1).toFixed(1)}" height="${Math.abs(o.y2 - o.y1).toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.1"/>`;
+  for (const i of ordO) if (capa(p.o[i]) >= 0) pintaO(i);
+  function pintaO(i) {
+    const o = p.o[i], c = col(o); if (!vis(o, 'o' + i)) return;
+    if (o.t === 'fig') s += dibFig(o, o.sol || o.c ? c : undefined);
+    else if (NUEVAS.includes(o.t)) s += dibNueva(o, c);
+    else if (o.t === 'text') { const m = maqueta(o, num.get(o)); if (m.pre) s += svgT([{ s: m.pre, m: 0 }], o.x, o.y + o.size, o.size, { b: 1, col: c }); m.ls.forEach((l, k) => s += svgT(l, o.x + m.sang, o.y + o.size + k * m.lh, o.size, { b: o.b, col: c })); }
     else if (o.t === 'curve') { s += `<path d="M${o.x1.toFixed(1)} ${o.y1.toFixed(1)}Q${o.cx.toFixed(1)} ${o.cy.toFixed(1)} ${o.x2.toFixed(1)} ${o.y2.toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.4"/>` + punta(o.x2, o.y2, Math.atan2(o.y2 - o.cy, o.x2 - o.cx), c, o.k === 'half'); }
     else if (o.t === 'arrow') {
       const t = Math.atan2(o.y2 - o.y1, o.x2 - o.x1), nx = -Math.sin(t), ny = Math.cos(t), ux = Math.cos(t), uy = Math.sin(t);
@@ -771,6 +781,7 @@ function caja(p, k, num) {
   if (k[0] === 'b') { const b = p.b[i], A = p.a[b.a], B = p.a[b.b]; return [Math.min(A.x, B.x), Math.min(A.y, B.y), Math.max(A.x, B.x), Math.max(A.y, B.y)]; }
   const o = p.o[i]; if (o.t === 'text') { const m = maqueta(o, num); return [o.x - 3, o.y, o.x + m.w + 3, o.y + m.h + 2]; }
   if (o.t === 'fig') { const t = (o.r || 0) * Math.PI / 180, w = Math.abs(o.x2 - o.x1) / 2, h = Math.abs(o.y2 - o.y1) / 2, u = w * Math.abs(Math.cos(t)) + h * Math.abs(Math.sin(t)), v = w * Math.abs(Math.sin(t)) + h * Math.abs(Math.cos(t)), x = (o.x1 + o.x2) / 2, y = (o.y1 + o.y2) / 2; return [x - u, y - v, x + u, y + v]; }
+  if (NUEVAS.includes(o.t)) return cajaO(o);
   const xs = [o.x1, o.x2], ys = [o.y1, o.y2]; if (o.t === 'curve') { xs.push((o.x1 + o.x2 + 2 * o.cx) / 4); ys.push((o.y1 + o.y2 + 2 * o.cy) / 4); }
   const e = o.t === 'arrow' ? 9 + (o.top || o.bot ? 12 : 0) : 4; let x0 = Math.min(...xs), x1 = Math.max(...xs);
   if (o.t === 'arrow') { const w = Math.max(0, ...[o.top, o.bot].filter(Boolean).map(t => anchoT(tramos(t, true), 12))), m = (x0 + x1) / 2, u = Math.abs(o.x2 - o.x1) < Math.abs(o.y2 - o.y1) ? w + 9 : w / 2; x0 = Math.min(x0, m - u); x1 = Math.max(x1, m + u); }
@@ -782,7 +793,6 @@ const item = (p, k) => p[k[0]][k.slice(1)];
 const visible = it => it && (vista !== 'alumno' || !it.sol);
 const visB = (p, b) => visible(b) && visible(p.a[b.a]) && visible(p.a[b.b]);
 const atomosSel = () => [...sel].filter(k => k[0] === 'a').map(k => k.slice(1));
-const asas = o => o.t === 'text' ? [] : o.t === 'fig' ? (o.r ? [] : [['x2', 'y2']]) : [['x1', 'y1'], ['x2', 'y2'], ...(o.t === 'curve' ? [['cx', 'cy']] : [])];
 
 function pintar() {
   const p = P(), z = zoom; let ui = '', pre = '';
@@ -794,17 +804,17 @@ function pintar() {
     else if (k[0] === 'b') { const A = p.a[it.a], B = p.a[it.b]; pre += ln(A.x, A.y, B.x, B.y, '#d3dcff', 12); }
     else { const c = caja(p, k, 9); ui += `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" fill="none" stroke="#4f46e5" stroke-width="1" stroke-dasharray="4 3"/>`; }
   }
-  if (sel.size === 1) { const o = item(p, [...sel][0]); if (o?.t) for (const [x, y] of asas(o)) ui += `<circle cx="${o[x]}" cy="${o[y]}" r="5" fill="#fff" stroke="#4f46e5" stroke-width="1.6"/>`; }
+  if (sel.size === 1) { const o = item(p, [...sel][0]); if (o?.t) ui += pintaManijas(o); }
   const gi = giro(); if (gi) ui += ln(gi.x, gi.y + 5, gi.x, gi.y + 18, '#4f46e5', 1) + `<circle cx="${gi.x}" cy="${gi.y}" r="6" fill="#fff" stroke="#4f46e5" stroke-width="1.6"/><title>Girar</title>`;
   if (hov && !arrastre && item(p, hov)) { const it = item(p, hov); if (hov[0] === 'a') ui += `<circle cx="${it.x}" cy="${it.y}" r="11" fill="none" stroke="#4f46e5" stroke-width="1.5"/>`; else if (hov[0] === 'b') { const A = p.a[it.a], B = p.a[it.b]; ui += ln(A.x, A.y, B.x, B.y, '#4f46e5', 11, 'opacity=".22"'); } else if (!sel.has(hov)) { const c = caja(p, hov, 9); ui += `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" fill="none" stroke="#4f46e5" opacity=".5"/>`; } }
-  if (arrastre?.previa) ui += arrastre.previa;
-  const vacia = !claves(p).length && !arrastre ? `<g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" fill="#526078"><text x="${W() / 2}" y="${H() * .3}" font-size="20" font-weight="600">Hoja en blanco</text><text x="${W() / 2}" y="${H() * .3 + 28}" font-size="15">Elige un enlace arriba o un anillo a la derecha y haz clic aquí,</text><text x="${W() / 2}" y="${H() * .3 + 50}" font-size="15">o genera una práctica completa en Plantillas, Generar ejercicios.</text></g>` : '';
+  if (arrastre?.previa) ui += arrastre.previa; ui += previaTrazo();
+  const vacia = !claves(p).length && !arrastre && !trazo ? `<g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" fill="#526078"><text x="${W() / 2}" y="${H() * .3}" font-size="20" font-weight="600">Hoja en blanco</text><text x="${W() / 2}" y="${H() * .3 + 28}" font-size="15">Elige un enlace arriba o un anillo a la derecha y haz clic aquí,</text><text x="${W() / 2}" y="${H() * .3 + 50}" font-size="15">o genera una práctica completa en Plantillas, Generar ejercicios.</text></g>` : '';
   $('#hoja').innerHTML = `<svg id="lienzo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W()} ${H()}" width="${W() * z}" height="${H() * z}" style="cursor:${tool.t === 'sel' ? 'default' : 'crosshair'}">${guias()}${pre}${dibujar(p)}${ui}${vacia}</svg>`;
 }
-function giro() { if (tool.t !== 'sel' || arrastre?.modo === 'caja') return null; const at = atomosSel(); if (at.length < 2) return null; const c = unir(at.map(i => caja(P(), 'a' + i))); return { x: (c[0] + c[2]) / 2, y: c[1] - 24, cx: (c[0] + c[2]) / 2, cy: (c[1] + c[3]) / 2 }; }
+function giro() { if (tool.t !== 'sel' || tool.nodo || arrastre?.modo === 'caja') return null; const p = P(), at = atomosSel(), ob = [...sel].filter(k => k[0] === 'o'); if (at.length < 2 && !ob.some(k => girable(item(p, k)))) return null; const c = unir([...at.map(i => 'a' + i), ...ob].map(k => caja(p, k, 9))); return { x: (c[0] + c[2]) / 2, y: Math.max(8, c[1] - 24), cx: (c[0] + c[2]) / 2, cy: (c[1] + c[3]) / 2 }; }
 
 // ===== Historial y archivo =====
-function guardarLocal() { try { localStorage.setItem('quimitrazo', JSON.stringify(D)); } catch { } }
+function guardarLocal() { try { localStorage.setItem('quimitrazo', JSON.stringify(D)); } catch { avisar('La hoja pesa mucho para recuperarse sola: guárdala con Ctrl+S'); } }
 function hecho() { const s = JSON.stringify(D); if (s !== hist[hi]) { hist = hist.slice(Math.max(0, hi - 99), hi + 1); hist.push(s); hi = hist.length - 1; guardarLocal(); } todo(); }
 function irA(n) { if (n < 0 || n >= hist.length) return; hi = n; D = JSON.parse(hist[hi]); pag = Math.min(pag, D.pags.length - 1); sel.clear(); hov = null; guardarLocal(); $('#titulo').value = D.titulo; todo(); }
 function sanear(j) { // reconstruye el archivo solo con campos conocidos
@@ -816,10 +826,10 @@ function sanear(j) { // reconstruye el archivo solo con campos conocidos
     for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el) && a.el !== 'L' && a.el !== 'Et') throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n', 'g', 'h0', 'no', 'ec', 'iso', 'rn', 'nf', 'ri']) if (a[k]) t[k] = n(a[k]); if (a.val !== undefined) t.val = n(a.val); for (const k of ['np', 'ns', 'nt', 'et', 'lis']) if (a[k]) t[k] = String(a[k]).slice(0, 40); r.a[id(i)] = col(a, t); }
     for (const [i, b] of Object.entries(p.b || {})) if (r.a[b.a] && r.a[b.b] && b.a !== b.b) { const t = { a: n(b.a), b: n(b.b), o: Math.min(3, Math.max(1, n(b.o))), st: ['up', 'down'].includes(b.st) ? b.st : '' }; if (b.sol) t.sol = 1; if (Object.hasOwn(CQ, b.cq || '')) t.cq = b.cq; r.b[id(i)] = col(b, t); }
     for (const [i, o] of Object.entries(p.o || {})) {
-      if (!['text', 'line', 'rect', 'curve', 'arrow', 'fig'].includes(o.t) || (o.t === 'fig' && !Object.hasOwn(FIG, o.k))) continue; const t = { t: o.t }; if (o.g) t.g = n(o.g); if (o.t === 'fig') { for (const k of ['r', 'fx', 'nv']) if (o[k] !== undefined) t[k] = n(o[k]); if (/^#[0-9a-f]{6}$/i.test(o.l || '')) t.l = o.l; }
-      for (const k of o.t === 'text' ? ['x', 'y', 'size'] : o.t === 'curve' ? ['x1', 'y1', 'x2', 'y2', 'cx', 'cy'] : ['x1', 'y1', 'x2', 'y2']) t[k] = n(o[k]);
+      if (!(['text', 'curve', 'arrow', 'fig'].includes(o.t) || NUEVAS.includes(o.t)) || (o.t === 'fig' && !Object.hasOwn(FIG, o.k))) continue; const t = { t: o.t }; if (o.g) t.g = n(o.g); if (o.t === 'fig') { for (const k of ['r', 'fx', 'nv']) if (o[k] !== undefined) t[k] = n(o[k]); if (/^#[0-9a-f]{6}$/i.test(o.l || '')) t.l = o.l; }
+      for (const k of o.t === 'poli' ? [] : o.t === 'text' ? ['x', 'y', 'size'] : o.t === 'curve' ? ['x1', 'y1', 'x2', 'y2', 'cx', 'cy'] : ['x1', 'y1', 'x2', 'y2']) t[k] = n(o[k]);
       if (o.t === 'text') { t.s = String(o.s ?? ''); if (o.w) t.w = n(o.w); } for (const k of ['b', 'chem', 'num', 'sol']) if (o[k]) t[k] = 1; if (o.k) t.k = String(o.k); for (const k of ['top', 'bot']) if (o[k]) t[k] = String(o[k]);
-      r.o[id(i)] = col(o, t);
+      if (!sanO(o, t, n)) continue; r.o[id(i)] = col(o, t);
     }
     return r;
   });
@@ -902,15 +912,14 @@ function fusionar(p, mov) { // al soltar un átomo sobre otro, se unen
   if (n) for (const k of [...sel]) if (!item(p, k)) sel.delete(k);
 }
 function tocar(x, y, soloMol) {
-  const p = P(); let m = null, d = 12;
+  const p = P(); let m = null, d = 12; const ord = ordenO(p).reverse(); if (!soloMol) for (const i of ord) { const o = p.o[i]; if (capa(o) >= 0 && visible(o) && (relleno(o) || o.t === 'img') && tocaO(o, x, y)) return 'o' + i; } // lo relleno tapa a la molécula
   for (const i in p.a) if (visible(p.a[i])) { const q = dist(p.a[i].x, p.a[i].y, x, y); if (q < d) { d = q; m = 'a' + i; } }
   if (m) return m; d = 7;
   for (const i in p.b) if (visB(p, p.b[i])) { const b = p.b[i], A = p.a[b.a], B = p.a[b.b], L2 = (B.x - A.x) ** 2 + (B.y - A.y) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - A.x) * (B.x - A.x) + (y - A.y) * (B.y - A.y)) / L2)), q = dist(A.x + t * (B.x - A.x), A.y + t * (B.y - A.y), x, y); if (q < d) { d = q; m = 'b' + i; } }
   if (m || soloMol) return m;
-  for (const i of Object.keys(p.o).reverse().sort((a, b) => (p.o[a].t === 'fig') - (p.o[b].t === 'fig'))) {
-    const o = p.o[i]; if (!visible(o)) continue; const c = caja(p, 'o' + i, 9);
-    if (o.t === 'rect') { const u = 6, dentro = x > c[0] - 2 && x < c[2] + 2 && y > c[1] - 2 && y < c[3] + 2, borde = o.k === 'oval' ? Math.abs(Math.hypot((x - (o.x1 + o.x2) / 2) / (Math.abs(o.x2 - o.x1) / 2 || 1), (y - (o.y1 + o.y2) / 2) / (Math.abs(o.y2 - o.y1) / 2 || 1)) - 1) * Math.min(Math.abs(o.x2 - o.x1), Math.abs(o.y2 - o.y1)) / 2 < u : Math.min(Math.abs(x - o.x1), Math.abs(x - o.x2), Math.abs(y - o.y1), Math.abs(y - o.y2)) < u; if (dentro && borde) return 'o' + i; continue; }
-    if (o.t === 'line' || o.t === 'arrow') { const L2 = (o.x2 - o.x1) ** 2 + (o.y2 - o.y1) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - o.x1) * (o.x2 - o.x1) + (y - o.y1) * (o.y2 - o.y1)) / L2)); if (dist(o.x1 + t * (o.x2 - o.x1), o.y1 + t * (o.y2 - o.y1), x, y) < 9) return 'o' + i; if (o.t === 'line') continue; }
+  for (const i of ord) {
+    const o = p.o[i]; if (!visible(o)) continue; if (NUEVAS.includes(o.t)) { if (tocaO(o, x, y)) return 'o' + i; continue; } const c = caja(p, 'o' + i, 9);
+    if (o.t === 'arrow') { const L2 = (o.x2 - o.x1) ** 2 + (o.y2 - o.y1) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - o.x1) * (o.x2 - o.x1) + (y - o.y1) * (o.y2 - o.y1)) / L2)); if (dist(o.x1 + t * (o.x2 - o.x1), o.y1 + t * (o.y2 - o.y1), x, y) < 9) return 'o' + i; }
     if (x > c[0] && x < c[2] && y > c[1] && y < c[3]) return 'o' + i;
   }
   return null;
@@ -922,20 +931,20 @@ function conGrupo(ks) { // lo agrupado se elige junto
 }
 const punto = e => { const r = $('#lienzo').getBoundingClientRect(); return [(e.clientX - r.left) / zoom, (e.clientY - r.top) / zoom]; };
 const foto = () => { const p = P(), f = new Map(), at = new Set(); for (const k of sel) if (k[0] === 'a') at.add(k.slice(1)); else if (k[0] === 'b') { at.add(String(p.b[k.slice(1)].a)); at.add(String(p.b[k.slice(1)].b)); } else f.set(p.o[k.slice(1)], { ...p.o[k.slice(1)] }); for (const i of at) f.set(p.a[i], { x: p.a[i].x, y: p.a[i].y }); return { f, at: [...at] }; };
-const mover = (f, dx, dy) => { for (const [o, v] of f) for (const k of ['x', 'x1', 'x2', 'cx', 'y', 'y1', 'y2', 'cy']) if (v[k] !== undefined) o[k] = v[k] + (k.includes('x') ? dx : dy); };
+const mover = (f, dx, dy) => { for (const [o, v] of f) for (const k of ['x', 'x1', 'x2', 'cx', 'y', 'y1', 'y2', 'cy']) if (v[k] !== undefined) o[k] = v[k] + (k.includes('x') ? dx : dy); for (const [o, v] of f) if (v.pts) o.pts = v.pts.map(q => [q[0] + dx, q[1] + dy]); };
 
 function abajo(e) {
   if (e.button) return; const lz = $('#lienzo'); if (!lz || !e.target.closest('#lienzo')) return; e.preventDefault(); document.activeElement?.blur?.();
-  const [x, y] = punto(e), p = P(), k = tocar(x, y, !['sel', 'del', 'text'].includes(tool.t)); $('#stage').setPointerCapture(e.pointerId);
+  const [x, y] = punto(e), p = P(), k = SUELTAS.includes(tool.t) ? null : tocar(x, y, !['sel', 'del', 'text'].includes(tool.t)); $('#stage').setPointerCapture(e.pointerId);
   arrastre = { x: k || tool.t === 'sel' || tool.t === 'del' ? x : iman(x), y: k || tool.t === 'sel' || tool.t === 'del' ? y : iman(y), k, modo: tool.t, movido: false, id: e.pointerId };
   if (tool.t === 'sel') {
     const g = giro(); if (g && dist(g.x, g.y, x, y) < 10) { Object.assign(arrastre, { modo: 'girar', g, ...foto() }); return; }
-    if (sel.size === 1) { const kk = [...sel][0], o = item(p, kk); if (o?.t) for (const [ax, ay] of asas(o)) if (dist(o[ax], o[ay], x, y) < 9) { Object.assign(arrastre, { modo: 'asa', o, ax, ay }); return; } }
+    if (sel.size === 1) { const kk = [...sel][0], o = item(p, kk); if (o?.t) { const m = manijas(o).map(q => ({ ...q, d: dist(q.x, q.y, x, y) + (q.m ? 1 : 0) })).filter(q => q.d < 9).sort((a, b) => a.d - b.d)[0]; if (m) { nodSel = m.k[0] === 'n' ? { o, i: +m.k.slice(1) } : null; Object.assign(arrastre, { modo: 'asa', o, m, ori: { ...o } }); return pintar(); } } nodSel = null; }
     if (!k) { if (!e.shiftKey) sel.clear(); arrastre.modo = 'caja'; arrastre.base = new Set(sel); }
     else {
       if (e.shiftKey) { const ks = conGrupo(k[0] === 'o' ? [k] : selMol(k)), ya = ks.every(q => sel.has(q)); ks.forEach(q => ya ? sel.delete(q) : sel.add(q)); }
       else if (!sel.has(k)) sel = new Set(conGrupo(k[0] === 'o' ? [k] : selMol(k))); else arrastre.yaSel = true;
-      arrastre.modo = 'mover'; Object.assign(arrastre, foto());
+      arrastre.modo = 'mover'; Object.assign(arrastre, foto()); if (tool.giro) { const c = unir([...sel].filter(q => q[0] !== 'b').map(q => caja(p, q, 9))), cx = (c[0] + c[2]) / 2, cy = (c[1] + c[3]) / 2; Object.assign(arrastre, { modo: 'girar', g: { cx, cy, a0: Math.atan2(y - cy, x - cx) } }); }
     }
     todo();
   } else if (tool.t === 'del') { if (k) borrar(p, [k]); pintar(); }
@@ -944,18 +953,18 @@ function abajo(e) {
 function moverP(e) {
   if (!e.target.closest?.('#stage') && !arrastre) return; if (!$('#lienzo')) return;
   const [x, y] = punto(e), p = P(), A = arrastre;
-  if (!A) { const h = tocar(x, y, !['sel', 'del', 'text'].includes(tool.t)); if (h !== hov) { hov = h; pintar(); } return; }
+  if (trazo && !A) { trazo.u = alineado(x, y, e); return pintar(); }
+  if (!A) { const h = SUELTAS.includes(tool.t) ? null : tocar(x, y, !['sel', 'del', 'text'].includes(tool.t)); if (h !== hov) { hov = h; pintar(); } return; }
   if (!A.movido && dist(x, y, A.x, A.y) * zoom < 4) return; A.movido = true; A.previa = '';
   const ang = Math.atan2(y - A.y, x - A.x), sn = t => Math.round(t / (Math.PI / 12)) * Math.PI / 12;
-  if (A.modo === 'mover') { const v = [...A.f.values()][0], vx = v.x ?? v.x1, vy = v.y ?? v.y1; mover(A.f, iman(vx + x - A.x) - vx, iman(vy + y - A.y) - vy); }
-  else if (A.modo === 'girar') { const paso = Math.PI / 12, t = Math.atan2(y - A.g.cy, x - A.g.cx) + Math.PI / 2, r = e.shiftKey ? t : Math.round(t / paso) * paso, c = Math.cos(r), s = Math.sin(r); for (const [o, v] of A.f) if (v.x !== undefined && o.el) { o.x = A.g.cx + (v.x - A.g.cx) * c - (v.y - A.g.cy) * s; o.y = A.g.cy + (v.x - A.g.cx) * s + (v.y - A.g.cy) * c; } }
-  else if (A.modo === 'asa' && A.o.t === 'fig') { const f = FIG[A.o.k], w = Math.max(10, x - A.o.x1, (y - A.o.y1) * f.w / f.h); A.o.x2 = A.o.x1 + w; A.o.y2 = A.o.y1 + w * f.h / f.w; }
-  else if (A.modo === 'asa') { A.o[A.ax] = x; A.o[A.ay] = y; if (A.o.t === 'arrow' || A.o.t === 'line') { const [bx, by] = A.ax === 'x1' ? ['x2', 'y2'] : ['x1', 'y1']; if (Math.abs(A.o[by] - y) < 7) A.o[A.ay] = A.o[by]; else if (Math.abs(A.o[bx] - x) < 7) A.o[A.ax] = A.o[bx]; } }
+  if (A.modo === 'mover') { const v = [...A.f.values()][0], vx = v.x ?? v.x1 ?? v.pts[0][0], vy = v.y ?? v.y1 ?? v.pts[0][1]; mover(A.f, iman(vx + x - A.x) - vx, iman(vy + y - A.y) - vy); }
+  else if (A.modo === 'girar') { const paso = Math.PI / 12, t = Math.atan2(y - A.g.cy, x - A.g.cx) - (A.g.a0 ?? -Math.PI / 2), r = e.shiftKey ? t : Math.round(t / paso) * paso, c = Math.cos(r), s = Math.sin(r); for (const [o, v] of A.f) if (o.t) girarO(o, v, A.g.cx, A.g.cy, r); else if (v.x !== undefined && o.el) { o.x = A.g.cx + (v.x - A.g.cx) * c - (v.y - A.g.cy) * s; o.y = A.g.cy + (v.x - A.g.cx) * s + (v.y - A.g.cy) * c; } }
+  else if (A.modo === 'asa') llevaManija(A, x, y, e.shiftKey);
   else if (A.modo === 'caja') {
     const [a, b, c, d] = [Math.min(x, A.x), Math.min(y, A.y), Math.max(x, A.x), Math.max(y, A.y)]; sel = new Set(A.base);
     for (const i in p.a) if (visible(p.a[i]) && p.a[i].x > a && p.a[i].x < c && p.a[i].y > b && p.a[i].y < d) sel.add('a' + i);
     for (const i in p.b) if (sel.has('a' + p.b[i].a) && sel.has('a' + p.b[i].b)) sel.add('b' + i);
-    for (const i in p.o) if (visible(p.o[i])) { const q = caja(p, 'o' + i, 9); if (q[0] < c && q[2] > a && q[1] < d && q[3] > b && (p.o[i].t !== 'rect' || (q[0] > a && q[2] < c))) sel.add('o' + i); }
+    for (const i in p.o) if (visible(p.o[i])) { const q = caja(p, 'o' + i, 9); if (q[0] < c && q[2] > a && q[1] < d && q[3] > b && (!['rect', 'corch', 'poli', 'tabla'].includes(p.o[i].t) || (q[0] > a && q[2] < c && q[1] > b && q[3] < d))) sel.add('o' + i); }
     A.previa = `<rect x="${a}" y="${b}" width="${c - a}" height="${d - b}" fill="#4f46e514" stroke="#4f46e5" stroke-dasharray="4 3"/>`;
   } else if (A.modo === 'del') { const k = tocar(x, y); if (k) borrar(p, [k]); }
   else if (A.modo === 'bond' || A.modo === 'el') {
@@ -966,13 +975,16 @@ function moverP(e) {
     const o = A.k?.[0] === 'a' ? p.a[A.k.slice(1)] : A, t = sn(Math.atan2(y - o.y, x - o.x)), n = Math.max(1, Math.min(40, Math.round(dist(x, y, o.x, o.y) / (BL * Math.cos(Math.PI / 6))))), lado = (Math.cos(t) >= 0 ? -1 : 1); let u = o.x, v = o.y; A.pts = [];
     for (let j = 0; j < n; j++) { const q = t + (j % 2 ? -1 : 1) * lado * Math.PI / 6; const u2 = u + BL * Math.cos(q), v2 = v + BL * Math.sin(q); A.previa += ln(u, v, u2, v2, '#4f46e5', 2); u = u2; v = v2; A.pts.push([u, v]); }
     A.previa += `<text x="${u + 12}" y="${v - 8}" font-size="14" font-family="sans-serif" fill="#4f46e5" font-weight="bold">${A.k?.[0] === 'a' ? '+' + n : n + 1} C</text>`;
-  } else if (['arrow', 'line', 'rect', 'curve'].includes(A.modo)) {
-    let u = iman(x), v = iman(y); if (!U.iman && (A.modo === 'arrow' || A.modo === 'line')) { const t = sn(ang), L = dist(x, y, A.x, A.y); if (difA(t, ang) < .09) { u = A.x + L * Math.cos(t); v = A.y + L * Math.sin(t); } }
+  } else if (A.modo === 'text') { if (tool.caja) A.previa = `<rect x="${Math.min(x, A.x)}" y="${Math.min(y, A.y)}" width="${Math.abs(x - A.x)}" height="${Math.abs(y - A.y)}" fill="#4f46e50d" stroke="#4f46e5" stroke-dasharray="4 3"/>`; A.fin = [x, y]; }
+  else if (A.modo === 'mano') { (A.pts ||= [[A.x, A.y]]).push([x, y]); A.previa = dibujar({ a: {}, b: {}, o: { 1: { t: 'poli', ...estiloDe('poli'), pts: A.pts } } }); }
+  else if (ARRASTRA.includes(A.modo)) {
+    let u = iman(x), v = iman(y); if (e.shiftKey && ['rect', 'globo'].includes(A.modo)) { const m = Math.max(Math.abs(u - A.x), Math.abs(v - A.y)); u = A.x + (Math.sign(u - A.x) || 1) * m; v = A.y + (Math.sign(v - A.y) || 1) * m; } if (!U.iman && ['arrow', 'line', 'arc', 'bloq'].includes(A.modo)) { const t = sn(ang), L = dist(x, y, A.x, A.y); if (difA(t, ang) < .09) { u = A.x + L * Math.cos(t); v = A.y + L * Math.sin(t); } }
     A.obj = forma(A.modo, A.x, A.y, u, v); A.previa = dibujar({ a: {}, b: {}, o: { 1: A.obj } });
   }
   pintar();
 }
-function forma(t, x1, y1, x2, y2) { const o = { t, x1, y1, x2, y2, ...(colAct ? { c: colAct } : {}) }; if (tool.k) o.k = tool.k; if (t === 'curve') { const dx = x2 - x1, dy = y2 - y1; o.cx = (x1 + x2) / 2 + dy * .55; o.cy = (y1 + y2) / 2 - dx * .55; if (o.cy > (y1 + y2) / 2 && Math.abs(dx) > Math.abs(dy)) { o.cx = (x1 + x2) / 2 - dy * .55; o.cy = (y1 + y2) / 2 + dx * .55; } } return o; }
+const ARRASTRA = ['arrow', 'line', 'rect', 'curve', 'arc', 'bloq', 'corch', 'globo', 'tabla'], SUELTAS = ['line', 'rect', 'arc', 'bloq', 'corch', 'globo', 'tabla', 'poli', 'mano'];
+function forma(t, x1, y1, x2, y2) { const o = { t, x1, y1, x2, y2, ...(colAct ? { c: colAct } : {}), ...estiloDe(t), ...toolO() }; if (t === 'tabla') { o.nf = 3; o.nc = 3; } if (t === 'globo') { const a = Math.min(x1, x2), b = Math.max(y1, y2); Object.assign(o, { x1: a, x2: Math.max(x1, x2), y1: Math.min(y1, y2), y2: b, cx: a + Math.abs(x2 - x1) * .12, cy: b + Math.max(18, Math.min(44, Math.abs(y2 - y1) * .5)), s: '', size: 13 }); } if (t === 'curve') { const dx = x2 - x1, dy = y2 - y1; o.cx = (x1 + x2) / 2 + dy * .55; o.cy = (y1 + y2) / 2 - dx * .55; if (o.cy > (y1 + y2) / 2 && Math.abs(dx) > Math.abs(dy)) { o.cx = (x1 + x2) / 2 - dy * .55; o.cy = (y1 + y2) / 2 + dx * .55; } } return o; }
 function arriba(e) {
   const A = arrastre; if (!A) return; arrastre = null; const p = P(), { x, y, k } = A, i = k?.slice(1);
   if (A.modo === 'caja') sel = new Set(conGrupo(sel));
@@ -991,8 +1003,10 @@ function arriba(e) {
   else if (['enl', 'lis', 'etq', 'rn', 'h0', 'qr', 'prop'].includes(A.modo)) { if (clicAt(A, p, k, i)) return todo(); }
   else if (['q', 'lp', 'rad'].includes(A.modo)) {
     if (k?.[0] !== 'a') avisar('Haz clic sobre un átomo'); else { const a = p.a[i]; delete a.ri; if (A.modo === 'q') a.q = Math.max(-4, Math.min(7, (a.q || 0) + tool.d)); else if (A.modo === 'lp') a.lp = ((a.lp || 0) + 1) % 5; else a.rad = ((a.rad || 0) + 1) % 3; for (const f of ['q', 'lp', 'rad']) if (!a[f]) delete a[f]; }
-  } else if (['arrow', 'line', 'rect', 'curve'].includes(A.modo)) { const o = A.obj || forma(A.modo, x, y, x + (A.modo === 'curve' ? 60 : A.modo === 'line' ? 160 : A.modo === 'rect' ? 180 : 110), y + (A.modo === 'rect' ? 110 : 0)), n = nid(); p.o[n] = o; usar({ t: 'sel' }); sel = new Set(['o' + n]); verTab('sel'); }
-  else if (A.modo === 'text') { todo(); if (k?.[0] === 'o' && p.o[i].t === 'text') return editarTexto(i); return editarTexto(null, { x, y: y - 10, num: tool.num }); }
+  } else if (A.modo === 'poli') return puntoTrazo(x, y, e);
+  else if (A.modo === 'mano') { if (!A.pts) return avisar('Mantén presionado y dibuja con el puntero'), pintar(); const n = nid(); p.o[n] = { t: 'poli', cu: 1, ...estiloDe('poli'), pts: simplifica(A.pts, 1.500).map(q => q.map(v => +v.toFixed(1))) }; hecho(); return; }
+  else if (ARRASTRA.includes(A.modo)) { const [dx, dy] = { curve: [60, 0], line: [160, 0], rect: [180, 110], arc: [80, 0], corch: [120, 90], globo: [130, 60], tabla: [300, 90] }[A.modo] || [110, 0], o = A.obj || forma(A.modo, x, y, x + dx, y + dy); if (A.modo === 'tabla') { pintar(); return pideTabla(null, { x1: Math.min(o.x1, o.x2), x2: Math.max(o.x1, o.x2), y1: Math.min(o.y1, o.y2), y2: Math.max(o.y1, o.y2) }); } const n = nid(); p.o[n] = o; usar({ t: 'sel' }); sel = new Set(['o' + n]); verTab('sel'); if (o.t === 'globo') { hecho(); return pideGlobo(n); } }
+  else if (A.modo === 'text') { todo(); if (k?.[0] === 'o' && p.o[i].t === 'text') return editarTexto(i); if (tool.caja && A.fin && Math.abs(A.fin[0] - x) > 30) return editarTexto(null, { x: Math.min(x, A.fin[0]), y: Math.min(y, A.fin[1]), w: Math.abs(A.fin[0] - x) }); return editarTexto(null, { x, y: y - 10, num: tool.num }); }
   hecho();
 }
 function insertar(f, op) {
@@ -1005,9 +1019,10 @@ const selDe = ids => { const s = new Set(ids.map(String)), r = [...s].map(i => '
 function copiar() { if (!sel.size) return false; const p = P(), r = { a: {}, b: {}, o: {} }; for (const k of sel) if (k[0] !== 'b') r[k[0]][k.slice(1)] = { ...item(p, k) }; for (const i in p.b) if (r.a[p.b[i].a] && r.a[p.b[i].b]) r.b[i] = { ...p.b[i] }; porta = JSON.stringify(r); return true; }
 function pegar(d = 24) { if (!porta) return; const r = JSON.parse(porta), p = P(), m = {}, gr = {}; sel.clear(); for (const o of [...Object.values(r.a), ...Object.values(r.o)]) if (o.g) o.g = gr[o.g] ??= nid(); for (const i in r.a) { m[i] = nid(); p.a[m[i]] = { ...r.a[i], x: r.a[i].x + d, y: r.a[i].y + d }; sel.add('a' + m[i]); } for (const i in r.b) { const n = nid(); p.b[n] = { ...r.b[i], a: m[r.b[i].a], b: m[r.b[i].b] }; sel.add('b' + n); } for (const i in r.o) { const n = nid(), o = r.o[i]; mover(new Map([[o, { ...o }]]), d, d); p.o[n] = o; sel.add('o' + n); } copiar(); usar({ t: 'sel' }); hecho(); }
 function transformar(fn, gira = 0, espejo = 0) { const p = P(), at = atomosSel(), ob = [...sel].filter(k => k[0] === 'o'); if (!at.length && !ob.length) return; const c = unir([...at.map(i => 'a' + i), ...ob].map(k => caja(p, k, 9))), cx = (c[0] + c[2]) / 2, cy = (c[1] + c[3]) / 2; for (const i of at) { const [x, y] = fn(p.a[i].x - cx, p.a[i].y - cy); p.a[i].x = cx + x; p.a[i].y = cy + y; }
-  for (const k of ob) { const o = item(p, k); if (['line', 'arrow', 'curve'].includes(o.t)) { for (const [a, b] of [['x1', 'y1'], ['x2', 'y2'], ['cx', 'cy']]) if (o[a] !== undefined) { const [x, y] = fn(o[a] - cx, o[b] - cy); o[a] = cx + x; o[b] = cy + y; } continue; }
-    const q = caja(p, k, 9), mx = (q[0] + q[2]) / 2, my = (q[1] + q[3]) / 2, [x, y] = fn(mx - cx, my - cy); mover(new Map([[o, { ...o }]]), cx + x - mx, cy + y - my);
-    if (o.t === 'fig') { let r = (o.r || 0) + gira; if (espejo) { r = espejo === 1 ? -r : 180 - r; if (o.fx) delete o.fx; else o.fx = 1; } r = ((r % 360) + 360) % 360; if (r) o.r = r; else delete o.r; } }
+  for (const k of ob) { const o = item(p, k); if (TIPOP.includes(o.t)) { if (o.pts) o.pts = o.pts.map(q => { const [x, y] = fn(q[0] - cx, q[1] - cy); return [cx + x, cy + y]; }); if (o.t === 'arc' && espejo) o.an = -o.an; for (const [a, b] of [['x1', 'y1'], ['x2', 'y2'], ['cx', 'cy']]) if (o[a] !== undefined) { const [x, y] = fn(o[a] - cx, o[b] - cy); o[a] = cx + x; o[b] = cy + y; } continue; }
+    const z = o.t === 'text' ? null : cen(o), q = caja(p, k, 9), mx = z ? z.cx : (q[0] + q[2]) / 2, my = z ? z.cy : (q[1] + q[3]) / 2, [x, y] = fn(mx - cx, my - cy), pico = o.t === 'globo' && fn(o.cx - cx, o.cy - cy); mover(new Map([[o, { ...o }]]), cx + x - mx, cy + y - my); if (pico) { o.cx = cx + pico[0]; o.cy = cy + pico[1]; }
+    if (o.t === 'rect' || o.t === 'corch') { const r = (((espejo ? -(o.r || 0) : (o.r || 0) + gira) % 360) + 360) % 360; if (r) o.r = r; else delete o.r; if (o.un && espejo === 1) if (o.fx) delete o.fx; else o.fx = 1; }
+    if (o.t === 'fig' || o.t === 'img') { let r = (o.r || 0) + gira; if (espejo) { r = espejo === 1 ? -r : 180 - r; if (o.fx) delete o.fx; else o.fx = 1; } r = ((r % 360) + 360) % 360; if (r) o.r = r; else delete o.r; } }
 }
 function voltear(h) { const p = P(), at = new Set(atomosSel()); transformar(h ? (x, y) => [-x, y] : (x, y) => [x, -y], 0, h ? 1 : 2); /* gira en el espacio: se conserva la quiralidad */ for (const b of Object.values(p.b)) if (at.has(String(b.a)) && at.has(String(b.b)) && b.st) b.st = b.st === 'up' ? 'down' : 'up'; hecho(); }
 function mostrarH() {
@@ -1178,7 +1193,7 @@ const IC = {
   voltx: '<path class="m" d="M9 5.500v13H2.800z"/><path class="p" d="M15 5.500v13h6.200z"/><path class="k" d="M12 3v18" stroke-dasharray="2.600 2.200"/>', volty: '<path class="m" d="M5.500 9h13V2.800z"/><path class="p" d="M5.500 15h13v6.200z"/><path class="k" d="M3 12h18" stroke-dasharray="2.600 2.200"/>',
   agrandar: '<path class="l f" d="M3 3h18v18H3z" stroke-dasharray="2 2.200"/><path class="m" d="M3 13.500h7.500V21H3z"/><path class="k g" d="m12.500 11.500 5-5M13.500 6h4.500v4.500"/>', reducir: '<path class="l f" d="M3 3h18v18H3z" stroke-dasharray="2 2.200"/><path class="m" d="M3 13.500h7.500V21H3z"/><path class="k g" d="m18 6-5 5M12.500 6.800v4.700H17"/>',
   numerar: '<path class="l g" d="M9.800 4 7.800 20M16.200 4l-2 16"/><path class="k g" d="M4.500 9.300h16M3.500 14.700h16"/>',
-  alizq: '<path class="k g" d="M3.500 3v18"/><path class="m" d="M7 5.500h13.500v5H7z"/><path class="p" d="M7 13.500h8.500v5H7z"/>', almed: '<path class="m" d="M5 4h5.500v16H5z"/><path class="p" d="M14 7.500h5v9h-5z"/><path class="k g" d="M2.500 12h19"/>', aldist: '<path class="k g" d="M3 3v18M21 3v18"/><path class="m" d="M7 6.500h3.500v11H7z"/><path class="m" d="M13.500 6.500H17v11h-3.500z"/>',
+  almed: '<path class="m" d="M5 4h5.500v16H5z"/><path class="p" d="M14 7.500h5v9h-5z"/><path class="k g" d="M2.500 12h19"/>', aldist: '<path class="k g" d="M3 3v18M21 3v18"/><path class="m" d="M7 6.500h3.500v11H7z"/><path class="m" d="M13.500 6.500H17v11h-3.500z"/>',
   encabezado: '<path class="p" d="M4.500 2.500h15v19h-15z"/><path class="a" d="M4.500 2.500h15v5h-15z"/><path class="l f" d="M7.500 11.500h9M7.500 14.500h9M7.500 17.500h5"/>', enunciado: txt(5, 10, 8.500, '1', 'xa') + txt(5, 20, 8.500, '2', 'xa') + '<path class="l g" d="M10 7h11M10 17h11"/>',
   sel: '<path class="k f" d="M3 3h12.500v12.500H3z" stroke-dasharray="2 2"/><path class="m" d="m9.500 9.500 12 4.300-5.200 2.300-2.200 5.200z"/>',
   del: '<path class="m" d="m9.700 9 6.400-5.300a1.200 1.200 0 0 1 1.700.2l3 3.700a1.200 1.200 0 0 1-.2 1.700L14.200 14.600z"/><path class="a" d="m9.700 9 4.500 5.600-3.400 2.800a2 2 0 0 1-2.800-.3L5.900 14.600a2 2 0 0 1 .3-2.800z"/><path class="l" d="M3.500 20.800h15"/>',
@@ -1192,7 +1207,68 @@ const IC = {
   etq: '<path class="p" d="M2.500 6.500h12l7 5.500-7 5.500h-12z"/><circle class="a" cx="17.300" cy="12" r="1.300"/><path class="l g" d="m5.500 15 2.700-6.500 2.700 6.500M6.500 12.800h3.400"/>',
   propat: '<path class="l g" d="m7.500 17.500 4.500-11 4.500 11M9.200 13.800h5.600"/><circle class="a" cx="19.500" cy="5" r="2.300"/><circle class="m" cx="4.500" cy="5" r="2.300"/><circle class="m" cx="19.500" cy="19" r="2.300"/>',
   qm: '<circle class="a bi" cx="12" cy="12" r="8"/><path class="w g" d="M12 8.200v7.600M8.200 12h7.600"/>', qn: '<circle class="m ba" cx="12" cy="12" r="8"/><path class="w g" d="M8.200 12h7.600"/>', lp: '<circle class="m" cx="7.500" cy="12" r="3"/><circle class="m" cx="16.500" cy="12" r="3"/>', rad: '<circle class="a" cx="12" cy="12" r="3.300"/>',
-  r4: '<rect class="p" x="4.500" y="4.500" width="15" height="15" rx=".5"/>', r3: '<path class="p" d="M12 4.500 21 20H3z"/>', r6a: POL(6, 12, 12, 9.500, 'p') + '<path class="k" d="M12 5.800 17.400 8.900M17.400 15.100 12 18.200M6.600 15.100V8.900"/>', r6: POL(6, 12, 12.500, 9, 'p'), r5: POL(5, 12, 13.200, 9.500, 'p'), r7: POL(7, 12, 12.800, 9.200, 'p'), r8: POL(8, 12, 12.500, 9.200, 'p', Math.PI / 8)
+  r4: '<rect class="p" x="4.500" y="4.500" width="15" height="15" rx=".5"/>', r3: '<path class="p" d="M12 4.500 21 20H3z"/>', r6a: POL(6, 12, 12, 9.500, 'p') + '<path class="k" d="M12 5.800 17.400 8.900M17.400 15.100 12 18.200M6.600 15.100V8.900"/>', r6: POL(6, 12, 12.500, 9, 'p'), r5: POL(5, 12, 13.200, 9.500, 'p'), r7: POL(7, 12, 12.800, 9.200, 'p'), r8: POL(8, 12, 12.500, 9.200, 'p', Math.PI / 8),
+  // modo Dibujo
+  a90: '<path class="l g" d="M2.8 13.9A13 13 0 0 1 21.2 13.9"/>',
+  a90f: '<path class="l g" d="M2.8 13.9A13 13 0 0 1 21.2 13.9"/><path class="a" d="M22.3 15.0L16.0 13.1L20.4 8.7z"/>',
+  a120: '<path class="l g" d="M2.6 14.7A10.8 10.8 0 0 1 21.4 14.7"/>',
+  a120f: '<path class="l g" d="M2.6 14.7A10.8 10.8 0 0 1 21.4 14.7"/><path class="a" d="M22.1 16.0L16.6 12.6L21.9 9.5z"/>',
+  a180: '<path class="l g" d="M3.0 16.5A9 9 0 0 1 21.0 16.5"/>',
+  a180f: '<path class="l g" d="M3.0 16.5A9 9 0 0 1 21.0 16.5"/><path class="a" d="M21.0 18.0L17.9 12.3L24.1 12.3z"/>',
+  a240: '<path class="l g" d="M4.6 18.4A8.6 8.6 0 1 1 19.4 18.4"/>',
+  a240f: '<path class="l g" d="M4.6 18.4A8.6 8.6 0 1 1 19.4 18.4"/><path class="a" d="M18.7 19.7L18.9 13.3L24.2 16.4z"/>',
+  a270: '<path class="l g" d="M5.9 19.3A8.6 8.6 0 1 1 18.1 19.3"/>',
+  a270f: '<path class="l g" d="M5.9 19.3A8.6 8.6 0 1 1 18.1 19.3"/><path class="a" d="M17.0 20.4L18.9 14.2L23.3 18.6z"/>',
+  selg: '<path class="k g" d="M4 12.500A8 8 0 0 1 17.500 5M18.200 1.800v4h-4"/><path class="m" d="m9.500 9.500 12 4.300-5.200 2.300-2.200 5.200z"/>',
+  seln: '<path class="l g" d="M3 16C5 5 12 3 20 4.500"/><circle class="a" cx="3" cy="16.5" r="1.700"/><circle class="a" cx="8.5" cy="6.8" r="1.700"/><circle class="a" cx="20" cy="4.5" r="1.700"/><path class="m" d="m11 11 10.500 3.800-4.500 2-2 4.500z"/>',
+  lin: '<path class="l g" d="M4 20 20 4"/>',
+  lf: '<path class="l g" d="M4 20 15.500 8.500"/><path class="a" d="M20.500 3.500 18 11.500 12.500 6z"/>',
+  lr: '<path class="l g" d="M4 20 20 4" stroke-dasharray="3 3.400"/>',
+  ld: '<path class="l g" d="M8.500 15.500 15.500 8.500"/><path class="a" d="M20.500 3.500 18 11 13 6zM3.500 20.500 6 13l5 5z"/>',
+  cu: '<path class="l g" d="M4 19C16 21 3 4 20 5"/><circle class="a" cx="4" cy="19" r="1.700"/><circle class="a" cx="20" cy="5" r="1.700"/>',
+  cuf: '<path class="l g" d="M4 19.500C16 21 4 6 15 5.500"/><path class="a" d="M21.500 5.500 14.500 9V2z"/>',
+  mano: '<path class="k g" d="M2.500 18c3-6 4.500 3.500 7 0s2.500 4 6.500 1.500"/><g transform="translate(-1.500 -1.500)">' + LAP + '</g>',
+  pq: '<path class="l g" d="M3.500 18.500 9 7l5.500 9.500 6-11"/><circle class="a" cx="3.5" cy="18.5" r="1.700"/><circle class="a" cx="9" cy="7" r="1.700"/><circle class="a" cx="14.5" cy="16.5" r="1.700"/><circle class="a" cx="20.5" cy="5.5" r="1.700"/>',
+  pqf: '<path class="l g" d="M3.500 18.500 9 7l5 9.500 4-7"/><path class="a" d="M21.500 3.500l-.6 7.600-5.700-3.200z"/>',
+  blo: '<path class="m" d="M2.500 9h10V4.500L21.500 12l-9 7.500V15h-10z"/>',
+  blod: '<path class="m" d="M2 12l6.500-6.500V9.500h7V5.500L22 12l-6.500 6.500v-4h-7v4z"/>',
+  rred: '<rect class="p" x="3" y="6" width="18" height="12" rx="4.500"/><circle class="a" cx="3" cy="12" r="1.700"/><circle class="a" cx="21" cy="12" r="1.700"/>',
+  pol: '<path class="p" d="M4 9 13 4l7.500 7-5 9H6z"/><circle class="a" cx="4" cy="9" r="1.700"/><circle class="a" cx="13" cy="4" r="1.700"/><circle class="a" cx="20.5" cy="11" r="1.700"/><circle class="a" cx="15.5" cy="20" r="1.700"/><circle class="a" cx="6" cy="20" r="1.700"/>',
+  imagen: '<rect class="p" x="2.500" y="4" width="19" height="16" rx="1.500"/><circle class="a" cx="8" cy="9" r="2"/><path class="m" d="m2.500 18 6-5 3.500 3 4.500-5.500 5 5V18.500c0 .8-.7 1.500-1.500 1.500H4c-.8 0-1.500-.7-1.500-1.500z"/>',
+  txc: '<rect class="p" x="2.500" y="3.500" width="19" height="17" rx="1"/><path class="k g" d="M6 7.500h7M9.500 7.500V13"/><path class="l f" d="M15.500 8h3.500M15.500 11h3.500M6 15h13M6 17.800h9"/>',
+  tda: '<rect class="p" x="2.500" y="4" width="19" height="16" rx="1"/><path class="m" d="M3.500 4h17c.6 0 1 .4 1 1v4h-19V5c0-.6.4-1 1-1z"/><path class="l f" d="M2.500 14.500h19M8.800 9v11M15.200 9v11"/>',
+  kc: '<path class="l g" d="M8 4H4v16h4M16 4h4v16h-4"/><path class="k f" d="M9 12h6"/>',
+  kn: '<path class="l g" d="M6.500 3H3v15h3.500M12.500 3H16v15h-3.500"/><text class="xa" x="20" y="22" font-size="9" text-anchor="middle">n</text>',
+  kp: '<path class="l g" d="M8 4C3 9 3 15 8 20M16 4c5 5 5 11 0 16"/><path class="k f" d="M9.500 12h5"/>',
+  kl: '<path class="l g" d="M8.500 4C4 4 7.500 11 3.500 12c4 1 .5 8 5 8M15.500 4c4.500 0 1 7 5 8-4 1-.5 8-5 8"/>',
+  kc1: '<path class="l g" d="M14.500 4h-5v16h5"/>',
+  kp1: '<path class="l g" d="M14.500 4c-5.500 5-5.500 11 0 16"/>',
+  kl1: '<path class="l g" d="M15 4c-5 0-1 7-6 8 5 1 1 8 6 8"/>',
+  go: '<path class="p" d="M12 3.500c5.300 0 9.500 3 9.500 6.800s-4.200 6.700-9.500 6.700c-1 0-2-.1-2.900-.3L4.500 21l1-6C3.700 13.800 2.500 12.200 2.500 10.300c0-3.800 4.200-6.800 9.500-6.800z"/><path class="k f" d="M8 9h8M8 12h5"/>',
+  gr: '<path class="p" d="M2.500 4h19v12.500H10.500L5.500 21l.7-4.500H2.500z"/><path class="k f" d="M6.500 8.500h11M6.500 12h7"/>',
+  gl: '<path class="l g" d="M3 20.500 9 13h12.500"/><path class="k f" d="M10.500 6h10M10.500 9.500h7"/><circle class="a" cx="3.200" cy="20.200" r="1.700"/>',
+  frente: '<path class="p" d="M3 3h10v10H3zM12 12h9v9h-9z"/><path class="m" d="M7.500 7.500h9v9h-9z"/>',
+  atras: '<path class="m" d="M7.500 7.500h9v9h-9z"/><path class="p" d="M3 3h8.500v8.500H3zM12.500 12.500H21V21h-8.500z"/>',
+  agrupar: '<path class="k f" d="M2.500 2.500h19v19h-19z" stroke-dasharray="2 2.200"/><path class="m" d="M5.500 5.500h7v7h-7z"/><circle class="p" cx="15" cy="15" r="4"/>',
+  desagrupar: '<path class="m" d="M2.500 2.500h8v8h-8z"/><circle class="p" cx="17" cy="17" r="4.500"/><path class="k g" d="m12.500 11.500 7-7M15.500 4h4.500v4.500"/>',
+  gira90: '<path class="p" d="M3 14h11v7H3z"/><path class="m" d="M15 21V9.500h6V21z" /><path class="k g" d="M4 10.500C4 6 7.500 3.500 12 4M9.500 1.500 12.500 4 10 7"/>',
+  alizq: '<path class="k g" d="M3.500 3v18"/><path class="m" d="M7 5.500h13.500v5H7z"/><path class="p" d="M7 13.500h8.500v5H7z"/>',
+  alcen: '<path class="m" d="M4 5h16v5H4z"/><path class="p" d="M7.500 14h9v5h-9z"/><path class="k g" d="M12 2.500v19"/>',
+  alder: '<path class="k g" d="M20.500 3v18"/><path class="m" d="M3.500 5.500H17v5H3.500z"/><path class="p" d="M8.500 13.500H17v5H8.500z"/>',
+  alsup: '<path class="k g" d="M3 3.500h18"/><path class="m" d="M5.500 7h5v13.500h-5z"/><path class="p" d="M13.500 7h5v8.500h-5z"/>',
+  alinf: '<path class="k g" d="M3 20.500h18"/><path class="m" d="M5.500 3.500h5V17h-5z"/><path class="p" d="M13.500 8.500h5V17h-5z"/>',
+  alrep: '<path class="k g" d="M3 3h18M3 21h18"/><path class="m" d="M6.500 7h11v3.500h-11zM6.500 13.500h11V17h-11z"/>',
+  nodomas: '<path class="l g" d="M3 19C5 9 10 6 14 8"/><circle class="a" cx="3" cy="19" r="1.700"/><circle class="a" cx="14" cy="8" r="1.700"/><path class="k gg" d="M18 13v7M14.500 16.500h7"/>',
+  nodomen: '<path class="l g" d="M3 19C5 9 10 6 14 8"/><circle class="a" cx="3" cy="19" r="1.700"/><circle class="a" cx="14" cy="8" r="1.700"/><path class="k gg" d="M14.500 16.500h7"/>',
+  suavizar: '<path class="p2" fill="none" d="M3 19 12 5l9 14" style="fill:none"/><path class="k g" d="M3 19C7.500 9.500 9 8 12 8s4.500 1.500 9 11"/>',
+  cerrarp: '<path class="p" d="M4 19 7 5l13 4-3 10z"/><path class="k gg" d="M4 19h13"/>',
+  apoli: '<path class="p" d="M3 4h8v8H3z"/><path class="k g" d="M12.500 12.500 15 15"/><path class="l g" d="M11 20.500 14 14l7-1.500"/><circle class="a" cx="11" cy="20.5" r="1.700"/><circle class="a" cx="14.5" cy="14" r="1.700"/><circle class="a" cx="21" cy="12.5" r="1.700"/>',
+  unirl: '<path class="l g" d="M3 6l7 6M21 6l-7 6"/><path class="k g" d="M10 12h4"/><circle class="a" cx="10" cy="12" r="1.700"/><circle class="a" cx="14" cy="12" r="1.700"/><path class="l f" d="M12 16v5M9.800 19l2.200 2 2.200-2"/>',
+  eds: '<path class="l g" d="M3 5.500h18"/><path class="k g" d="M3 12h18" stroke-dasharray="4 3"/><path class="l g" d="M3 18.500h18" stroke-dasharray=".1 3.500"/>',
+  elw: '<path class="l f" d="M3 4.500h18"/><path class="l gg" d="M3 10.500h18"/><path class="k" style="stroke-width:4.500" d="M4 18.500h16"/>',
+  epf: '<path class="l g" d="M3 7h11M10 17h11"/><path class="a" d="m21 7-7.500 4V3zM3 17l7.500-4v8z"/>',
+  efi: '<path class="p" d="M4 11.500 11.500 4l7.500 7.500-7.500 7.500z"/><path class="m" d="M4.200 11.700h14.600L11.500 19z"/><path class="l g" d="M9 6.500 6.500 4"/><path class="a" d="M20.500 15.500c1.200 1.800 1.500 2.600 1.500 3.400a1.700 1.700 0 0 1-3.400 0c0-.8.700-1.800 1.900-3.400z"/>',
+  sombra: '<path d="M7.500 8.500h14v13h-14z" fill="#8f97b8" stroke="none"/><path class="p" d="M3 4h14v13H3z"/>'
 };
 const svgI = k => `<svg class="ii" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 
@@ -1241,20 +1317,21 @@ if (innerWidth <= 860) U.panel = 0;
 let colAct = '';
 const PASO = 96 / 25.4 * 5; // cuadrícula de 5 mm
 const iman = v => U.iman ? Math.round(v / PASO) * PASO : v;
-const sinSel = () => !sel.size, sinAt = () => !atomosSel().length, sinGir = () => !atomosSel().length && ![...sel].some(k => item(P(), k)?.t === 'fig');
+const sinSel = () => !sel.size, sinAt = () => !atomosSel().length, sinGir = () => !atomosSel().length && ![...sel].some(k => girable(item(P(), k)));
 // [orden, texto, atajo, desactivado, marcado]
 const MENUS = [
   ['Archivo', [['nuevo', 'Nuevo'], ['abrir', 'Abrir…', 'Ctrl+O'], ['guardar', 'Guardar', 'Ctrl+S'], ['guardarcomo', 'Guardar una copia…', 'Ctrl+Mayús+S'], 0, ['png', 'Exportar como imagen PNG'], ['svg', 'Exportar como imagen SVG'], ['mol', 'Exportar molécula MOL (ChemSketch)', '', sinAt], ['abrir', 'Importar molécula MOL…'], 0, ['horizontal', 'Hoja horizontal', '', null, () => D.horizontal], ['imprimir', 'Imprimir o guardar en PDF…', 'Ctrl+P']]],
   ['Edición', [['deshacer', 'Deshacer', 'Ctrl+Z', () => hi <= 0], ['rehacer', 'Rehacer', 'Ctrl+Y', () => hi >= hist.length - 1], 0, ['cortar', 'Cortar', 'Ctrl+X', sinSel], ['copiar', 'Copiar', 'Ctrl+C', sinSel], ['pegar', 'Pegar', 'Ctrl+V', () => !porta], ['duplicar', 'Duplicar', 'Ctrl+D', sinSel], ['eliminar', 'Eliminar', 'Supr', sinSel], ['todosel', 'Seleccionar todo', 'Ctrl+A'], 0, ['copiarimg', 'Copiar como imagen (para Word)']]],
   ['Hojas', [['hnueva', 'Agregar hoja'], ['hdup', 'Duplicar hoja'], ['hren', 'Cambiar nombre…'], ['hquitar', 'Quitar hoja', '', () => D.pags.length < 2], 0, ['hizq', 'Mover antes', '', () => !pag], ['hder', 'Mover después', '', () => pag >= D.pags.length - 1], 0, ['hant', 'Hoja anterior', 'Re Pág', () => !pag], ['hsig', 'Hoja siguiente', 'Av Pág', () => pag >= D.pags.length - 1], 0, ['encabezado', 'Poner encabezado de práctica'], ['enunciado', 'Agregar enunciado numerado…']]],
-  ['Herramientas', [['propiedades', 'Propiedades de la estructura…', 'Alt+P', sinAt], ['ordenar', 'Ordenar estructura', 'F9', () => atomosSel().length < 2], ['hs', 'Mostrar o quitar hidrógenos', '', sinAt], 0, ['girai', 'Girar 30° a la izquierda', '', sinGir], ['girad', 'Girar 30° a la derecha', '', sinGir], ['voltx', 'Voltear en horizontal', '', sinGir], ['volty', 'Voltear en vertical', '', sinGir], ['agrandar', 'Agrandar', '', sinSel], ['reducir', 'Reducir', '', sinSel], 0, ['agrupar', 'Agrupar', 'Ctrl+G', () => sel.size < 2], ['desagrupar', 'Desagrupar', '', () => ![...sel].some(k => item(P(), k)?.g)], 0, ['numerar', 'Numerar átomos…'], ['sinnum', 'Quitar la numeración', '', sinAt], ['rs', 'Mostrar R/S y E/Z', '', null, () => D.rs], 0, ['alizq', 'Alinear a la izquierda', '', () => unidades().length < 2], ['almed', 'Alinear al centro de la fila', '', () => unidades().length < 2], ['aldist', 'Repartir en la fila', '', () => unidades().length < 3]]],
+  ['Herramientas', [['propiedades', 'Propiedades de la estructura…', 'Alt+P', sinAt], ['ordenar', 'Ordenar estructura', 'F9', () => atomosSel().length < 2], ['hs', 'Mostrar o quitar hidrógenos', '', sinAt], 0, ['girai', 'Girar 30° a la izquierda', '', sinGir], ['girad', 'Girar 30° a la derecha', '', sinGir], ['voltx', 'Voltear en horizontal', '', sinGir], ['volty', 'Voltear en vertical', '', sinGir], ['agrandar', 'Agrandar', '', sinSel], ['reducir', 'Reducir', '', sinSel], 0, ['numerar', 'Numerar átomos…'], ['sinnum', 'Quitar la numeración', '', sinAt], ['rs', 'Mostrar R/S y E/Z', '', null, () => D.rs]]],
+  ['Objeto', [['frente', 'Traer al frente', '', sinSel], ['atras', 'Enviar atrás', '', sinSel], 0, ['agrupar', 'Agrupar', 'Ctrl+G', () => sel.size < 2], ['desagrupar', 'Desagrupar', '', () => ![...sel].some(k => item(P(), k)?.g)], 0, ['voltx', 'Voltear en horizontal', '', sinGir], ['volty', 'Voltear en vertical', '', sinGir], ['gira90', 'Girar 90°', '', sinGir], 0, ...[['alizq', 'Alinear a la izquierda'], ['alcen', 'Centrar en columna'], ['alder', 'Alinear a la derecha'], ['alsup', 'Alinear arriba'], ['almed', 'Centrar en fila'], ['alinf', 'Alinear abajo']].map(([c, t]) => [c, t, '', () => unidades().length < 2]), ['aldist', 'Repartir en horizontal', '', () => unidades().length < 3], ['alrep', 'Repartir en vertical', '', () => unidades().length < 3], 0, ['ednodos', 'Editar nodos'], ['nodomas', 'Agregar nodo', '', () => sinPoli()], ['nodomen', 'Quitar nodo', '', () => sinPoli()], ['suavizar', 'Suavizar o hacer recta', '', () => sinPoli()], ['cerrarp', 'Cerrar o abrir la figura', '', () => sinPoli()], ['apoli', 'Convertir en línea con nodos', '', () => ![...sel].some(k => CONV.includes(item(P(), k)?.t))], ['unirl', 'Unir líneas', '', () => abiertas().length < 2]]],
   ['Plantillas', [['vermol', 'Ventana de plantillas…', 'F8'], ['guardarplan', 'Guardar lo elegido como plantilla…', '', sinSel], 0, ['radicales', 'Tabla de radicales…', 'F6'], ['periodica', 'Tabla periódica…', 'F7'], 0, ['verejer', 'Generar ejercicios'], 0, ['ani7', 'Anillo de 7: cicloheptano'], ['ani8', 'Anillo de 8: ciclooctano'], ['grupos', 'Grupos en fórmula corta…']]],
   ['Opciones', [['alumno', 'Versión del alumno (sin respuestas)', '', null, () => vista === 'alumno'], 0, ['oreglas', 'Reglas en milímetros', '', null, () => U.reglas], ['omargen', 'Guías de margen', '', null, () => U.margen], ['ogrid', 'Cuadrícula de 5 mm', 'Ctrl+Mayús+G', null, () => U.grid], ['oiman', 'Ajustar a la cuadrícula', 'Ctrl+Q', null, () => U.iman], ['opanel', 'Panel de la derecha', 'F4', null, () => U.panel], 0, ['cesq', 'Carbonos: solo líneas', '', null, () => D.carbono === 'esq'], ['cterm', 'Carbonos: CH₃ en las puntas', '', null, () => D.carbono === 'term'], ['ctodo', 'Carbonos: todos escritos', '', null, () => D.carbono === 'todo'], ['ocirc', 'Benceno con círculo', '', null, () => D.circulo], 0, ['botonesat', 'Botones de la barra de átomos…'], ['guardaresp', 'Guardar mi espacio de trabajo'], ['volveresp', 'Volver a mi espacio guardado', '', () => !localStorage.getItem('quimalia-espacio')], ['restablecer', 'Espacio de trabajo inicial']]],
   ['Complementos', [['pubchem', 'Buscar en PubChem (internet)', '', sinAt], ['propiedades', 'Calcular LogP y propiedades…', '', sinAt], ['rs', 'Mostrar R/S y E/Z', '', null, () => D.rs], 0, ['ketcher', 'Abrir Ketcher']]],
   ['Ayuda', [['guia', 'Primeros pasos'], ['atajos', 'Atajos del teclado'], 0, ['acerca', 'Acerca de Quimalia']]]
 ];
 const ACC = { // acción: título (el ícono está en iconos.js; si no hay, se usa el texto)
-  nuevo: 'Nuevo', hnueva: 'Agregar hoja', hquitar: 'Quitar hoja', abrir: 'Abrir (Ctrl+O)', guardar: 'Guardar (Ctrl+S)', imprimir: 'Imprimir o PDF (Ctrl+P)', deshacer: 'Deshacer (Ctrl+Z)', rehacer: 'Rehacer (Ctrl+Y)', eliminar: 'Eliminar (Supr)', cortar: 'Cortar (Ctrl+X)', copiar: 'Copiar (Ctrl+C)', pegar: 'Pegar (Ctrl+V)', zmas: 'Acercar', zmenos: 'Alejar', vhoja: 'Ver la hoja entera', vancho: 'Ajustar al ancho', vermol: 'Ventana de plantillas (F8)', radicales: 'Tabla de radicales (F6)', propiedades: 'Propiedades de la estructura (Alt+P)', copiarimg: 'Copiar como imagen (para Word)', pubchem: 'Buscar en PubChem (internet)', ketcher: 'Abrir el editor Ketcher completo', rs: 'Mostrar R/S y E/Z', ogrid: 'Cuadrícula', oiman: 'Ajustar a la cuadrícula (Ctrl+Q)', opanel: 'Mostrar u ocultar el panel (F4)', ordenar: 'Ordenar estructura (F9)', hs: 'Mostrar o quitar hidrógenos', girai: 'Girar a la izquierda', girad: 'Girar a la derecha', voltx: 'Voltear en horizontal', volty: 'Voltear en vertical', agrandar: 'Agrandar', reducir: 'Reducir', tablagrupos: 'Más grupos: OCH3, CN, CONH2, R, X…', aminos: 'Aminoácidos', numerar: 'Numerar átomos con clic', alizq: 'Alinear a la izquierda', almed: 'Alinear al centro de la fila', aldist: 'Repartir en la fila', encabezado: 'Poner encabezado de práctica', enunciado: 'Agregar enunciado numerado'
+  nuevo: 'Nuevo', hnueva: 'Agregar hoja', hquitar: 'Quitar hoja', abrir: 'Abrir (Ctrl+O)', guardar: 'Guardar (Ctrl+S)', imprimir: 'Imprimir o PDF (Ctrl+P)', deshacer: 'Deshacer (Ctrl+Z)', rehacer: 'Rehacer (Ctrl+Y)', eliminar: 'Eliminar (Supr)', cortar: 'Cortar (Ctrl+X)', copiar: 'Copiar (Ctrl+C)', pegar: 'Pegar (Ctrl+V)', zmas: 'Acercar', zmenos: 'Alejar', vhoja: 'Ver la hoja entera', vancho: 'Ajustar al ancho', vermol: 'Ventana de plantillas (F8)', radicales: 'Tabla de radicales (F6)', propiedades: 'Propiedades de la estructura (Alt+P)', copiarimg: 'Copiar como imagen (para Word)', pubchem: 'Buscar en PubChem (internet)', ketcher: 'Abrir el editor Ketcher completo', rs: 'Mostrar R/S y E/Z', ogrid: 'Cuadrícula', oiman: 'Ajustar a la cuadrícula (Ctrl+Q)', opanel: 'Mostrar u ocultar el panel (F4)', ordenar: 'Ordenar estructura (F9)', hs: 'Mostrar o quitar hidrógenos', girai: 'Girar a la izquierda', girad: 'Girar a la derecha', voltx: 'Voltear en horizontal', volty: 'Voltear en vertical', agrandar: 'Agrandar', reducir: 'Reducir', tablagrupos: 'Más grupos: OCH3, CN, CONH2, R, X…', aminos: 'Aminoácidos', numerar: 'Numerar átomos con clic', alizq: 'Alinear a la izquierda', alcen: 'Centrar en columna', alder: 'Alinear a la derecha', alsup: 'Alinear arriba', almed: 'Centrar en fila', alinf: 'Alinear abajo', aldist: 'Repartir en horizontal', alrep: 'Repartir en vertical', frente: 'Traer al frente', atras: 'Enviar atrás', agrupar: 'Agrupar (Ctrl+G)', desagrupar: 'Desagrupar', gira90: 'Girar 90°', imagen: 'Insertar imagen', sombra: 'Sombra', nodomas: 'Agregar nodo', nodomen: 'Quitar nodo (Supr)', suavizar: 'Suavizar o hacer recta', cerrarp: 'Cerrar o abrir la figura', apoli: 'Convertir en línea con nodos', unirl: 'Unir líneas', encabezado: 'Poner encabezado de práctica', enunciado: 'Agregar enunciado numerado'
 };
 const TXTB = { pubchem: 'PubChem', ketcher: 'Ketcher', rs: 'R/S', aminos: '<span class="aa">Ala</span><span class="aa">Gly</span>' };
 const acciones = l => l.map(c => !c ? '<i></i>' : `<button data-cmd="${c}" title="${ACC[c]}" aria-label="${ACC[c]}">${IC[c] ? svgI(c) : TXTB[c]}</button>`).join('');
@@ -1307,12 +1384,12 @@ function propiedades() {
 // Alinear: cada molécula u objeto es una unidad
 function unidades() {
   const p = P(), nu = numeros(), v = new Set(atomosSel()), r = []; while (v.size) { const c = [...componente(p, [v.values().next().value])]; c.forEach(i => v.delete(i)); r.push({ it: c.map(i => p.a[i]), c: unir(c.map(i => caja(p, 'a' + i))) }); }
-  for (const k of sel) if (k[0] === 'o') r.push({ it: [item(p, k)], c: caja(p, k, nu.get(item(p, k))) }); return r;
+  for (const k of sel) if (k[0] === 'o') r.push({ it: [item(p, k)], c: caja(p, k, nu.get(item(p, k))) }); const gs = {}; return r.filter(u => { const g = u.it[0]?.g; if (!g) return true; if (!gs[g]) { gs[g] = u; return true; } gs[g].it.push(...u.it); gs[g].c = unir([gs[g].c, u.c]); return false; }); // un grupo cuenta como una sola pieza
 }
 const llevar = (u, dx, dy) => mover(new Map(u.it.map(o => [o, { ...o }])), dx, dy);
 function escalar(f) {
   const p = P(), { f: m } = foto(), c = unir([...sel].map(k => caja(p, k, 9))), cx = (c[0] + c[2]) / 2, cy = (c[1] + c[3]) / 2;
-  for (const [o, v] of m) { for (const k of ['x', 'x1', 'x2', 'cx']) if (v[k] !== undefined) o[k] = cx + (v[k] - cx) * f; for (const k of ['y', 'y1', 'y2', 'cy']) if (v[k] !== undefined) o[k] = cy + (v[k] - cy) * f; if (o.t === 'text') o.size = Math.max(8, Math.min(60, Math.round(o.size * f))); } hecho();
+  for (const [o, v] of m) { for (const k of ['x', 'x1', 'x2', 'cx']) if (v[k] !== undefined) o[k] = cx + (v[k] - cx) * f; for (const k of ['y', 'y1', 'y2', 'cy']) if (v[k] !== undefined) o[k] = cy + (v[k] - cy) * f; if (v.pts) o.pts = v.pts.map(q => [cx + (q[0] - cx) * f, cy + (q[1] - cy) * f]); if (o.size) o.size = Math.max(8, Math.min(60, Math.round(o.size * f))); if (v.w) o.w = v.w * f; } hecho();
 }
 // Reglas
 let puntero = null;
@@ -1327,6 +1404,7 @@ function reglas() {
 }
 const guias = () => { let s = ''; if (U.grid) { for (let x = PASO; x < W(); x += PASO) s += `M${x.toFixed(1)} 0V${H()}`; for (let y = PASO; y < H(); y += PASO) s += `M0 ${y.toFixed(1)}H${W()}`; s = `<path d="${s}" stroke="#dbe3f7" stroke-width=".8" fill="none"/>`; } if (U.margen) s += `<path d="M11 0V${H()}M${W() - 11} 0V${H()}M0 11H${W()}M0 ${H() - 11}H${W()}" stroke="#8a8f99" stroke-width=".7" stroke-dasharray="4 3"/><rect x="48" y="48" width="${W() - 96}" height="${H() - 96}" fill="none" stroke="#6f7683" stroke-width=".7" stroke-dasharray="4 3"/>`; return s; };
 function vistaU() { document.body.classList.toggle('sinpanel', !U.panel); document.body.classList.toggle('sinreglas', !U.reglas); document.body.classList.toggle('dib', !!U.dib); $$('[data-modo]').forEach(b => { const o = +b.dataset.modo === U.dib; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); }); }
+const PROPIAS = ['line', 'rect', 'arc', 'poli', 'mano', 'bloq', 'corch', 'globo', 'tabla']; // herramientas del modo Dibujo
 const cambiaU = (k, aj) => { U[k] = U[k] ? 0 : 1; vistaU(); if (aj) ajustar(); todo(); };
 const irHoja = n => { if (n < 0 || n >= D.pags.length) return; pag = n; sel.clear(); hov = null; $('#stage').scrollTop = 0; todo(); };
 const conPanel = t => { U.panel = 1; vistaU(); verTab(t); todo(); };
@@ -1338,8 +1416,6 @@ const cmdEspacio = {
   hizq() { if (!pag) return; const [x] = D.pags.splice(pag, 1); D.pags.splice(--pag, 0, x); hecho(); }, hder() { if (pag >= D.pags.length - 1) return; const [x] = D.pags.splice(pag, 1); D.pags.splice(++pag, 0, x); hecho(); }, hant() { irHoja(pag - 1); }, hsig() { irHoja(pag + 1); },
   vhoja() { zoom = Math.max(.2, Math.min(($('#stage').clientHeight - 24) / H(), ($('#stage').clientWidth - 24) / W())); todo(); }, vancho() { ajustar(); todo(); },
   propiedades, agrandar() { escalar(1.15); }, reducir() { escalar(1 / 1.15); }, numerar() { pideNumeros(); }, botonesat() { botonesAt(); }, tabla() { tablaPeriodica(); }, sinnum() { for (const i of componente(P(), atomosSel())) for (const k of ['n', 'np', 'ns', 'nf', 'nt']) delete P().a[i][k]; hecho(); }, aminos() { tablaRadicales('Ala'); }, rs() { D.rs = !D.rs; hecho(); if (D.rs) avisar('Se muestran R/S y E/Z. En la versión Alumno no aparecen'); },
-  alizq() { const u = unidades(), m = Math.min(...u.map(q => q.c[0])); u.forEach(q => llevar(q, m - q.c[0], 0)); hecho(); }, almed() { const u = unidades(), y = u.map(q => (q.c[1] + q.c[3]) / 2), m = y.reduce((a, b) => a + b) / y.length; u.forEach((q, i) => llevar(q, 0, m - y[i])); hecho(); },
-  aldist() { const u = unidades().sort((a, b) => a.c[0] - b.c[0]), an = u.reduce((s, q) => s + q.c[2] - q.c[0], 0), ini = u[0].c[0], fin = Math.max(...u.map(q => q.c[2])), g = (fin - ini - an) / (u.length - 1); let x = ini; for (const q of u) { llevar(q, x - q.c[0], 0); x += q.c[2] - q.c[0] + g; } hecho(); },
   pubchem() { const r = aOCL(P(), [...componente(P(), atomosSel())]); if (r.comod) return mensaje('No se puede buscar', 'La estructura tiene R, X, Ar, A, Q, listas o etiquetas propias.'); window.open('https://pubchem.ncbi.nlm.nih.gov/#query=' + encodeURIComponent(r.mol.toIsomericSmiles()), '_blank', 'noopener'); },
   alumno() { vista = vista === 'alumno' ? 'profe' : 'alumno'; sel.clear(); todo(); }, ani7() { usar({ t: 'ring', n: 7 }); todo(); }, ani8() { usar({ t: 'ring', n: 8 }); todo(); }, tablagrupos() { cmd.grupos(); },
   grupos() { const g = ['Grupos', 'Anillos grandes'].map(n => TOOLS.findIndex(t => t[0] === n)); dialogo(`<h2>Más grupos y anillos</h2><p class="nota">Elige uno y haz clic en la hoja o sobre un átomo.</p><div class="radb" id="mg">${g.map(a => TOOLS[a][1].map((_, b) => boton(a, b)).join('')).join('')}</div><div class="pie"><button id="g0">Cancelar</button></div>`); $('#g0').onclick = () => dlg.close(); $('#mg').onclick = () => dlg.close(); },
@@ -1348,7 +1424,7 @@ const cmdEspacio = {
   guia() { dialogo('<h2>Primeros pasos</h2><ol style="padding-left:20px;display:grid;gap:8px"><li><b>Dibuja:</b> elige un enlace arriba o un anillo a la derecha y haz clic en la hoja.</li><li><b>Cambia un átomo:</b> elige N, O o Cl a la izquierda y haz clic sobre la punta de un enlace.</li><li><b>Mueve:</b> con la flecha de Seleccionar, haz clic en la molécula y arrástrala. Otro clic elige un solo átomo.</li><li><b>Arma la práctica:</b> en Plantillas abre «Generar ejercicios», elige el tipo y el tema; las respuestas salen en rojo.</li><li><b>Entrega:</b> en Opciones activa «Versión del alumno» para ocultar las respuestas, e imprime.</li></ol><div class="pie"><button class="pri" id="g0">Empezar</button></div>'); $('#g0').onclick = () => dlg.close(); },
   atajos() { dialogo(`<h2>Atajos del teclado</h2><div class="atajos">${[['Esc', 'Seleccionar'], ['C N O S P F H I B L', 'Cambian el átomo bajo el puntero (B: Br, L: Cl)'], ['1 2 3', 'Enlace simple, doble o triple bajo el puntero'], ['+ −', 'Carga del átomo bajo el puntero'], ['Flechas', 'Mueven lo seleccionado (con Mayús, más)'], ['Supr', 'Eliminar'], ['Ctrl+Z / Ctrl+Y', 'Deshacer / rehacer'], ['Ctrl+D', 'Duplicar'], ['Ctrl+rueda', 'Acercar o alejar'], ['F4', 'Mostrar u ocultar el panel'], ['F6 / F7 / F8', 'Radicales / tabla periódica / moléculas'], ['F9', 'Ordenar estructura'], ['Alt+P', 'Propiedades'], ['Re Pág / Av Pág', 'Cambiar de hoja']].map(([a, b]) => `<kbd>${a}</kbd><span>${b}</span>`).join('')}</div><div class="pie"><button class="pri" id="g0">Cerrar</button></div>`); $('#g0').onclick = () => dlg.close(); }
 };
-const MARCA = { rs: () => D.rs, ogrid: () => U.grid, oiman: () => U.iman, numerar: () => tool.t === 'num' }, APAGA = Object.fromEntries(MENUS.flatMap(m => m[1]).filter(o => o && o[3]).map(o => [o[0], o[3]]));
+const MARCA = { rs: () => D.rs, ogrid: () => U.grid, oiman: () => U.iman, numerar: () => tool.t === 'num', sombra: () => estAct('sh') }, APAGA = Object.fromEntries(MENUS.flatMap(m => m[1]).filter(o => o && o[3]).map(o => [o[0], o[3]]));
 function botones() {
   $$('.barra [data-cmd],.tira [data-cmd],#festado>[data-cmd]').forEach(b => { const c = b.dataset.cmd; b.disabled = !!APAGA[c]?.(); if (MARCA[c]) { const o = !!MARCA[c](); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); } });
   const z = $('#zsel'), v = Math.round(zoom * 100) + '%'; z.options[0].textContent = v; z.selectedIndex = 0;
@@ -1372,7 +1448,7 @@ function montarEspacio() {
   $('#zsel').onchange = e => { const v = e.target.value; zoom = v / 100; todo(); e.target.blur(); };
   $('#paleta').innerHTML = '<button class="nada" data-c="" title="Sin color (negro)" aria-label="Sin color">✕</button>' + PALETA.map((c, i) => `<button data-c="${c}" style="background:${c}" title="${NOMC[i]}" aria-label="Color ${NOMC[i].toLowerCase()}"></button>`).join(''); $('#paleta').onclick = e => { const b = e.target.closest('[data-c]'); if (b) pintarColor(b.dataset.c); };
   document.addEventListener('pointerdown', e => { if (!e.target.closest('#menus')) cerrarMenus(); });
-  $('#barra1').addEventListener('click', e => { const b = e.target.closest('[data-modo]'); if (b) { U.dib = +b.dataset.modo; if (U.dib ? tool.t === 'bond' || tool.t === 'chain' : tool.t === 'line' || tool.t === 'rect') usar({ t: 'sel' }); vistaU(); todo(); } }); $('#fpest').onclick = e => { const b = e.target.closest('[data-pest]'); if (!b) return; U.panel = b.dataset.pest === 'sel' ? 0 : 1; tab = b.dataset.pest; vistaU(); todo(); }; $('#colorx').onchange = e => pintarColor(e.target.value);
+  $('#barra1').addEventListener('click', e => { const b = e.target.closest('[data-modo]'); if (b) { U.dib = +b.dataset.modo; if (U.dib ? !['sel', 'text'].includes(tool.t) : PROPIAS.includes(tool.t) || tool.giro || tool.nodo) { const s = sel; usar({ t: 'sel' }); sel = s; } cierraFly(); vistaU(); todo(); } }); $('#fpest').onclick = e => { const b = e.target.closest('[data-pest]'); if (!b) return; U.panel = b.dataset.pest === 'sel' ? 0 : 1; tab = b.dataset.pest; vistaU(); todo(); }; $('#colorx').onchange = e => pintarColor(e.target.value);
   $('#stage').addEventListener('scroll', reglas); $('#stage').addEventListener('pointermove', e => { puntero = [e.clientX, e.clientY]; reglas(); }); $('#stage').addEventListener('pointerleave', () => { puntero = null; reglas(); }); vistaU();
 }
 
@@ -1616,8 +1692,8 @@ function montarAt() {
   const v = document.createElement('div'); v.id = 'volante'; v.hidden = true; document.body.append(v); try { leeAT(JSON.parse(localStorage.getItem('quimalia-espacio'))?.at); } catch { } barraAt();
   document.addEventListener('pointerdown', e => { if (!e.target.closest('#volante,[data-fly]')) cierraFly(); });
   document.addEventListener('click', e => { // corre después del manejador general, que ya eligió la herramienta
-    const f = e.target.closest('#atomos [data-fly]'); if (f) { const k = f.dataset.fly, ab = !v.hidden && v.dataset.k === k; return ab ? cierraFly() : abreFly(k, f); }
-    if (!e.target.closest('#volante button')) return; const t = e.target.closest('[data-t]'); if (t && FLY[v.dataset.k]) { FL[v.dataset.k] = +t.dataset.t.split(',')[1]; barraAt(); } cierraFly(); todo();
+    const f = e.target.closest('.tira [data-fly]'); if (f) { const k = f.dataset.fly, ab = !v.hidden && v.dataset.k === k; return ab ? cierraFly() : abreFly(k, f); }
+    if (!e.target.closest('#volante button')) return; const t = e.target.closest('[data-t]'); if (t && FLY[v.dataset.k]) { FL[v.dataset.k] = +t.dataset.t.split(',')[1]; barraAt(); barraDib(); } cierraFly(); todo();
   });
   addEventListener('resize', barraAt); addEventListener('keydown', e => { if (e.key === 'Escape') cierraFly(); });
 }
@@ -1667,6 +1743,261 @@ function pideNumeros() {
   dlg.oninput = pinta; pinta(); const ok = () => { Object.assign(NUM, lee()); dlg.oninput = null; dlg.close(); usar({ t: 'num' }); todo(); }; $('#nn').onclick = () => { dlg.oninput = null; dlg.close(); }; $('#ny').onclick = ok; dlg.querySelectorAll('input').forEach(t => t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }); $('#ny').focus();
 }
 
+// ===== Modo Dibujo: figuras, estilos, nodos, orden, tablas, corchetes, globos e imágenes =====
+// Todo objeto con dos puntos (x1,y1)-(x2,y2) es "de puntas" o "de caja"; poli guarda pts. Estilo: lw grosor, ds trazo, fi relleno, fp trama, sh sombra, pf/pi puntas.
+const TIPOP = ['line', 'arrow', 'curve', 'arc', 'bloq', 'poli'], TIPOC = ['rect', 'corch', 'globo', 'tabla', 'img', 'fig'], GIRAC = ['rect', 'corch', 'img', 'fig'], NUEVAS = ['line', 'rect', 'arc', 'poli', 'bloq', 'corch', 'globo', 'tabla', 'img'];
+const ADM = { line: 'lw ds pf pi sh', arc: 'lw ds pf pi sh', poli: 'lw ds pf pi fi fp sh', rect: 'lw ds fi fp sh', bloq: 'lw ds fi fp sh', globo: 'lw ds fi fp sh', tabla: 'lw fi fp sh', corch: 'lw sh' };
+const admite = (o, k) => !!ADM[o?.t]?.split(' ').includes(k) && !(o.t === 'poli' && (k[0] === 'f' ? !o.ce : k[0] === 'p' && o.ce));
+const EST = {}; // estilo de lo próximo que se dibuje
+const RD = Math.PI / 180, rota = (x, y, cx, cy, t) => { const c = Math.cos(t), s = Math.sin(t); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
+const cen = o => ({ cx: (o.x1 + o.x2) / 2, cy: (o.y1 + o.y2) / 2, w: Math.abs(o.x2 - o.x1) / 2, h: Math.abs(o.y2 - o.y1) / 2 });
+const f1 = n => (Math.round(n * 100) / 100).toString(), xy = p => f1(p[0]) + ' ' + f1(p[1]);
+const lados = pts => [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))];
+const capa = o => o.z ?? (o.t === 'fig' || o.t === 'img' ? -.5 : 0), ordenO = p => Object.keys(p.o).sort((a, b) => capa(p.o[a]) - capa(p.o[b]) || a - b);
+
+// --- geometría ---
+function curvas(p, ce) { // suaviza una lista de puntos (Catmull-Rom a Bézier)
+  const n = p.length, q = i => ce ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))], r = [];
+  for (let i = 0; i < (ce ? n : n - 1); i++) { const a = q(i - 1), b = q(i), c = q(i + 1), d = q(i + 2); r.push([b, [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6], [c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6], c]); } return r;
+}
+const bez = ([a, b, c, d], t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]); };
+function arco(o) { // arco que va de un punto al otro y abre `an` grados
+  const an = o.an * RD, L = dist(o.x1, o.y1, o.x2, o.y2) || .01, R = Math.abs(L / 2 / Math.sin(an / 2)), t = Math.atan2(o.y2 - o.y1, o.x2 - o.x1), s = Math.sign(an), t0 = t - an / 2, cx = o.x1 - s * R * Math.sin(t0), cy = o.y1 + s * R * Math.cos(t0), a0 = Math.atan2(o.y1 - cy, o.x1 - cx);
+  return { R, t0, t1: t + an / 2, en: f => [cx + R * Math.cos(a0 + an * f), cy + R * Math.sin(a0 + an * f)] };
+}
+function bloque(o) { // flecha gruesa
+  const L = dist(o.x1, o.y1, o.x2, o.y2) || .01, t = Math.atan2(o.y2 - o.y1, o.x2 - o.x1), g = (o.gr || 28) / 2, d = o.k === 'doble', c = Math.min(L * (d ? .45 : .7), g * 1.4), e = g * .48;
+  return (d ? [[0, 0], [c, -g], [c, -e], [L - c, -e], [L - c, -g], [L, 0], [L - c, g], [L - c, e], [c, e], [c, g]] : [[0, -e], [L - c, -e], [L - c, -g], [L, 0], [L - c, g], [L - c, e], [0, e]]).map(([x, y]) => rota(o.x1 + x, o.y1 + y, o.x1, o.y1, t));
+}
+function globo(o) { // contorno del globo con su pico
+  const { cx, cy, w, h } = cen(o), T = [o.cx, o.cy], dx = (T[0] - cx) / (w || 1), dy = (T[1] - cy) / (h || 1);
+  if (o.k === 'lin') return [T, [T[0] < cx ? cx - w : cx + w, cy + h], [T[0] < cx ? cx + w : cx - w, cy + h]];
+  if (o.k === 'rect') {
+    const e = [[cx - w, cy - h], [cx + w, cy - h], [cx + w, cy + h], [cx - w, cy + h]]; if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) return e;
+    const hor = Math.abs(dy) >= Math.abs(dx), k = hor ? (dy < 0 ? 0 : 2) : dx > 0 ? 1 : 3, b = Math.min(10, (hor ? w : h) * .4), m = hor ? Math.max(cx - w + b * 1.6, Math.min(cx + w - b * 1.6, cx + (T[0] - cx) * .5)) : Math.max(cy - h + b * 1.6, Math.min(cy + h - b * 1.6, cy + (T[1] - cy) * .5)), s = k < 2 ? 1 : -1, f = hor ? e[k][1] : e[k][0];
+    e.splice(k + 1, 0, hor ? [m - s * b, f] : [f, m - s * b], T, hor ? [m + s * b, f] : [f, m + s * b]); return e;
+  }
+  const fuera = Math.hypot(dx, dy) > 1, a = Math.atan2(dy, dx), g = fuera ? .2 : 0, r = []; for (let i = 0; i <= 48; i++) { const t = a + g + (2 * Math.PI - 2 * g) * i / 48; r.push([cx + w * Math.cos(t), cy + h * Math.sin(t)]); } if (fuera) r.push(T); return r;
+}
+function contorno(o) { // puntos del borde: sirven para tocar, medir y convertir
+  if (o.t === 'arc') { const a = arco(o); return Array.from({ length: 33 }, (_, i) => a.en(i / 32)); }
+  if (o.t === 'poli') return o.cu ? [o.pts[0], ...curvas(o.pts, o.ce).flatMap(c => [1, 2, 3, 4, 5, 6, 7, 8].map(i => bez(c, i / 8)))] : o.pts;
+  if (o.t === 'bloq') return bloque(o); if (o.t === 'globo') return globo(o); if (o.t === 'line') return [[o.x1, o.y1], [o.x2, o.y2]];
+  const { cx, cy, w, h } = cen(o), r = o.t === 'rect' && o.k === 'oval' ? Array.from({ length: 48 }, (_, i) => [cx + w * Math.cos(i * Math.PI / 24), cy + h * Math.sin(i * Math.PI / 24)]) : [[cx - w, cy - h], [cx + w, cy - h], [cx + w, cy + h], [cx - w, cy + h]];
+  return o.r ? r.map(p => rota(...p, cx, cy, o.r * RD)) : r;
+}
+const cerrado = o => ['rect', 'bloq', 'tabla', 'img', 'corch'].includes(o.t) || (o.t === 'globo' && o.k !== 'lin') || !!o.ce;
+const dentroDe = (c, x, y) => { let d = false; for (let i = 0, j = c.length - 1; i < c.length; j = i++) if ((c[i][1] > y) !== (c[j][1] > y) && x < (c[j][0] - c[i][0]) * (y - c[i][1]) / (c[j][1] - c[i][1]) + c[i][0]) d = !d; return d; };
+const aBorde = (c, x, y, ce) => { let m = 1e9; for (let i = ce ? 0 : 1; i < c.length; i++) { const [a, b] = c[(i || c.length) - 1], [u, v] = c[i], t = Math.max(0, Math.min(1, ((x - a) * (u - a) + (y - b) * (v - b)) / ((u - a) ** 2 + (v - b) ** 2 || 1))); m = Math.min(m, dist(a + t * (u - a), b + t * (v - b), x, y)); } return m; };
+function cajaO(o) { const c = lados(contorno(o)), e = 4 + (o.lw || 1) / 2 + (o.pf || o.pi ? 4 : 0); if (o.t === 'globo') { c[0] = Math.min(c[0], o.x1, o.x2); c[1] = Math.min(c[1], o.y1, o.y2); } if (o.t === 'corch' && !o.r) { if (o.bot) { c[2] += 4 + anchoT(tramos(o.bot, true), 13); c[3] += 6; } if (o.top) { c[2] = Math.max(c[2], Math.max(o.x1, o.x2) + 4 + anchoT(tramos(o.top, true), 13)); c[1] -= 6; } } return [c[0] - e, c[1] - e, c[2] + e, c[3] + e]; }
+const relleno = o => !!o.fi && cerrado(o) && o.t !== 'corch';
+function tocaO(o, x, y) {
+  const c = contorno(o); if (o.t === 'tabla' || o.t === 'img') return dentroDe(c, x, y) || aBorde(c, x, y, 1) < 5; if (relleno(o) && dentroDe(c, x, y)) return true;
+  if (o.t === 'globo') { const b = cen(o); if (Math.abs(x - b.cx) < b.w && Math.abs(y - b.cy) < b.h && o.s) return true; }
+  if (o.t === 'corch') { const b = cen(o), [u, v] = rota(x, y, b.cx, b.cy, -(o.r || 0) * RD); return Math.abs(v - b.cy) < b.h + 5 && ((!o.un || !o.fx) && Math.abs(u - b.cx + b.w) < 10 || (!o.un || o.fx) && Math.abs(u - b.cx - b.w) < 10); }
+  return aBorde(c, x, y, cerrado(o)) < (o.t === 'line' ? 9 : 7) + (o.lw || 0) / 2;
+}
+
+// --- pintar ---
+let _pat = 0;
+const RAYAS = w => ['', [w * 3 + 3, w * 2 + 2.500], [.01, w * 2 + 2], [w * 4 + 5, w * 2 + 2.500, .01, w * 2 + 2.500]];
+function cabeza([x, y], t, tipo, w, c) { // punta de línea: 1 llena, 2 abierta, 3 media, 4 círculo, 5 rombo
+  const l = 7.500 + w * 2, k = .42, P = (d, a) => xy([x - d * Math.cos(t + a), y - d * Math.sin(t + a)]), q = l / Math.cos(k);
+  if (tipo === 4) return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(2 + w)}" fill="${c}"/>`; if (tipo === 5) { const e = l * .55; return `<path d="M${P(-e, 0)}L${P(e, Math.PI / 2)}L${P(e, 0)}L${P(-e, Math.PI / 2)}Z" fill="${c}"/>`; }
+  if (tipo === 2) return `<path d="M${P(q, -k)}L${f1(x)} ${f1(y)}L${P(q, k)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<path d="M${f1(x)} ${f1(y)}L${P(q, -k)}L${P(l * .72, 0)}${tipo === 3 ? '' : 'L' + P(q, k)}Z" fill="${c}"/>`;
+}
+function camino(o) { // {d, i, f, ti, tf}: trazado y dirección en cada punta
+  const Z = o.pts || [[o.x1, o.y1], [o.x2, o.y2]], ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]); let p = Z.map(q => [...q]), n = p.length - 1, ti, tf, A;
+  if (o.t === 'arc') { A = arco(o); ti = A.t0 + Math.PI; tf = A.t1; } else if (o.cu && n > 0) { const c = curvas(p, o.ce); ti = ang(c[0][1], c[0][0]); tf = ang(c.at(-1)[2], c.at(-1)[3]); if (dist(...c.at(-1)[2], ...c.at(-1)[3]) < .1) tf = ang(p[n - 1], p[n]); } else { ti = ang(p[1] || p[0], p[0]); tf = ang(p[n - 1] || p[n], p[n]); }
+  const w = o.lw || 1.1, r = t => t === 1 || t === 3 ? (7.500 + w * 2) * .6 : 0, ini = p[0].slice(), fin = p[n].slice();
+  if (!o.ce) { const a = r(o.pi), b = r(o.pf); p[0] = [p[0][0] - a * Math.cos(ti), p[0][1] - a * Math.sin(ti)]; p[n] = [p[n][0] - b * Math.cos(tf), p[n][1] - b * Math.sin(tf)]; }
+  const d = 'M' + xy(p[0]) + (A ? `A${f1(A.R)} ${f1(A.R)} 0 ${Math.abs(o.an) > 180 ? 1 : 0} ${o.an > 0 ? 1 : 0} ${xy(p[n])}` : o.cu ? curvas(p, o.ce).map(c => 'C' + xy(c[1]) + ' ' + xy(c[2]) + ' ' + xy(c[3])).join('') : p.slice(1).map(q => 'L' + xy(q)).join('')) + (o.ce ? 'Z' : ''); return { d, ini, fin, ti, tf };
+}
+function trazoCorch(o) {
+  const { cx, cy, w, h } = cen(o), b = Math.min(8, w * .5, h * .5), y0 = cy - h, y1 = cy + h, r = [];
+  for (const s of o.un ? [o.fx ? 1 : -1] : [-1, 1]) { const x = cx + s * w, i = x - s * b, m = x - s * b / 2; r.push(o.k === 'p' ? `M${xy([i, y0])}C${xy([x - s * b * -.35, y0 + h * .5])} ${xy([x - s * b * -.35, y1 - h * .5])} ${xy([i, y1])}` : o.k === 'l' ? `M${xy([i, y0])}Q${xy([m, y0])} ${xy([m, y0 + b])}L${xy([m, cy - b])}Q${xy([m, cy])} ${xy([x, cy])}Q${xy([m, cy])} ${xy([m, cy + b])}L${xy([m, y1 - b])}Q${xy([m, y1])} ${xy([i, y1])}` : `M${xy([i, y0])}H${f1(x)}V${f1(y1)}H${f1(i)}`); } return r.join('');
+}
+function textoEn(s, x, y, w, h, z, c, al = 1) { // texto centrado dentro de una caja
+  if (!s) return ''; const m = maqueta({ s, size: z, chem: 1, w: Math.max(20, w - 10) }), y0 = y + (h - m.ls.length * m.lh) / 2 + z * .98; return m.ls.map((l, i) => { const a = anchoT(l, z); return svgT(l, al === 0 ? x + 6 : al === 2 ? x + w - 6 - a : x + (w - a) / 2, y0 + i * m.lh, z, { col: c }); }).join('');
+}
+const cortes = (f, n) => { const r = [0]; for (let i = 0; i < n; i++) r.push(r[i] + (f?.[i] ?? 1 / n)); const t = r[n]; return r.map(v => v / t); };
+function dibNueva(o, c, sombra) {
+  const w = o.lw || 1.1, ra = RAYAS(w)[o.ds || 0], gir = o.r ? ` transform="rotate(${f1(o.r)} ${f1(cen(o).cx)} ${f1(cen(o).cy)})"` : ''; let s = '', F = 'none';
+  if (o.sh && !sombra) s += `<g transform="translate(${f1(3 + w)} ${f1(3 + w)})" opacity=".3">${dibNueva({ ...o, s: '', ce: o.ce, fi: o.fi && '#1e293b', fp: 0, enc: 0, cel: null, top: '', bot: '' }, '#1e293b', 1)}</g>`;
+  if (o.t === 'img') { if (sombra) return `<path d="M${contorno(o).map(xy).join('L')}Z" fill="${c}"/>`; const q = cen(o); return s + `<image href="${o.src}" x="${f1(-q.w)}" y="${f1(-q.h)}" width="${f1(q.w * 2)}" height="${f1(q.h * 2)}" preserveAspectRatio="none" transform="translate(${f1(q.cx)} ${f1(q.cy)}) rotate(${f1(o.r || 0)}) scale(${o.fx ? -1 : 1} 1)"/>`; }
+  if (relleno(o)) { F = o.fi; if (o.fp) { const id = 'q' + ++_pat, h = o.fi; F = `url(#${id})`; s += '<defs>' + (o.fp === 4 ? `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="${h}"/></linearGradient>` : `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"${o.fp === 1 ? ' patternTransform="rotate(45)"' : ''}><rect width="8" height="8" fill="#fff"/>${o.fp === 1 ? `<path d="M0 0V8" stroke="${h}" stroke-width="4"/>` : o.fp === 2 ? `<path d="M0 0H8M0 0V8" stroke="${h}" stroke-width="2.400" fill="none"/>` : `<circle cx="4" cy="4" r="1.700" fill="${h}"/>`}</pattern>`) + '</defs>'; } }
+  const tz = `stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${ra ? ` stroke-dasharray="${ra.map(f1).join(' ')}"` : ''}`, q = cen(o), x0 = q.cx - q.w, y0 = q.cy - q.h, W2 = q.w * 2, H2 = q.h * 2;
+  if (o.t === 'rect') return s + (o.k === 'oval' ? `<ellipse cx="${f1(q.cx)}" cy="${f1(q.cy)}" rx="${f1(q.w)}" ry="${f1(q.h)}"` : `<rect x="${f1(x0)}" y="${f1(y0)}" width="${f1(W2)}" height="${f1(H2)}"${o.k === 'red' ? ` rx="${f1(Math.min(12, q.w, q.h))}"` : ''}`) + ` fill="${F}" ${tz}${gir}/>`;
+  if (o.t === 'bloq') return s + `<path d="M${bloque(o).map(xy).join('L')}Z" fill="${F}" ${tz}/>`;
+  if (o.t === 'globo') return s + `<path d="M${globo(o).map(xy).join('L')}${o.k === 'lin' ? '' : 'Z'}" fill="${F}" ${tz}/>` + textoEn(o.s, o.k ? x0 : x0 + W2 * .11, y0, o.k ? W2 : W2 * .78, H2, o.size || 13, c);
+  if (o.t === 'corch') { const X = Math.max(o.x1, o.x2) + 4; return s + `<g${gir}><path d="${trazoCorch(o)}" fill="none" ${tz}/>${o.bot ? svgT(tramos(o.bot, true), X, y0 + H2 + 5, 13, { col: c }) : ''}${o.top ? svgT(tramos(o.top, true), X, y0 + 6, 13, { col: c }) : ''}</g>`; }
+  if (o.t === 'tabla') {
+    const nf = o.nf, nc = o.nc, X = cortes(o.co, nc).map(v => x0 + v * W2), Y = cortes(o.ro, nf).map(v => y0 + v * H2); s += `<rect x="${f1(x0)}" y="${f1(y0)}" width="${f1(W2)}" height="${f1(H2)}" fill="${F}"/>`; if (o.enc) s += `<rect x="${f1(x0)}" y="${f1(y0)}" width="${f1(W2)}" height="${f1(Y[1] - Y[0])}" fill="#e4e7fb"/>`;
+    s += `<path d="M${xy([x0, y0])}H${f1(X[nc])}V${f1(Y[nf])}H${f1(x0)}Z${X.slice(1, -1).map(x => `M${xy([x, y0])}V${f1(Y[nf])}`).join('')}${Y.slice(1, -1).map(y => `M${xy([x0, y])}H${f1(X[nc])}`).join('')}" fill="none" ${tz}/>`;
+    (o.cel || []).forEach((t, i) => { const f = Math.floor(i / nc), k = i % nc; s += textoEn(t, X[k], Y[f], X[k + 1] - X[k], Y[f + 1] - Y[f], o.size || 13, c, o.al ?? 1); }); return s;
+  }
+  const m = camino(o); s += `<path d="${m.d}" fill="${F}" ${tz}/>`; if (!o.ce) s += (o.pi ? cabeza(m.ini, m.ti, o.pi, w, c) : '') + (o.pf ? cabeza(m.fin, m.tf, o.pf, w, c) : ''); return s;
+}
+
+// --- puntos para cambiar la forma ---
+function manijas(o) {
+  if (o.t === 'text') return o.w ? [{ k: 'w', x: o.x + o.w, y: o.y + maqueta(o, 9).h / 2 }] : [];
+  if (o.t === 'poli' && tool.nodo) { const r = [], n = o.pts.length; if (o.cu) curvas(o.pts, o.ce).forEach((c, i) => { const q = bez(c, .5); r.push({ k: 'm' + i, x: q[0], y: q[1], m: 1 }); }); else for (let i = 0; i < (o.ce ? n : n - 1); i++) { const a = o.pts[i], b = o.pts[(i + 1) % n]; r.push({ k: 'm' + i, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, m: 1 }); } o.pts.forEach((q, i) => r.push({ k: 'n' + i, x: q[0], y: q[1], c: 1 })); return r; }
+  if (o.t !== 'poli' && TIPOP.includes(o.t)) { const r = [{ k: '1', x: o.x1, y: o.y1 }, { k: '2', x: o.x2, y: o.y2 }]; if (o.t === 'curve') r.push({ k: 'c', x: o.cx, y: o.cy }); if (o.t === 'bloq') { const q = bloque(o)[o.k === 'doble' ? 4 : 2]; r.push({ k: 'g', x: q[0], y: q[1] }); } return r; }
+  const L = o.t === 'poli' ? lados(o.pts) : null, q = L ? { cx: (L[0] + L[2]) / 2, cy: (L[1] + L[3]) / 2, w: (L[2] - L[0]) / 2, h: (L[3] - L[1]) / 2 } : cen(o), r = [], fijo = o.t === 'img' || o.t === 'fig', e = 4;
+  for (const [x, y] of [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]]) { if (!x || !y) if (fijo || (x ? q.h : q.w) * zoom < 22) continue; const p = rota(q.cx + x * (q.w + e), q.cy + y * (q.h + e), q.cx, q.cy, (o.r || 0) * RD); r.push({ k: 'b', hx: x, hy: y, x: p[0], y: p[1] }); }
+  if (o.t === 'globo') r.push({ k: 'c', x: o.cx, y: o.cy }); if (o.t === 'tabla') { const x0 = q.cx - q.w, y0 = q.cy - q.h; cortes(o.co, o.nc).slice(1, -1).forEach((v, i) => r.push({ k: 'C' + i, x: x0 + v * q.w * 2, y: y0, m: 1 })); cortes(o.ro, o.nf).slice(1, -1).forEach((v, i) => r.push({ k: 'R' + i, x: x0, y: y0 + v * q.h * 2, m: 1 })); } return r;
+}
+const pintaManijas = o => manijas(o).map(m => { const r = m.m ? 3.500 : 4.800; return m.c || (m.k === 'b') ? `<rect x="${f1(m.x - 4)}" y="${f1(m.y - 4)}" width="8" height="8" rx="1.500" fill="${nodSel && m.k === 'n' + nodSel.i && nodSel.o === o ? '#4f46e5' : '#fff'}" stroke="#4f46e5" stroke-width="1.500"/>` : `<circle cx="${f1(m.x)}" cy="${f1(m.y)}" r="${r}" fill="${m.m ? '#c7ccff' : '#fff'}" stroke="#4f46e5" stroke-width="1.500"/>`; }).join('');
+let nodSel = null;
+function llevaManija(A, x, y, sh) {
+  const o = A.o, v = A.ori, m = A.m, k = m.k, X = iman(x), Y = iman(y);
+  if (k === 'w') { o.w = Math.max(40, x - o.x); return; } if (k === 'c') { o.cx = x; o.cy = y; return; }
+  if (k === '1' || k === '2') { const ax = 'x' + k, ay = 'y' + k, bx = 'x' + (3 - k), by = 'y' + (3 - k); o[ax] = X; o[ay] = Y; if (o.t !== 'curve' && !U.iman) { if (Math.abs(o[by] - y) < 7) o[ay] = o[by]; else if (Math.abs(o[bx] - x) < 7) o[ax] = o[bx]; } return; }
+  if (k === 'g') { const t = Math.atan2(o.y2 - o.y1, o.x2 - o.x1), q = rota(x, y, o.x1, o.y1, -t); o.gr = Math.round(Math.max(8, Math.min(200, Math.abs(q[1] - o.y1) * 2))); return; }
+  if (k[0] === 'm') { const i = +k.slice(1) + 1; o.pts = [...v.pts.slice(0, i), [X, Y], ...v.pts.slice(i)]; nodSel = { o, i }; return; } if (k[0] === 'n') { const i = +k.slice(1); o.pts = v.pts.map((q, j) => j === i ? [X, Y] : q); nodSel = { o, i }; return; }
+  if (k[0] === 'C' || k[0] === 'R') { const c = k[0] === 'C', i = +k.slice(1) + 1, g = cortes(c ? v.co : v.ro, c ? v.nc : v.nf), q = cen(o), f = c ? (x - q.cx + q.w) / (q.w * 2) : (y - q.cy + q.h) / (q.h * 2); g[i] = Math.max(g[i - 1] + .03, Math.min(g[i + 1] - .03, f)); o[c ? 'co' : 'ro'] = g.slice(1).map((u, j) => +(u - g[j]).toFixed(4)); return; }
+  const L = v.pts ? lados(v.pts) : null, q = L ? { cx: (L[0] + L[2]) / 2, cy: (L[1] + L[3]) / 2, w: (L[2] - L[0]) / 2, h: (L[3] - L[1]) / 2 } : cen(v), t = (v.r || 0) * RD, [dx, dy] = rota(x - A.x, y - A.y, 0, 0, -t), fijo = o.t === 'img' || o.t === 'fig' || (sh && m.hx && m.hy);
+  let w = Math.max(6, q.w * 2 + m.hx * dx), h = Math.max(6, q.h * 2 + m.hy * dy); if (fijo) { const e = Math.max(w / (q.w * 2 || 1), h / (q.h * 2 || 1), 10 / (q.w * 2 || 1)); w = q.w * 2 * e; h = q.h * 2 * e; }
+  if (U.iman && !v.r && !fijo) { if (m.hx) w = Math.max(6, m.hx * (iman(q.cx + m.hx * (w - q.w)) - q.cx + m.hx * q.w)); if (m.hy) h = Math.max(6, m.hy * (iman(q.cy + m.hy * (h - q.h)) - q.cy + m.hy * q.h)); }
+  const c = rota(m.hx * (w / 2 - q.w), m.hy * (h / 2 - q.h), 0, 0, t), cx = q.cx + c[0], cy = q.cy + c[1];
+  if (L) { o.pts = v.pts.map(p => [cx + (q.w ? (p[0] - q.cx) / q.w * w / 2 : 0), cy + (q.h ? (p[1] - q.cy) / q.h * h / 2 : 0)]); return; } o.x1 = cx - w / 2; o.x2 = cx + w / 2; o.y1 = cy - h / 2; o.y2 = cy + h / 2;
+}
+function girarO(o, v, cx, cy, t) { // gira un objeto alrededor de un punto, desde su estado inicial v
+  if (v.pts) { o.pts = v.pts.map(p => rota(...p, cx, cy, t)); return; }
+  if (TIPOP.includes(o.t)) { for (const [a, b] of [['x1', 'y1'], ['x2', 'y2'], ['cx', 'cy']]) if (v[a] !== undefined) [o[a], o[b]] = rota(v[a], v[b], cx, cy, t); return; }
+  if (o.t === 'text') return; const q = cen(v), c = rota(q.cx, q.cy, cx, cy, t), dx = c[0] - q.cx, dy = c[1] - q.cy; o.x1 = v.x1 + dx; o.x2 = v.x2 + dx; o.y1 = v.y1 + dy; o.y2 = v.y2 + dy; if (v.cx !== undefined) [o.cx, o.cy] = rota(v.cx, v.cy, cx, cy, t); if (GIRAC.includes(o.t)) { const r = Math.round((((v.r || 0) + t / RD) % 360 + 360) % 360 * 10) / 10; if (r) o.r = r; else delete o.r; }
+}
+const girable = o => TIPOP.includes(o?.t) || GIRAC.includes(o?.t);
+
+// --- polilínea, curva y polígono: clic por punto; doble clic o Enter para terminar ---
+let trazo = null, ulPun = 0;
+function previaTrazo() { if (!trazo) return ''; const u = trazo.u, pts = u ? [...trazo.pts, u] : trazo.pts; return (pts.length > 1 ? dibujar({ a: {}, b: {}, o: { 1: { ...trazo.o, ce: 0, fi: '', pts } } }, { ver: 'profe' }) : '') + trazo.pts.map((q, i) => `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${i ? 3 : 4.500}" fill="#fff" stroke="#4f46e5" stroke-width="1.500"/>`).join(''); }
+const alineado = (x, y, e) => { const a = trazo?.pts.at(-1); if (!a || !e.shiftKey) return [iman(x), iman(y)]; const t = Math.round(Math.atan2(y - a[1], x - a[0]) / (Math.PI / 12)) * Math.PI / 12, L = dist(x, y, ...a); return [a[0] + L * Math.cos(t), a[1] + L * Math.sin(t)]; };
+function puntoTrazo(x, y, e) {
+  const doble = e.timeStamp - ulPun < 400 && trazo && dist(x, y, ...trazo.pts.at(-1)) * zoom < 7; ulPun = e.timeStamp; if (doble) return finTrazo();
+  if (!trazo) trazo = { o: { ...estiloDe('poli', !!tool.ce), t: 'poli', ...toolO() }, pts: [] }; else if (trazo.pts.length > 2 && dist(x, y, ...trazo.pts[0]) * zoom < 9) { trazo.o.ce = 1; return finTrazo(); }
+  trazo.pts.push(alineado(x, y, e)); trazo.u = null; if (trazo.pts.length === 1) avisar('Haz clic en cada punto. Doble clic o Enter para terminar; Esc cancela'); pintar();
+}
+function finTrazo(cancela) {
+  const z = trazo; if (!z) return; trazo = null; if (cancela || z.pts.length < (z.o.ce ? 3 : 2)) { if (!cancela) avisar('Faltan puntos: se necesitan al menos ' + (z.o.ce ? 3 : 2)); return pintar(); }
+  if (z.o.ce) for (const k of ['pf', 'pi']) delete z.o[k]; const n = nid(); P().o[n] = { ...z.o, pts: z.pts }; usar({ t: 'sel' }); sel = new Set(['o' + n]); hecho();
+}
+function simplifica(p, e) { if (p.length < 3) return p; const a = p[0], b = p.at(-1); let m = 0, k = 0; for (let i = 1; i < p.length - 1; i++) { const d = aBorde([a, b], ...p[i]); if (d > m) { m = d; k = i; } } return m > e ? [...simplifica(p.slice(0, k + 1), e).slice(0, -1), ...simplifica(p.slice(k), e)] : [a, b]; }
+addEventListener('keydown', e => {
+  if (dlg.open || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const k = e.key;
+  if (trazo && ['Enter', 'Escape', 'Backspace'].includes(k)) { e.preventDefault(); e.stopPropagation(); if (k === 'Enter') finTrazo(); else if (k === 'Escape') finTrazo(1); else { trazo.pts.pop(); if (!trazo.pts.length) trazo = null; pintar(); } }
+  else if (nodSel && tool.nodo && (k === 'Delete' || k === 'Backspace')) { e.preventDefault(); e.stopPropagation(); cmd.nodomen(); }
+}, true);
+
+// --- estilo ---
+const toolO = () => { const r = {}; for (const k of ['k', 'pf', 'pi', 'ds', 'an', 'un', 'ce', 'cu', 'bot', 'top']) if (tool[k]) r[k] = tool[k]; return r; };
+const estiloDe = (t, ce) => { const r = colAct ? { c: colAct } : {}; for (const k in EST) if (EST[k] && admite({ t, ce }, k)) r[k] = EST[k]; return r; };
+const conEstilo = k => [...sel].filter(q => q[0] === 'o').map(q => item(P(), q)).filter(o => admite(o, k));
+const estAct = k => { const l = conEstilo(k); if (!sel.size) return EST[k] || 0; return l.length ? l.every(o => (o[k] || 0) === (l[0][k] || 0)) ? l[0][k] || 0 : null : null; };
+function ponEst(k, v) {
+  if (sel.size) { const l = conEstilo(k); if (!l.length) return avisar(k === 'fi' || k === 'fp' ? 'El relleno es para figuras cerradas' : k === 'pf' || k === 'pi' ? 'Las puntas son para líneas, arcos y curvas' : 'Elige una línea o figura'); for (const o of l) { if (v) o[k] = v; else delete o[k]; if (k === 'fp' && v && !o.fi) o.fi = '#a5b4fc'; } return hecho(); }
+  if (v) EST[k] = v; else delete EST[k]; if (k === 'fp' && v && !EST.fi) EST.fi = '#a5b4fc'; avisar('Se usará en lo próximo que dibujes'); botones();
+}
+const TRA = ['Continua', 'Rayas', 'Puntos', 'Raya y punto'], GRO = [[.5, 'Muy fina'], [0, 'Fina'], [2, 'Media'], [3, 'Gruesa'], [4.500, 'Muy gruesa'], [7, 'Extra gruesa']], PUN = ['Sin punta', 'Llena', 'Abierta', 'Media', 'Círculo', 'Rombo'], TRM = ['Liso', 'Rayas', 'Cuadrícula', 'Puntos', 'Degradado'];
+const CREL = ['#ffffff', '#f1f5f9', '#cbd5e1', '#94a3b8', '#e0e7ff', '#a5b4fc', '#dbeafe', '#93c5fd', '#cffafe', '#67e8f9', '#dcfce7', '#86efac', '#fef9c3', '#fde047', '#ffedd5', '#fdba74', '#fee2e2', '#fca5a5', '#fce7f3', '#f9a8d4'];
+const mLin = (o, w = 74) => `<svg viewBox="0 0 ${w} 20" width="${w}" height="20">${dibNueva({ t: 'line', x1: 8, y1: 10, x2: w - 8, y2: 10, ...o }, '#1e293b')}</svg>`, mFi = (fi, fp) => `<svg viewBox="0 0 26 22" width="26" height="22">${dibNueva({ t: 'rect', x1: 2, y1: 2, x2: 24, y2: 20, fi, fp }, '#4650bd')}</svg>`;
+function abreEst(k, de) {
+  const v = $('#volante'), r = de.getBoundingClientRect(), op = (k, val, cont, t, sol) => { const a = estAct(k) === (val || 0); return `<button data-ev="${k}" data-v="${val || ''}" title="${t}" aria-label="${t}" aria-pressed="${a}" class="${sol ? 'solo' : ''}${a ? ' on' : ''}">${cont}${sol ? '' : `<em>${t}</em>`}</button>`; };
+  v.className = 'est e-' + k; v.dataset.k = 'est-' + k;
+  v.innerHTML = k === 'ds' ? TRA.map((t, i) => op('ds', i, mLin({ ds: i, lw: 1.600 }), t)).join('') : k === 'lw' ? GRO.map(([g, t]) => op('lw', g, mLin({ lw: g }), t)).join('')
+    : k === 'pf' ? ['pf', 'pi'].map(q => `<h4>${q === 'pf' ? 'Al final' : 'Al inicio'}</h4><div class="fila">${PUN.map((t, i) => op(q, i, mLin({ [q]: i, lw: 1.400 }, 46), t, 1)).join('')}</div>`).join('')
+    : `<div class="fila col">${op('fi', '', '<span class="sinr"></span>', 'Sin relleno', 1)}${CREL.map(c => op('fi', c, `<span style="background:${c}"></span>`, c === '#ffffff' ? 'Blanco' : 'Relleno ' + c, 1)).join('')}</div><h4>Trama</h4><div class="fila">${TRM.map((t, i) => op('fp', i, mFi(/^#/.test(estAct('fi')) && estAct('fi') !== '#ffffff' ? estAct('fi') : '#6366f1', i), t, 1)).join('')}</div><label class="otroc">Otro color<input type="color" value="${/^#/.test(estAct('fi')) ? estAct('fi') : '#a5b4fc'}"></label>`;
+  const c = v.querySelector('input[type=color]'); if (c) c.onchange = () => { ponEst('fi', c.value); cierraFly(); };
+  v.hidden = false; v.style.left = Math.max(6, Math.min(innerWidth - v.offsetWidth - 6, r.left)) + 'px'; v.style.top = Math.min(innerHeight - v.offsetHeight - 6, r.bottom + 5) + 'px';
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ev]'); if (b) { const v = b.dataset.v; ponEst(b.dataset.ev, v[0] === '#' ? v : +v || 0); } const f = e.target.closest('.barra [data-fly^=est]'); if (f) { const v = $('#volante'), k = f.dataset.fly; !v.hidden && v.dataset.k === k ? cierraFly() : abreEst(k.slice(4), f); } });
+const NOMO = o => ({ line: o.pf || o.pi ? 'Línea con punta' : 'Línea', rect: { oval: 'Óvalo', red: 'Recuadro redondeado' }[o.k] || 'Recuadro', arc: 'Arco', poli: o.ce ? 'Polígono' : o.cu ? 'Curva' : 'Línea quebrada', bloq: 'Flecha gruesa', corch: { p: 'Paréntesis', l: 'Llaves' }[o.k] || 'Corchetes', globo: 'Globo de texto', tabla: 'Tabla', img: 'Imagen' })[o.t];
+function panelEst(ob) { // controles del panel de la derecha
+  const p = P(), l = ob.map(k => item(p, k)), uno = l.length === 1 ? l[0] : null; let h = uno && NOMO(uno) ? `<h3>${NOMO(uno)}</h3>` : ''; if (!l.some(o => ADM[o.t])) return h;
+  if (uno && ['corch', 'globo', 'tabla'].includes(uno.t)) h += `<button class="ancho" data-cmd="edobj" style="margin-bottom:8px">${uno.t === 'corch' ? 'Tipo, subíndice y carga' : uno.t === 'tabla' ? 'Editar la tabla' : 'Editar el texto'}</button>`;
+  if (uno?.t === 'arc') h += `<label class="campo"><span>Abertura</span><select data-pan>${[60, 90, 120, 180, 240, 270, 300].map(a => `<option value="${a}"${Math.abs(uno.an) === a ? ' selected' : ''}>${a}°</option>`).join('')}</select></label>`;
+  if (uno?.t === 'poli') h += `<div class="dos"><button data-cmd="suavizar">${uno.cu ? 'Hacer recta' : 'Suavizar'}</button><button data-cmd="cerrarp">${uno.ce ? 'Abrir' : 'Cerrar'}</button></div>`;
+  const s = (k, t, ops) => l.some(o => admite(o, k)) ? `<label class="campo"><span>${t}</span><select data-pe="${k}">${ops.map(([v, n]) => `<option value="${v}"${(estAct(k) || 0) == v ? ' selected' : ''}>${n}</option>`).join('')}</select></label>` : '';
+  h += s('ds', 'Tipo de línea', TRA.map((t, i) => [i, t])) + s('lw', 'Grosor', GRO) + s('pf', 'Punta al final', PUN.map((t, i) => [i, t])) + s('pi', 'Punta al inicio', PUN.map((t, i) => [i, t]));
+  if (l.some(o => admite(o, 'fi'))) h += `<div class="dos"><label class="campo"><span>Relleno</span><input type="color" data-pe="fi" value="${/^#/.test(estAct('fi')) ? estAct('fi') : '#ffffff'}"></label><button data-ev="fi" data-v="" style="align-self:end;margin-bottom:10px">Sin relleno</button></div>` + s('fp', 'Trama', TRM.map((t, i) => [i, t]));
+  if (l.some(o => admite(o, 'sh'))) h += `<label class="chk"><input type="checkbox" data-psh${estAct('sh') ? ' checked' : ''}>Sombra</label>`; return h;
+}
+function oyePanel() { $$('#t-sel [data-pe]').forEach(e => e.onchange = () => ponEst(e.dataset.pe, e.type === 'color' ? e.value : +e.value)); const s = $('#t-sel [data-psh]'); if (s) s.onchange = () => ponEst('sh', s.checked ? 1 : 0); const a = $('#t-sel [data-pan]'); if (a) a.onchange = () => { const o = item(P(), [...sel][0]); o.an = Math.sign(o.an) * a.value; hecho(); }; }
+
+// --- diálogos ---
+function pideCorch(id) {
+  const o = P().o[id]; dialogo(`<h2>Corchetes</h2><div class="seg3" id="ck">${[['', '[ ]', 'Corchetes'], ['p', '( )', 'Paréntesis'], ['l', '{ }', 'Llaves']].map(([k, t, n]) => `<button type="button" data-k="${k}" title="${n}" aria-label="${n}">${t}</button>`).join('')}</div><div class="dos" style="margin-top:12px"><label class="campo"><span>Abajo (n, 2, x…)</span><input id="cb" maxlength="20" value="${esc(o.bot || '')}" placeholder="n"></label><label class="campo"><span>Arriba (carga: 2+, −…)</span><input id="ca" maxlength="20" value="${esc(o.top || '')}" placeholder="2+"></label></div><div class="pie"><button id="c0">Cancelar</button><button id="c1" class="pri">Aceptar</button></div>`);
+  let k = o.k || ''; const pinta = () => dlg.querySelectorAll('#ck button').forEach(b => { const a = b.dataset.k === k; b.classList.toggle('on', a); b.setAttribute('aria-pressed', a); }); pinta(); $('#ck').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { k = b.dataset.k; pinta(); } }; $('#cb').focus();
+  const ok = () => { for (const [c, v] of [['k', k], ['bot', $('#cb').value.trim()], ['top', $('#ca').value.trim()]]) if (v) o[c] = v; else delete o[c]; dlg.close(); hecho(); }; $('#c0').onclick = () => dlg.close(); $('#c1').onclick = ok; dlg.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
+}
+function pideGlobo(id) {
+  const o = P().o[id]; dialogo(`<h2>Texto del globo</h2><textarea id="gx" rows="3" aria-label="Texto del globo">${esc(o.s || '')}</textarea><div class="dos" style="margin-top:8px"><label class="campo"><span>Tamaño</span><select id="gz">${[10, 11, 12, 13, 14, 16, 18, 22].map(n => `<option${n === (o.size || 13) ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label class="campo"><span>Forma</span><select id="gk">${[['', 'Redondo'], ['rect', 'Rectangular'], ['lin', 'Con línea']].map(([k, n]) => `<option value="${k}"${k === (o.k || '') ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div><p class="nota">Las fórmulas se acomodan solas: H2O, SO4^2-.</p><div class="pie"><button id="g0">Cancelar</button><button id="g1" class="pri">Aceptar</button></div>`);
+  $('#gx').focus(); $('#g0').onclick = () => dlg.close(); $('#g1').onclick = () => { o.s = $('#gx').value.trimEnd(); o.size = +$('#gz').value; if ($('#gk').value) o.k = $('#gk').value; else delete o.k; const m = maqueta({ s: o.s, size: o.size, chem: 1, w: Math.max(20, Math.abs(o.x2 - o.x1) * (o.k ? 1 : .78) - 10) }), h = (m.ls.length * m.lh + 10) * (o.k ? 1 : 1.350); if (o.s && Math.abs(o.y2 - o.y1) < h) { const y = Math.min(o.y1, o.y2), d = h - Math.abs(o.y2 - o.y1); o.y1 = y; o.y2 = y + h; if (o.cy > y + h - d - 1) o.cy += d; } dlg.close(); hecho(); };
+}
+function pideTabla(id, c) { // tabla nueva (c: caja dibujada) o edición de una que ya existe
+  const o = id ? P().o[id] : null, v = { nf: o?.nf || 3, nc: o?.nc || 3, cel: [...(o?.cel || [])] };
+  dialogo(`<h2>${o ? 'Editar la tabla' : 'Insertar tabla'}</h2><div class="tres"><label class="campo"><span>Filas</span><input type="number" id="tf" min="1" max="20" value="${v.nf}"></label><label class="campo"><span>Columnas</span><input type="number" id="tk" min="1" max="10" value="${v.nc}"></label><label class="campo"><span>Texto</span><select id="ta"><option value="1">Al centro</option><option value="0">A la izquierda</option><option value="2">A la derecha</option></select></label></div><label class="chk"><input type="checkbox" id="te"${o ? (o.enc ? ' checked' : '') : ' checked'}>Resaltar la primera fila (títulos)</label><div id="tg"></div><p class="nota">Las fórmulas se acomodan solas: H2SO4, Ca^2+.</p><div class="pie"><button id="t0">Cancelar</button><button id="t1" class="pri">Aceptar</button></div>`, 'ancho2');
+  $('#ta').value = o?.al ?? 1; const lee = () => $$('#tg input').forEach((e, i) => v.cel[i] = e.value), pinta = () => { $('#tg').style.gridTemplateColumns = `repeat(${v.nc},minmax(70px,1fr))`; $('#tg').innerHTML = Array.from({ length: v.nf * v.nc }, (_, i) => `<input aria-label="Fila ${Math.floor(i / v.nc) + 1}, columna ${i % v.nc + 1}" value="${esc(v.cel[i] || '')}">`).join(''); }; pinta();
+  const cambia = () => { lee(); const f = Math.max(1, Math.min(20, Math.round(+$('#tf').value) || 1)), k = Math.max(1, Math.min(10, Math.round(+$('#tk').value) || 1)), n = []; for (let i = 0; i < f; i++) for (let j = 0; j < k; j++) n.push(i < v.nf && j < v.nc ? v.cel[i * v.nc + j] || '' : ''); Object.assign(v, { nf: f, nc: k, cel: n }); pinta(); }; $('#tf').onchange = $('#tk').onchange = cambia;
+  $('#t0').onclick = () => dlg.close(); $('#t1').onclick = () => {
+    cambia(); const t = o || { t: 'tabla', ...estiloDe('tabla'), ...c }; if (t.nc !== v.nc) delete t.co; if (t.nf !== v.nf) delete t.ro; if (o && t.nf !== v.nf) t.y2 = Math.min(t.y1, t.y2) + Math.abs(t.y2 - t.y1) * v.nf / t.nf; Object.assign(t, v, { al: +$('#ta').value }); if ($('#te').checked) t.enc = 1; else delete t.enc;
+    const w = Math.abs(t.x2 - t.x1), y0 = Math.min(t.y1, t.y2), H0 = Math.abs(t.y2 - t.y1), X = cortes(t.co, t.nc), Y = cortes(t.ro, t.nf), al = Array.from({ length: t.nf }, (_, f) => Math.max(H0 * (Y[f + 1] - Y[f]), ...Array.from({ length: t.nc }, (_, k) => { const s = t.cel[f * t.nc + k]; if (!s) return 18; const m = maqueta({ s, size: t.size || 13, chem: 1, w: Math.max(20, w * (X[k + 1] - X[k]) - 10) }); return m.ls.length * m.lh + 8; }))), T = al.reduce((a, b) => a + b); t.y1 = y0; t.y2 = y0 + T; if (T > H0 + .5) t.ro = al.map(a => +(a / T).toFixed(4)); // la tabla crece si el texto no entra
+    dlg.close(); if (!o) { const n = nid(); P().o[n] = t; usar({ t: 'sel' }); sel = new Set(['o' + n]); } hecho();
+  }; if (o) $('#tg input').focus(); else $('#tf').select();
+}
+const editaO = (id, o) => { if (o.t === 'tabla') pideTabla(id); else if (o.t === 'globo') pideGlobo(id); else if (o.t === 'corch') pideCorch(id); else conPanel('sel'); };
+async function ponImagen(f, dx = 0) { // la imagen se achica y viaja dentro del archivo
+  try {
+    if (!/^image\/(png|jpe?g|webp|gif|bmp|svg\+xml)$/.test(f.type)) throw 0; const u = URL.createObjectURL(f), im = new Image(); im.src = u; await im.decode(); const e = Math.min(1, 1100 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * e)); c.height = Math.max(1, Math.round(im.naturalHeight * e)); const x = c.getContext('2d'); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+    let s = c.toDataURL('image/png'); if (s.length > 250000) { x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); s = c.toDataURL('image/jpeg', .85); }
+    const k = Math.min(1, 300 / c.width, 300 / c.height), w = c.width * k / 2, h = c.height * k / 2, r = $('#stage').getBoundingClientRect(), z = $('#lienzo').getBoundingClientRect(), cx = W() / 2 + dx, cy = Math.max(h + 20, Math.min(H() - h - 20, (r.top + r.height / 2 - z.top) / zoom)), n = nid(); P().o[n] = { t: 'img', src: s, x1: cx - w, y1: cy - h, x2: cx + w, y2: cy + h }; usar({ t: 'sel' }); sel = new Set(['o' + n]); hecho();
+  } catch { mensaje('No se pudo abrir la imagen', 'Usa un archivo PNG, JPG o WEBP.'); }
+}
+
+// --- órdenes ---
+function alinea(ej, m) { // ej 0 horizontal, 1 vertical; m 0 inicio, 1 centro, 2 final
+  const u = unidades(), v = q => m === 1 ? (q.c[ej] + q.c[ej + 2]) / 2 : q.c[ej + m], L = m === 0 ? Math.min(...u.map(v)) : m === 2 ? Math.max(...u.map(v)) : u.reduce((a, q) => a + v(q), 0) / u.length; u.forEach(q => llevar(q, ej ? 0 : L - v(q), ej ? L - v(q) : 0)); hecho();
+}
+function reparte(ej) { const u = unidades().sort((a, b) => a.c[ej] - b.c[ej]); if (u.length < 3) return; const t = u.reduce((a, q) => a + q.c[ej + 2] - q.c[ej], 0), e = (Math.max(...u.map(q => q.c[ej + 2])) - u[0].c[ej] - t) / (u.length - 1); let x = u[0].c[ej]; for (const q of u) { llevar(q, ej ? 0 : x - q.c[ej], ej ? x - q.c[ej] : 0); x += q.c[ej + 2] - q.c[ej] + e; } hecho(); }
+function ordena(frente) { // al frente o atrás; con moléculas se mueven los objetos que las tapan
+  const p = P(), ks = [...sel].filter(k => k[0] === 'o').map(k => k.slice(1)).sort((a, b) => capa(p.o[a]) - capa(p.o[b]) || a - b), z = Object.values(p.o).map(capa), mx = Math.max(0, ...z), mn = Math.min(-1, ...z);
+  ks.forEach((i, j) => p.o[i].z = frente ? mx + 1 + j : mn - ks.length + j); const at = atomosSel();
+  if (at.length) { const c = unir(at.map(i => caja(p, 'a' + i))); ordenO(p).filter(i => !ks.includes(i)).forEach((i, j) => { const o = p.o[i], q = caja(p, 'o' + i, 9); if (q[0] < c[2] && q[2] > c[0] && q[1] < c[3] && q[3] > c[1]) if (frente ? capa(o) >= 0 : capa(o) < 0) o.z = frente ? -.9 + j * .001 : mx + 1 + j; }); } hecho();
+}
+const poliDe = o => { const e = {}; for (const k of ['c', 'g', 'z', 'sol', 'lw', 'ds', 'fi', 'fp', 'sh', 'pf', 'pi']) if (o[k]) e[k] = o[k]; const r = { t: 'poli', ...e }; if (o.t === 'arc') { const a = arco(o), n = Math.max(3, Math.ceil(Math.abs(o.an) / 45)); return { ...r, cu: 1, pts: Array.from({ length: n + 1 }, (_, i) => a.en(i / n)) }; } if (o.t === 'curve') return { ...r, cu: 1, pf: o.k === 'half' ? 3 : 1, pts: [0, .25, .5, .75, 1].map(t => [(1 - t) ** 2 * o.x1 + 2 * t * (1 - t) * o.cx + t * t * o.x2, (1 - t) ** 2 * o.y1 + 2 * t * (1 - t) * o.cy + t * t * o.y2]) }; const c = contorno(o); if (o.t === 'line') return { ...r, pts: c }; return { ...r, ce: 1, ...(o.k === 'oval' ? { cu: 1 } : {}), pts: o.k === 'oval' ? c.filter((_, i) => i % 6 === 0) : c }; };
+const CONV = ['line', 'arc', 'curve', 'rect', 'bloq'], polis = () => [...sel].map(k => k[0] === 'o' && item(P(), k)).filter(o => o?.t === 'poli'), sinPoli = () => !polis().length;
+const abiertas = () => [...sel].filter(k => k[0] === 'o').filter(k => { const o = item(P(), k); return o.t === 'line' || o.t === 'arc' || (o.t === 'poli' && !o.ce); }), nObj = () => [...sel].filter(k => k[0] === 'o').length;
+const cmdDibujo = {
+  frente() { ordena(1); }, atras() { ordena(0); }, gira90() { transformar((x, y) => [-y, x], 90); hecho(); }, alcen() { alinea(0, 1); }, alder() { alinea(0, 2); }, alsup() { alinea(1, 0); }, alinf() { alinea(1, 2); }, alizq() { alinea(0, 0); }, almed() { alinea(1, 1); }, aldist() { reparte(0); }, alrep() { reparte(1); },
+  sombra() { ponEst('sh', estAct('sh') ? 0 : 1); }, edobj() { const k = [...sel][0].slice(1); editaO(k, P().o[k]); }, imagen() { $('#fimg').value = ''; $('#fimg').click(); },
+  suavizar() { const l = polis(), v = !l[0]?.cu; for (const o of l) if (v) o.cu = 1; else delete o.cu; hecho(); }, cerrarp() { const l = polis(), v = !l[0]?.ce; for (const o of l) if (!v) delete o.ce; else if (o.pts.length > 2) { o.ce = 1; delete o.pf; delete o.pi; } else avisar('Para cerrar se necesitan 3 puntos o más'); hecho(); },
+  nodomas() { const o = polis()[0]; if (!o) return; const i = nodSel?.o === o ? Math.min(nodSel.i, o.pts.length - (o.ce ? 1 : 2)) : 0, a = o.pts[i], b = o.pts[(i + 1) % o.pts.length], m = o.cu ? bez(curvas(o.pts, o.ce)[i], .5) : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; o.pts = [...o.pts.slice(0, i + 1), m, ...o.pts.slice(i + 1)]; nodSel = { o, i: i + 1 }; hecho(); },
+  nodomen() { const o = nodSel?.o; if (!o || !polis().includes(o)) return avisar('Haz clic primero en el nodo que quieres quitar'); if (o.pts.length <= (o.ce ? 3 : 2)) return avisar('No se pueden quitar más nodos'); o.pts = o.pts.filter((_, i) => i !== nodSel.i); nodSel = null; hecho(); },
+  apoli() { const p = P(); for (const k of sel) if (k[0] === 'o' && CONV.includes(item(p, k).t)) p.o[k.slice(1)] = poliDe(item(p, k)); tool = { t: 'sel', nodo: 1 }; hecho(); avisar('Ahora puedes mover sus nodos'); }, ednodos() { usar({ t: 'sel', nodo: 1 }); todo(); },
+  unirl() { const p = P(), ks = abiertas(); if (ks.length < 2) return; const l = ks.map(k => { const o = item(p, k); return o.t === 'poli' ? o : poliDe(o); }), r = { ...l[0] }; let pts = l[0].pts, q = l.slice(1).map(o => o.pts); while (q.length) { let m = null; q.forEach((s, i) => [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(([a, b]) => { const d = dist(...(a ? pts.at(-1) : pts[0]), ...(b ? s.at(-1) : s[0])); if (!m || d < m.d) m = { d, i, a, b }; })); let s = q.splice(m.i, 1)[0]; if (!m.a) pts = [...pts].reverse(); if (m.b) s = [...s].reverse(); pts = [...pts, ...(m.d < 3 ? s.slice(1) : s)]; } if (pts.length > 3 && dist(...pts[0], ...pts.at(-1)) < 6) { pts = pts.slice(0, -1); r.ce = 1; delete r.pf; delete r.pi; } r.pts = pts; borrar(p, ks); const n = nid(); p.o[n] = r; sel = new Set(['o' + n]); hecho(); }
+};
+
+// --- barras ---
+Object.assign(FLY, { lin: 'Líneas', arc: 'Arcos', cur: 'Curvas', que: 'Líneas quebradas', blo: 'Flechas gruesas', txt: 'Textos', cor: 'Corchetes', glo: 'Globos' });
+function barraDib() {
+  const conv = k => `<span class="conv" data-fly="${k}">${boton(secN(FLY[k]), FL[k] || 0)}<i></i></span>`;
+  $('#dibs').innerHTML = ['lin', 'arc', 'cur', 'que'].map(conv).join('') + '<hr>' + conv('blo') + secc('Figuras') + acciones(['imagen']) + '<hr>' + conv('txt') + secc('Tabla de datos') + '<hr>' + conv('cor') + conv('glo') + '<hr>' + acciones(['encabezado', 'enunciado']);
+}
+const barra2D = () => secc('Selección') + '<i></i><span class="mg">' + acciones(['frente', 'atras', 0, 'agrupar', 'desagrupar', 0, 'voltx', 'volty', 'gira90', 0, 'alizq', 'alcen', 'alder', 'aldist', 0, 'alinf', 'almed', 'alsup', 'alrep']) + '</span><span class="mn">' + acciones(['nodomas', 'nodomen', 0, 'suavizar', 'cerrarp', 0, 'apoli', 'unirl']) + '</span><i></i>' + [['ds', 'Tipo de línea'], ['lw', 'Grosor de línea'], ['pf', 'Puntas de línea'], ['fi', 'Relleno']].map(([k, t]) => `<button class="conv2" data-fly="est-${k}" title="${t}" aria-label="${t}">${svgI('e' + k)}<b></b></button>`).join('') + acciones(['sombra']);
+function montarDib() { const f = document.createElement('input'); f.type = 'file'; f.id = 'fimg'; f.accept = 'image/*'; f.hidden = true; document.body.append(f); f.onchange = () => f.files[0] && ponImagen(f.files[0]); const s = $('#stage'); s.addEventListener('dragover', e => e.preventDefault()); s.addEventListener('drop', e => { e.preventDefault(); const q = [...e.dataTransfer.files].find(z => z.type.startsWith('image/')); if (q) ponImagen(q); }); barraDib(); }
+
+// --- archivo ---
+function sanO(o, t, n) { // campos permitidos de los objetos del modo Dibujo
+  for (const k of ['lw', 'ds', 'fp', 'sh', 'pf', 'pi']) if (o[k] && ADM[o.t]?.includes(k)) t[k] = n(o[k]); if (/^#[0-9a-f]{6}$/i.test(o.fi || '')) t.fi = o.fi; if (o.z !== undefined) t.z = n(o.z); if (o.r && GIRAC.includes(o.t)) t.r = n(o.r); if (o.fx) t.fx = 1;
+  if (t.lw) t.lw = Math.max(.2, Math.min(20, t.lw)); if (o.t === 'poli') { if (!Array.isArray(o.pts) || o.pts.length < 2) throw 0; t.pts = o.pts.slice(0, 2000).map(q => [n(q[0]), n(q[1])]); for (const k of ['ce', 'cu']) if (o[k]) t[k] = 1; }
+  if (o.t === 'arc') t.an = Math.max(-340, Math.min(340, n(o.an))) || 90; if (o.t === 'bloq' && o.gr) t.gr = n(o.gr); if (o.t === 'corch' && o.un) t.un = 1; if (o.t === 'globo') { t.s = String(o.s ?? ''); t.size = n(o.size || 13); t.cx = n(o.cx); t.cy = n(o.cy); }
+  if (o.t === 'img') { if (!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(o.src || '')) return false; t.src = o.src; }
+  if (o.t === 'tabla') { const e = (v, m) => Math.max(1, Math.min(m, Math.round(n(v)))); t.nf = e(o.nf, 20); t.nc = e(o.nc, 10); t.al = [0, 1, 2].includes(o.al) ? o.al : 1; if (o.enc) t.enc = 1; if (o.size) t.size = n(o.size); t.cel = Array.from({ length: t.nf * t.nc }, (_, i) => String(o.cel?.[i] ?? '')); if (o.co?.length === t.nc) t.co = o.co.map(n); if (o.ro?.length === t.nf) t.ro = o.ro.map(n); }
+  if (NUEVAS.includes(o.t) && t.k && !['oval', 'red', 'doble', 'p', 'l', 'rect', 'lin'].includes(t.k)) delete t.k; return true;
+}
+
 const kg = m => (Math.round(m * 100 + 1e-6) / 100).toFixed(2).replace('.', ',');
 // ===== Diálogos =====
 const dlg = $('#dlg');
@@ -1708,16 +2039,26 @@ const TOOLS = [
   ['Propiedades del átomo', [[{ t: 'prop' }, svgI('propat'), 'Propiedades del átomo']]],
   ['Reacciones', [[{ t: 'arrow', k: 'fwd' }, svgI('fwd'), 'Flecha de reacción'], [{ t: 'arrow', k: 'eq' }, svgI('eq'), 'Equilibrio'], [{ t: 'arrow', k: 'res' }, svgI('res'), 'Resonancia'], [{ t: 'arrow', k: 'retro' }, svgI('retro'), 'Retrosíntesis'], [{ t: 'curve' }, svgI('c2'), 'Movimiento de un par de electrones'], [{ t: 'curve', k: 'half' }, svgI('c1'), 'Movimiento de un electrón'], ['mas', svgI('mas'), 'Signo más']]],
   ['Texto', [[{ t: 'text' }, '<b class="tt">T</b>', 'Texto o fórmula'], [{ t: 'text', num: 1 }, '1.', 'Enunciado numerado']]],
-  ['Hoja', [[{ t: 'line' }, svgI('linea'), 'Línea para responder'], [{ t: 'rect' }, svgI('rect'), 'Recuadro para responder'], [{ t: 'rect', k: 'oval' }, svgI('oval'), 'Óvalo para resaltar']]]
+  ['Selección', [[{ t: 'sel' }, svgI('sel'), 'Seleccionar, mover y cambiar tamaño'], [{ t: 'sel', giro: 1 }, svgI('selg'), 'Seleccionar y girar: arrastra la figura'], [{ t: 'sel', nodo: 1 }, svgI('seln'), 'Editar nodos: arrastra un punto; los claros agregan otro'], [{ t: 'del' }, svgI('del'), 'Borrar']]],
+  ['Líneas', [[{ t: 'line', pf: 1 }, svgI('lf'), 'Línea con flecha'], [{ t: 'line' }, svgI('lin'), 'Línea para responder'], [{ t: 'line', ds: 1 }, svgI('lr'), 'Línea de rayas'], [{ t: 'line', pf: 1, pi: 1 }, svgI('ld'), 'Línea con dos flechas']]],
+  ['Arcos', [[{ t: 'arc', an: 90 }, svgI('a90'), 'Arco de 90°'],[{ t: 'arc', an: 120 }, svgI('a120'), 'Arco de 120°'],[{ t: 'arc', an: 180 }, svgI('a180'), 'Arco de 180°'],[{ t: 'arc', an: 240 }, svgI('a240'), 'Arco de 240°'],[{ t: 'arc', an: 270 }, svgI('a270'), 'Arco de 270°'],[{ t: 'arc', an: 90, pf: 1 }, svgI('a90f'), 'Arco de 90° con flecha'],[{ t: 'arc', an: 120, pf: 1 }, svgI('a120f'), 'Arco de 120° con flecha'],[{ t: 'arc', an: 180, pf: 1 }, svgI('a180f'), 'Arco de 180° con flecha'],[{ t: 'arc', an: 240, pf: 1 }, svgI('a240f'), 'Arco de 240° con flecha'],[{ t: 'arc', an: 270, pf: 1 }, svgI('a270f'), 'Arco de 270° con flecha']]],
+  ['Curvas', [[{ t: 'poli', cu: 1 }, svgI('cu'), 'Curva: clic por punto, doble clic termina'], [{ t: 'poli', cu: 1, pf: 1 }, svgI('cuf'), 'Curva con flecha: clic por punto, doble clic termina'], [{ t: 'mano' }, svgI('mano'), 'Trazo a mano: mantén presionado y dibuja']]],
+  ['Líneas quebradas', [[{ t: 'poli' }, svgI('pq'), 'Línea quebrada: clic por punto, doble clic termina'], [{ t: 'poli', pf: 1 }, svgI('pqf'), 'Línea quebrada con flecha: clic por punto, doble clic termina']]],
+  ['Flechas gruesas', [[{ t: 'bloq' }, svgI('blo'), 'Flecha gruesa'], [{ t: 'bloq', k: 'doble' }, svgI('blod'), 'Flecha gruesa doble']]],
+  ['Figuras', [[{ t: 'rect' }, svgI('rect'), 'Recuadro para responder (Mayús: cuadrado)'], [{ t: 'rect', k: 'red' }, svgI('rred'), 'Recuadro redondeado'], [{ t: 'rect', k: 'oval' }, svgI('oval'), 'Óvalo para resaltar (Mayús: círculo)'], [{ t: 'poli', ce: 1 }, svgI('pol'), 'Polígono: clic por punto, doble clic termina']]],
+  ['Textos', [[{ t: 'text', caja: 1 }, svgI('txc'), 'Cuadro de texto: arrastra el ancho'], [{ t: 'text' }, '<b class="tt">T</b>', 'Texto o fórmula']]],
+  ['Tabla de datos', [[{ t: 'tabla' }, svgI('tda'), 'Tabla con filas y columnas']]],
+  ['Corchetes', [[{ t: 'corch' }, svgI('kc'), 'Corchetes'], [{ t: 'corch', bot: 'n' }, svgI('kn'), 'Corchetes con n: polímeros'], [{ t: 'corch', k: 'p' }, svgI('kp'), 'Paréntesis'], [{ t: 'corch', k: 'l' }, svgI('kl'), 'Llaves'], [{ t: 'corch', un: 1 }, svgI('kc1'), 'Un solo corchete'], [{ t: 'corch', un: 1, k: 'p' }, svgI('kp1'), 'Un solo paréntesis'], [{ t: 'corch', un: 1, k: 'l' }, svgI('kl1'), 'Una sola llave']]],
+  ['Globos', [[{ t: 'globo' }, svgI('go'), 'Globo redondo'], [{ t: 'globo', k: 'rect' }, svgI('gr'), 'Globo rectangular'], [{ t: 'globo', k: 'lin' }, svgI('gl'), 'Nota con línea']]]
 ];
 const boton = (a, b) => { const [, i, t] = TOOLS[a][1][b]; return `<button data-t="${a},${b}" title="${esc(t)}" aria-label="${esc(t)}">${i.startsWith('<svg') ? i : `<span>${i}</span>`}</button>`; };
 const secc = n => { const a = TOOLS.findIndex(t => t[0] === n); return TOOLS[a][1].map((_, b) => boton(a, b)).join(''); };
-$('#barra2').innerHTML = secc('Editar') + '<i></i><span class="me">' + secc('Enlaces') + '</span><span class="md">' + secc('Hoja') + '</span><i></i>' + secc('Reacciones') + '<i></i><span class="me">' + acciones(['ordenar', 'hs', 0, 'girai', 'girad', 'voltx', 'volty', 0, 'agrandar', 'reducir', 0, 'aminos']) + '</span><span class="md">' + acciones(['agrandar', 'reducir', 0, 'alizq', 'almed', 'aldist', 0, 'encabezado', 'enunciado']) + '</span>';
+$('#barra2').innerHTML = '<span class="me">' + secc('Editar') + '<i></i>' + secc('Enlaces') + '<i></i>' + secc('Reacciones') + '<i></i>' + acciones(['ordenar', 'hs', 0, 'girai', 'girad', 'voltx', 'volty', 0, 'agrandar', 'reducir', 0, 'aminos']) + '</span><span class="md">' + barra2D() + '</span>';
 $('#grupos').innerHTML = acciones(['vermol', 0, 'radicales']).replace('<i></i>', '<hr>') + ['Aldehído', 'Anillos', 'Radicales', 'Ácido', 'Benzoílo', 'Nitro'].map(secc).join('') + '<hr>' + acciones(['tablagrupos']);
 document.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const [i, j] = b.dataset.t.split(',').map(Number), t = TOOLS[i][1][j][0]; if (t === 'tabla') tablaPeriodica(); else if (t === 'mas') { const c = unir(claves(P()).filter(k => sel.has(k)).map(k => caja(P(), k, 9))), n = nid(); P().o[n] = { t: 'text', s: '+', size: 22, x: c ? Math.min(c[2] + 20, W() - 60) : W() / 2, y: c ? (c[1] + c[3]) / 2 - 15 : 120 }; usar({ t: 'sel' }); sel = new Set(['o' + n]); hecho(); } else { usar(t); todo(); } });
-montarEspacio(); montarAt();
-function usar(t) { tool = t; if (t.t !== 'sel') sel.clear(); hov = null; }
-function ayuda() { let d = ''; for (const [, l] of TOOLS) for (const [t, , n] of l) if (JSON.stringify(t) === JSON.stringify(tool)) d = n; if (tool.t === 'prop') d = 'Haz clic en un átomo para cambiar su valencia, carga, isótopo o número'; if (tool.t === 'el' && !d) d = 'Átomo de ' + (nomEl(tool.el) || tool.el) + ': haz clic en la hoja'; if (tool.t === 'num') d = 'Haz clic en los átomos en orden: 1, 2, 3… Otro clic quita el número.'; if (tool.t === 'rad2') d = `Radical ${tool.nom}: haz clic en un átomo para unirlo`; $('#estado').classList.remove('toast'); const at = atomosSel(), f = at.length ? formulaDe(P(), at) : null; $('#estado').textContent = f ? `${at.length} ${at.length > 1 ? 'átomos' : 'átomo'} · ${f.txt.replace(/[\^{}]/g, '')} · ${kg(f.masa)} g/mol` : tool.t === 'sel' ? 'Clic: toda la molécula. Segundo clic: un solo átomo o enlace. Doble clic: editar texto.' : d; totalHoja(at.length); }
+montarEspacio(); montarAt(); montarDib();
+function usar(t) { if (trazo) finTrazo(1); nodSel = null; tool = t; if (t.t !== 'sel') sel.clear(); hov = null; }
+function ayuda() { let d = ''; for (const [, l] of TOOLS) for (const [t, , n] of l) if (JSON.stringify(t) === JSON.stringify(tool)) d = n; if (tool.t === 'prop') d = 'Haz clic en un átomo para cambiar su valencia, carga, isótopo o número'; if (tool.t === 'el' && !d) d = 'Átomo de ' + (nomEl(tool.el) || tool.el) + ': haz clic en la hoja'; if (tool.t === 'num') d = 'Haz clic en los átomos en orden: 1, 2, 3… Otro clic quita el número.'; if (tool.t === 'rad2') d = `Radical ${tool.nom}: haz clic en un átomo para unirlo`; $('#estado').classList.remove('toast'); const at = atomosSel(), f = at.length ? formulaDe(P(), at) : null; $('#estado').textContent = f ? `${at.length} ${at.length > 1 ? 'átomos' : 'átomo'} · ${f.txt.replace(/[\^{}]/g, '')} · ${kg(f.masa)} g/mol` : tool.nodo || tool.giro ? d : tool.t === 'sel' ? U.dib ? 'Arrastra para mover; usa los cuadritos para cambiar el tamaño. Doble clic: editar.' : 'Clic: toda la molécula. Segundo clic: un solo átomo o enlace. Doble clic: editar texto.' : d; totalHoja(at.length); }
 
 // ===== Panel =====
 function panelSel() {
@@ -1739,11 +2080,11 @@ function panelSel() {
       if (at.length > 1) h += `<button class="kbtn" data-cmd="ketsel">Editar en Ketcher</button><button class="ancho" data-cmd="propiedades" style="margin-bottom:8px">Más propiedades</button><div class="dos"><button data-cmd="ordenar" title="Corrige ángulos y distancias">Ordenar dibujo</button><button data-cmd="hs">${at.some(i => p.a[i].el === 'H') ? 'Quitar los H' : 'Mostrar los H'}</button><button data-cmd="voltx">Voltear ↔</button><button data-cmd="volty">Voltear ↕</button><button data-cmd="girai">Girar 30° izq.</button><button data-cmd="girad">Girar 30° der.</button></div>`;
       if (f && ent && comps.length === 1) h += `<button class="ancho" data-cmd="rotular" style="margin-bottom:8px">Escribir ${nom ? 'nombre' : 'fórmula'} debajo</button>`;
     }
-    if (ob.length === 1 && !at.length) { const o = item(p, ob[0]); if (o.t === 'fig') h += `<h3>${FIG[o.k].n}</h3>${FIG[o.k].i ? '<button class="ancho" data-cmd="edfig" style="margin-bottom:8px">Cambiar el líquido</button>' : ''}`; if (o.t === 'text') h += `<h3>Texto</h3><button class="ancho" data-cmd="edtexto" style="margin-bottom:8px">Editar texto</button>`; if (o.t === 'arrow') h += `<h3>Flecha</h3><label class="campo"><span>Encima (reactivos)</span><input id="ft" value="${esc(o.top || '')}" placeholder="H2SO4"></label><label class="campo"><span>Debajo (condiciones)</span><input id="fb" value="${esc(o.bot || '')}" placeholder="Δ"></label>`; if (o.t === 'curve') h += '<h3>Flecha curva</h3><p class="nota">Arrastra los tres puntos para darle forma.</p>'; if (o.t === 'line' || o.t === 'rect') h += `<h3>${o.t === 'line' ? 'Línea' : o.k === 'oval' ? 'Óvalo' : 'Recuadro'}</h3>`; }
-    else if (!at.length && ob.length) h += `<h3>${ob.length} elementos</h3>`;
+    if (ob.length === 1 && !at.length) { const o = item(p, ob[0]); if (o.t === 'fig') h += `<h3>${FIG[o.k].n}</h3>${FIG[o.k].i ? '<button class="ancho" data-cmd="edfig" style="margin-bottom:8px">Cambiar el líquido</button>' : ''}`; if (o.t === 'text') h += `<h3>Texto</h3><button class="ancho" data-cmd="edtexto" style="margin-bottom:8px">Editar texto</button>`; if (o.t === 'arrow') h += `<h3>Flecha</h3><label class="campo"><span>Encima (reactivos)</span><input id="ft" value="${esc(o.top || '')}" placeholder="H2SO4"></label><label class="campo"><span>Debajo (condiciones)</span><input id="fb" value="${esc(o.bot || '')}" placeholder="Δ"></label>`; if (o.t === 'curve') h += '<h3>Flecha curva</h3><p class="nota">Arrastra los tres puntos para darle forma.</p>'; }
+    else if (!at.length && ob.length) h += `<h3>${ob.length} elementos</h3>`; if (ob.length && !at.length) h += panelEst(ob);
     const so = [...sel].every(k => item(p, k).sol); h += `<label class="chk"><input type="checkbox" id="pr"${so ? ' checked' : ''}>Es respuesta (en rojo; el alumno no la ve)</label><div class="dos" style="margin-top:8px"><button data-cmd="duplicar">Duplicar</button><button data-cmd="eliminar">Eliminar</button></div>`;
   }
-  $('#t-sel').innerHTML = h; const on = (q, f) => { const e = $(q); if (e) e.onchange = () => { f(e); hecho(); }; };
+  $('#t-sel').innerHTML = h; oyePanel(); const on = (q, f) => { const e = $(q); if (e) e.onchange = () => { f(e); hecho(); }; };
   if ($('#pc')) $('#pc').value = D.carbono;
   on('#pc', e => D.carbono = e.value); on('#pa', e => D.circulo = e.checked); on('#ph', e => { D.horizontal = e.checked; ajustar(); });
   on('#pn', e => e.checked ? p.a[at[0]].noH = 1 : delete p.a[at[0]].noH); on('#pv', e => e.checked ? p.a[at[0]].ver = 1 : delete p.a[at[0]].ver);
@@ -1818,7 +2159,7 @@ window.addEventListener('message', e => {
     ketSel = null;
   }
 });
-Object.assign(cmd, cmdEspacio, {
+Object.assign(cmd, cmdEspacio, cmdDibujo, {
   ketcher() { abrirKetcher('', null); }, ketno() { $('#ket').hidden = true; }, ketsi() { marco.contentWindow.postMessage({ dame: 1 }, '*'); },
   ketsel() { const p = P(), at = [...componente(p, atomosSel())], r = aOCL(p, at); if (r.comod) return mensaje('No se puede abrir en Ketcher', 'Quita antes R, X, Ar, A, Q, las listas y las etiquetas propias.'); if (at.some(i => GRUPOS[p.a[i].el])) r.mol.inventCoordinates(); abrirKetcher(r.mol.toMolfile(), at); if (at.some(i => p.a[i].lp)) avisar('Los pares de electrones se vuelven a poner en la hoja'); },
   acerca() { dialogo(`<img src="${LOGO}" alt="Quimalia" style="width:min(340px,100%)"><p>Editor de estructuras químicas y hojas de ejercicios. Funciona sin internet y tus hojas se quedan en tu computadora.</p><p>Desarrollado por</p><img src="${$('.credito img').src}" alt="Nyxel Studio" style="height:64px"><p class="nota" style="margin-top:16px">Incluye software libre: Ketcher, de EPAM Systems (licencia Apache 2.0), OpenChemLib JS (licencia BSD de 3 cláusulas) y los datos de los elementos de mendeleev (licencia MIT). Letra Inter (licencia SIL OFL 1.1).</p><details class="nota"><summary>Ver licencias</summary><pre style="white-space:pre-wrap;max-height:240px;overflow:auto;font-size:11px">${esc(LICENCIAS)}</pre></details><div class="pie"><button class="pri" id="ac0">Cerrar</button></div>`); $('#ac0').onclick = () => dlg.close(); }
@@ -1831,7 +2172,7 @@ $('#file').onchange = e => e.target.files[0] && abrir(e.target.files[0]);
 $('#titulo').onchange = e => { D.titulo = e.target.value.trim() || 'Hoja sin título'; e.target.value = D.titulo; hecho(); };
 const st = $('#stage'); st.addEventListener('pointerdown', abajo); st.addEventListener('pointermove', moverP); st.addEventListener('pointerup', arriba); st.addEventListener('pointercancel', () => { if (arrastre) { arrastre = null; if (hi >= 0) irA(hi); } });
 let ulClic = { t: 0 }; // doble clic propio: al repintar la hoja el navegador no siempre lo avisa
-st.addEventListener('pointerup', e => { if (e.button || tool.t !== 'sel') return; const d = e.timeStamp - ulClic.t < 450 && Math.hypot(e.clientX - ulClic.x, e.clientY - ulClic.y) < 6; ulClic = d ? { t: 0 } : { t: e.timeStamp, x: e.clientX, y: e.clientY }; if (!d || !e.target.closest('#stage')) return; const k = tocar(...punto(e)); if (k?.[0] === 'o') { const o = item(P(), k); if (o.t === 'text') setTimeout(editarTexto, 0, k.slice(1)); else if (o.t === 'fig') setTimeout(editarFig, 0, k.slice(1)); else if (o.t === 'arrow') { verTab('sel'); $('#ft')?.focus(); } } });
+st.addEventListener('pointerup', e => { if (e.button || tool.t !== 'sel') return; const d = e.timeStamp - ulClic.t < 450 && Math.hypot(e.clientX - ulClic.x, e.clientY - ulClic.y) < 6; ulClic = d ? { t: 0 } : { t: e.timeStamp, x: e.clientX, y: e.clientY }; if (!d || !e.target.closest('#stage')) return; const k = tocar(...punto(e)); if (k?.[0] === 'o') { const o = item(P(), k); if (o.t === 'text') setTimeout(editarTexto, 0, k.slice(1)); else if (o.t === 'fig') setTimeout(editarFig, 0, k.slice(1)); else if (o.t === 'arrow') { verTab('sel'); $('#ft')?.focus(); } else if (NUEVAS.includes(o.t) && !tool.nodo) setTimeout(editaO, 0, k.slice(1), o); } });
 st.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zoom = Math.max(.3, Math.min(4, zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1))); todo(); }, { passive: false });
 document.addEventListener('keydown', e => {
   if (dlg.open || !$('#ket').hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey, p = P();
@@ -1852,10 +2193,10 @@ function todo() {
   pintar(); panelSel(); $$('[data-tab]').forEach(b => { const o = b.dataset.tab === tab; b.classList.toggle('on', o); b.setAttribute('aria-selected', o); $('#t-' + b.dataset.tab).hidden = !o; });
   $$('[data-t]').forEach(b => { const [i, j] = b.dataset.t.split(',').map(Number), o = JSON.stringify(TOOLS[i][1][j][0]) === JSON.stringify(tool); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
   $$('[data-vista]').forEach(b => { b.classList.toggle('on', b.dataset.vista === vista); b.setAttribute('aria-pressed', b.dataset.vista === vista); });
-  botones(); reglas(); acomodarPL(); marcaAt();
+  document.body.classList.toggle('nodo', !!tool.nodo); botones(); reglas(); acomodarPL(); marcaAt();
   $('#paginas').innerHTML = `<button data-cmd="hant" title="Hoja anterior (Re Pág)" aria-label="Hoja anterior"${pag ? '' : ' disabled'}>◀</button><button data-cmd="hren" title="Cambiar nombre de la hoja">${P().n ? esc(P().n) + ' · ' : 'Hoja '}${pag + 1}/${D.pags.length}</button><button data-cmd="hsig" title="Hoja siguiente (Av Pág)" aria-label="Hoja siguiente"${pag < D.pags.length - 1 ? '' : ' disabled'}>▶</button><button data-cmd="hnueva" title="Agregar hoja" aria-label="Agregar hoja">+</button>`; $('#farch').textContent = archivo?.name || nomArch('.quim'); $('#fmod').textContent = (hist[hi] === sGuard ? 'Sin cambios' : 'Modificado') + (vista === 'alumno' ? ' · Versión del alumno' : ''); $$('[data-pest]').forEach(b => b.classList.toggle('on', b.dataset.pest === (U.panel && tab !== 'sel' ? tab : 'sel'))); ayuda();
 }
 try { const g = localStorage.getItem('quimitrazo'); if (g) D = sanear(JSON.parse(g)); } catch { }
 $('#titulo').value = D.titulo; montarPL(); ajustar(); sGuard = D.pags.some(p => claves(p).length) ? '' : JSON.stringify(D); hecho(); window.addEventListener('resize', () => { if (innerWidth < 860) ajustar(); todo(); });
-window.__ed = { FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U };
+window.__ed = { get trazo() { return trazo; }, contorno,  FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U };
 </script></body></html>
