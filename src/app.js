@@ -232,9 +232,9 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
   const vis = (it, k) => (ver !== 'alumno' || !it.sol) && (!solo || solo.has(k)), col = it => it.sol ? '#c22f1c' : it.c || '#000', EZ = (D.rs || D.ez) && ver !== 'alumno' ? letrasRS(p) : null;
   const E = {}; for (const i in p.a) E[i] = etiqueta(p, i, g);
   let arom = new Set(), rs = [];
-  if (D.circulo) {
+  const cis = Object.values(p.b).some(b => b.ci); if (D.circulo || cis) { // ci: 1 con círculo, 2 con dobles; sin marca, sigue a la hoja
     const un = new Map(); for (const i in R) if (R[i]?.length === 6) un.set([...R[i]].sort((a, b) => a - b).join(), R[i]);
-    rs = [...un.values()].filter(r => r.every(a => g[a].some(e => e.b.o === 2 && R[e.i]?.length === 6)));
+    const con = r => { let t = 0; r.forEach((a, k) => { const c = g[a].find(e => e.n == r[(k + 1) % 6])?.b.ci; t += c === 1 ? 1 : c === 2 ? -1 : 0; }); return t ? t > 0 : D.circulo; }; rs = [...un.values()].filter(r => con(r) && r.every(a => g[a].some(e => e.b.o === 2 && R[e.i]?.length === 6)));
     for (const r of rs) r.forEach((a, k) => arom.add([a, r[(k + 1) % 6]].sort((x, y) => x - y).join()));
   }
   const ordO = ordenO(p); for (const i of ordO) if (capa(p.o[i]) < 0) pintaO(i);
@@ -350,7 +350,7 @@ function sanear(j) { // reconstruye el archivo solo con campos conocidos
   const hojaS = p => {
     const r = { a: {}, b: {}, o: {}, ...(p.n ? { n: String(p.n).slice(0, 30) } : {}) }, id = i => { i = n(i); if (!Number.isInteger(i) || i < 1) throw 0; mx = Math.max(mx, i); return i; };
     for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el) && a.el !== 'L' && a.el !== 'Et') throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n', 'g', 'h0', 'no', 'ec', 'iso', 'rn', 'nf', 'ri', 'z', 'mp']) if (a[k]) t[k] = n(a[k]); if (a.val !== undefined) t.val = n(a.val); for (const k of ['np', 'ns', 'nt', 'et', 'lis']) if (a[k]) t[k] = String(a[k]).slice(0, 40); r.a[id(i)] = col(a, t); }
-    for (const [i, b] of Object.entries(p.b || {})) if (r.a[b.a] && r.a[b.b] && b.a !== b.b) { const t = { a: n(b.a), b: n(b.b), o: Math.min(3, Math.max(1, n(b.o))), st: ['up', 'down', 'ond', 'coord', 'part', 'cruz'].includes(b.st) ? b.st : '' }; if (b.sol) t.sol = 1; if (b.pv) t.pv = 1; for (const k of ['fr', 'de']) if (b[k]) t[k] = n(b[k]); if (Object.hasOwn(CQ, b.cq || '')) t.cq = b.cq; r.b[id(i)] = col(b, t); }
+    for (const [i, b] of Object.entries(p.b || {})) if (r.a[b.a] && r.a[b.b] && b.a !== b.b) { const t = { a: n(b.a), b: n(b.b), o: Math.min(3, Math.max(1, n(b.o))), st: ['up', 'down', 'ond', 'coord', 'part', 'cruz'].includes(b.st) ? b.st : '' }; if (b.sol) t.sol = 1; if (b.pv) t.pv = 1; for (const k of ['fr', 'de']) if (b[k]) t[k] = n(b[k]); if (b.ci === 1 || b.ci === 2) t.ci = b.ci; if (Object.hasOwn(CQ, b.cq || '')) t.cq = b.cq; r.b[id(i)] = col(b, t); }
     for (const [i, o] of Object.entries(p.o || {})) {
       if (!(['text', 'curve', 'arrow', 'fig'].includes(o.t) || NUEVAS.includes(o.t)) || (o.t === 'fig' && !Object.hasOwn(FIG, o.k))) continue; const t = { t: o.t }; if (o.g) t.g = n(o.g); if (o.t === 'fig') { for (const k of ['r', 'fx', 'nv']) if (o[k] !== undefined) t[k] = n(o[k]); if (/^#[0-9a-f]{6}$/i.test(o.l || '')) t.l = o.l; }
       for (const k of o.t === 'poli' ? [] : o.t === 'text' ? ['x', 'y', 'size'] : o.t === 'curve' ? ['x1', 'y1', 'x2', 'y2', 'cx', 'cy'] : ['x1', 'y1', 'x2', 'y2']) t[k] = n(o[k]);

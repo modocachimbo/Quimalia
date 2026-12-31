@@ -3,7 +3,7 @@ const ELBASE = ['C', 'H', 'N', 'O', 'F', 'Na', 'Si', 'P', 'S', 'Cl', 'K', 'Br'],
 const ATX = [['A', 'Átomo cualquiera'], ['Cq', 'Tipo de enlace'], ['T', 'Texto'], ['etq', 'Etiqueta del átomo'], ['q', 'Carga y radicales'], ['lp', 'Par de electrones'], ['prop', 'Propiedades del átomo'], ['num', 'Numerar átomos']];
 const AT = { oc: [], ex: [], gr: [], go: [] }, FL = {}; // botones ocultos, elementos agregados y última opción usada de cada grupo
 const FLY = { A: 'Átomo cualquiera', Cq: 'Enlace cualquiera', q: 'Electrones y carga', etq: 'Etiquetas' };
-const leeAT = g => { if (!g) return; if (Array.isArray(g.ex)) AT.ex = g.ex.filter(e => SIM.includes(e) || ISO[e]).slice(0, 30); if (Array.isArray(g.oc)) AT.oc = g.oc.map(String).slice(0, 60); for (const k of ['gr', 'go']) if (Array.isArray(g[k])) AT[k] = g[k].map(String).slice(0, 20); };
+const leeAT = g => { if (!g) return; if (Array.isArray(g.ex)) AT.ex = g.ex.filter(e => SIM.includes(e) || ISO[e]).slice(0, 30); if (Array.isArray(g.oc)) AT.oc = g.oc.map(String).slice(0, 60); AT.bc = g.bc ? 1 : 0; for (const k of ['gr', 'go']) if (Array.isArray(g[k])) AT[k] = g[k].map(String).slice(0, 20); };
 const secN = n => TOOLS.findIndex(t => t[0] === n), elsBarra = () => [...ELBASE, ...ELMAS, ...AT.ex], ESCONDE = ['K', 'Na', 'Si', 'Br', 'F', 'P', 'Cl', 'S', 'H', 'O', 'N'];
 const etqs = () => { try { const g = JSON.parse(localStorage.getItem('quimalia-etiquetas') || '[]'); return Array.isArray(g) ? g.filter(x => typeof x === 'string').slice(0, 60) : []; } catch { return []; } };
 let elVis = [], elMas = [];

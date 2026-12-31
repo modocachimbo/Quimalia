@@ -64,6 +64,7 @@ const IC = {
   etq: '<path class="p" d="M2.500 6.500h12l7 5.500-7 5.500h-12z"/><circle class="a" cx="17.300" cy="12" r="1.300"/><path class="l g" d="m5.500 15 2.700-6.500 2.700 6.500M6.500 12.800h3.400"/>',
   propat: '<path class="l g" d="m7.500 17.500 4.500-11 4.500 11M9.200 13.800h5.600"/><circle class="a" cx="19.500" cy="5" r="2.300"/><circle class="m" cx="4.500" cy="5" r="2.300"/><circle class="m" cx="19.500" cy="19" r="2.300"/>',
   qm: '<circle class="a bi" cx="12" cy="12" r="8"/><path class="w g" d="M12 8.200v7.600M8.200 12h7.600"/>', qn: '<circle class="m ba" cx="12" cy="12" r="8"/><path class="w g" d="M8.200 12h7.600"/>', lp: '<circle class="m" cx="7.500" cy="12" r="3"/><circle class="m" cx="16.500" cy="12" r="3"/>', rad: '<circle class="a" cx="12" cy="12" r="3.300"/>',
+  r6c: POL(6, 12, 12, 9.500, 'p') + '<circle class="k" cx="12" cy="12" r="4.700"/>',
   r4: '<rect class="p" x="4.500" y="4.500" width="15" height="15" rx=".5"/>', r3: '<path class="p" d="M12 4.500 21 20H3z"/>', r6a: POL(6, 12, 12, 9.500, 'p') + '<path class="k" d="M12 5.800 17.400 8.900M17.400 15.100 12 18.200M6.600 15.100V8.900"/>', r6: POL(6, 12, 12.500, 9, 'p'), r5: POL(5, 12, 13.200, 9.500, 'p'), r7: POL(7, 12, 12.800, 9.200, 'p'), r8: POL(8, 12, 12.500, 9.200, 'p', Math.PI / 8),
   // modo Dibujo
   a90: '<path class="l g" d="M2.8 13.9A13 13 0 0 1 21.2 13.9"/>',
