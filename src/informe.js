@@ -277,9 +277,9 @@ function numeraOl(l) { // los enunciados siguen la cuenta aunque haya figuras de
   let n = 0, ej = 0; for (const e of l) { const g = e.tagName; if (g === 'OL') { e.start = ej && n ? n + 1 : 1; n = e.start + e.children.length - 1; ej = 0; } else if (g === 'FIGURE' && e.classList.contains('ej')) ej = 1; else if (g !== 'P' || e.textContent.trim()) n = 0; }
 }
 function abreHerr(v) { // clic en Estructura o Dibujo de la barra
-  if (!enHojas()) { vaDibujar(); if (v === 2) { U.dib = 1; vistaU(); todo(); } return; } if (ddv === v) return cierraHerr(1); if (!ddv) { ddU = [U.ipar, U.ilad]; U.ipar = U.ilad = 0; } const p = hojaVista(); conVista(() => { dejaDibujo(); ddv = v; usar(v === 1 ? { t: 'bond', o: 1 } : { t: 'sel' }); cierraFly(); aDibujar(p); vistaU(); ponCapa(); ajustar(); todo(); }); if (v === 2) avisar('Elige una figura y dibújala en la hoja');
+  if (!enHojas()) { vaDibujar(); if (v === 2) { U.dib = 1; vistaU(); todo(); } return; } if (ddv === v) return cierraHerr(1); if (!ddv) { ddU = [U.ipar, U.ilad]; U.ipar = U.ilad = 0; } const p = hojaVista(); conVista(() => { dejaDibujo(); ddv = v; usar(v === 1 ? { t: 'el', el: 'C' } : { t: 'sel' }, 1); cierraFly(); aDibujar(p); vistaU(); ponCapa(); ajustar(); todo(); }); if (v === 2) avisar('Elige una figura y dibújala en la hoja');
 }
-function cierraHerr(pinta) { dejaDibujo(); if (!ddv) return; if (PL.ver) cerrarPL(); const f = () => { ddv = 0; usar({ t: 'bond', o: 1 }); if (ddU) [U.ipar, U.ilad] = ddU; ddU = null; cierraFly(); vistaU(); ponCapa(); ajustar(); if (pinta) todo(); }; pinta ? conVista(f) : f(); }
+function cierraHerr(pinta) { dejaDibujo(); if (!ddv) return; if (PL.ver) cerrarPL(); const f = () => { ddv = 0; usar({ t: 'el', el: 'C' }, 1); if (ddU) [U.ipar, U.ilad] = ddU; ddU = null; cierraFly(); vistaU(); ponCapa(); ajustar(); if (pinta) todo(); }; pinta ? conVista(f) : f(); }
 function aEscribir(x, y) { // vuelve al texto; las barras quedan si están fijas
   if (U.fijh) { dejaDibujo(); todo(); } else cierraHerr(1); const r = x !== undefined && document.caretRangeFromPoint?.(x, y); if (r && ied().contains(r.startContainer) && !r.startContainer.parentElement.closest('[contenteditable=false]')) ulR = r; daSel(); guardaSel();
 }

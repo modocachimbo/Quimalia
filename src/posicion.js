@@ -1,5 +1,5 @@
 // ===== Posición (girar, agrandar, girar en 3D, lazo) y formas de dibujar (normal, continuo, cadenas) =====
-let elAct = 'C', contA = null, contU = null, girC = null, ulDib = { t: 'bond', o: 1 };
+let elAct = 'C', contA = null, contU = null, girC = null, ulDib = { t: 'el', el: 'C' };
 const esEl = t => t.t === 'el' && !t.ver && (SIM.includes(t.el) || Object.hasOwn(ISO, t.el)), MODOS = ['cont', 'chain'];
 const elegido = t => t === 'normal' ? esEl(tool) : JSON.stringify(t) === JSON.stringify(tool) || (MODOS.includes(tool.t) && t.t === 'el' && !t.ver && t.el === elAct);
 const enDib = () => U.dib === 1 || (U.dib === 2 && ddv === 2);
