@@ -1,0 +1,5 @@
+node_modules/
+pruebas/*.png
+pruebas/*.pdf
+pruebas/*.quim
+*.png.tmp

@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');
+module.exports=async(vp,f)=>{const b=await chromium.launch({channel:'chrome'});const c=await b.newContext({viewport:vp,offline:true,acceptDownloads:true,permissions:['clipboard-read','clipboard-write']}).catch(()=>b.newContext({viewport:vp,offline:true}));const p=await c.newPage();p.setDefaultTimeout(15000);const er=[];p.on('pageerror',e=>er.push('PE '+e.message));p.on('console',m=>m.type()=='error'&&er.push(m.text().slice(0,300)));
+await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.waitForFunction('window.__ed');
+const at=async(x,y)=>{const r=await p.locator('#lienzo').boundingBox(),w=await p.evaluate(()=>+document.querySelector('#lienzo').getAttribute('viewBox').split(' ')[2]);const z=r.width/w;return [r.x+x*z,r.y+y*z]};
+const clic=async(x,y,o)=>{await p.mouse.click(...await at(x,y),o)},arr=async(a,b2,c2,d)=>{await p.mouse.move(...await at(a,b2));await p.mouse.down();await p.mouse.move(...await at((a+c2)/2,(b2+d)/2),{steps:4});await p.mouse.move(...await at(c2,d),{steps:4});await p.mouse.up()},tool=t=>p.click(`#tools [title^="${t}"]`),txt=s=>p.locator(s).textContent();
+const ok=(n,v,e)=>console.log((JSON.stringify(v)===JSON.stringify(e)?'ok   ':'FALLA')+' '+n+(JSON.stringify(v)===JSON.stringify(e)?'':' -> '+JSON.stringify(v)+' esperado '+JSON.stringify(e)));
+try{await f({p,clic,arr,tool,txt,ok,at})}catch(e){console.log('FALLA EX',e.message.slice(0,400));await p.screenshot({path:'err.png'})}console.log('errores:',er);await b.close()};

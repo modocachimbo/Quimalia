@@ -1,0 +1,503 @@
+// ===== Datos y utilidades =====
+const M = OCL.Molecule, BL = 32, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SIM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+const VAL = { H: [1], B: [3], C: [4], Si: [4], N: [3], P: [3, 5], As: [3, 5], O: [2], S: [2, 4, 6], Se: [2, 4, 6], F: [1], Cl: [1, 3, 5, 7], Br: [1, 3, 5, 7], I: [1, 3, 5, 7] };
+// d: texto a la derecha, i: texto a la izquierda, smi: el primer átomo es el que se enlaza
+const GRUPOS = {
+  COOH: { d: 'COOH', i: 'HOOC', smi: 'C(=O)O' }, CHO: { d: 'CHO', i: 'OHC', smi: 'C=O' }, 'NO2': { d: 'NO2', i: 'O2N', smi: '[N+](=O)[O-]' },
+  CN: { d: 'CN', i: 'NC', smi: 'C#N' }, OCH3: { d: 'OCH3', i: 'H3CO', smi: 'OC' }, SO3H: { d: 'SO3H', i: 'HO3S', smi: 'S(=O)(=O)O' },
+  C6H5: { d: 'C6H5', i: 'H5C6', smi: 'c1ccccc1' }, C2H5: { d: 'C2H5', i: 'H5C2', smi: 'CC' }, CONH2: { d: 'CONH2', i: 'H2NOC', smi: 'C(=O)N' },
+  R: { d: 'R', i: 'R' }, "R'": { d: "R'", i: "R'" }, X: { d: 'X', i: 'X' }, Ar: { d: 'Ar', i: 'Ar' }
+};
+const nuevoDoc = () => ({ v: 1, titulo: 'Hoja sin título', carbono: 'esq', circulo: false, horizontal: false, sig: 1, pags: [{ a: {}, b: {}, o: {} }] });
+let D = nuevoDoc(), pag = 0, tool = { t: 'bond', o: 1 }, sel = new Set(), hov = null, zoom = 1, vista = 'profe', arrastre = null, tab = 'sel', archivo = null;
+let hist = [], hi = -1, porta = null;
+const P = () => D.pags[pag], W = () => D.horizontal ? 1123 : 794, H = () => D.horizontal ? 794 : 1123;
+const nid = () => D.sig++;
+const dist = (x, y, u, v) => Math.hypot(x - u, y - v);
+const mtx = document.createElement('canvas').getContext('2d');
+const ancho = (s, sz, b) => { mtx.font = (b ? 'bold ' : '') + sz + 'px Arial, Helvetica, sans-serif'; return mtx.measureText(s).width; };
+
+// ===== Texto con subíndices =====
+function tramos(s, chem) {
+  if (!chem) return [{ s, m: 0 }];
+  s = s.replace(/<=>/g, '⇌').replace(/->/g, '→');
+  const r = []; const add = (c, m) => { const u = r[r.length - 1]; u && u.m === m ? u.s += c : r.push({ s: c, m }); };
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i], prev = s[i - 1] || '';
+    if ((c === '^' || c === '_') && i + 1 < s.length) {
+      const g = s.slice(i + 1).match(/^\{([^}]*)\}|^([0-9]*[+\-−•]+|[0-9]+|\S)/);
+      if (g) { add((g[1] ?? g[2]).replace(/-/g, '−'), c === '^' ? 1 : -1); i += g[0].length; continue; }
+    }
+    if (/[0-9]/.test(c) && (/[A-Za-z)\]]/.test(prev) || (/[0-9]/.test(prev) && r.length && r[r.length - 1].m === -1))) add(c, -1); else add(c, 0);
+  }
+  return r;
+}
+const anchoT = (tr, sz, b) => tr.reduce((w, t) => w + ancho(t.s, t.m ? sz * .7 : sz, b), 0);
+function svgT(tr, x, y, sz, { b, anchor = 'start', col } = {}) {
+  let dy = 0, out = '';
+  for (const t of tr) { const obj = t.m === -1 ? sz * .24 : t.m === 1 ? -sz * .38 : 0; out += `<tspan dy="${(obj - dy).toFixed(2)}"${t.m ? ` font-size="${(sz * .7).toFixed(1)}"` : ''}>${esc(t.s)}</tspan>`; dy = obj; }
+  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${sz}" text-anchor="${anchor}" fill="${col || '#000'}"${b ? ' font-weight="bold"' : ''} xml:space="preserve">${out}</text>`;
+}
+function numeros() { // numeración automática de los enunciados
+  const m = new Map(); let n = 0;
+  for (const p of D.pags) for (const o of Object.values(p.o).filter(o => o.t === 'text' && o.num).sort((a, b) => a.y - b.y || a.x - b.x)) m.set(o, ++n);
+  return m;
+}
+function maqueta(o, n) {
+  const pre = o.num ? (n || 1) + '. ' : '', sang = pre ? ancho(pre, o.size, true) + 3 : 0, max = Math.max(60, (o.w || W() - 30 - o.x) - sang), L = [];
+  for (const par of String(o.s).split('\n')) {
+    let cur = '';
+    for (const pal of par.split(/(?<= )/)) {
+      if (cur && anchoT(tramos((cur + pal).trimEnd(), o.chem), o.size, o.b) > max) { L.push(cur); cur = pal; } else cur += pal;
+    }
+    L.push(cur);
+  }
+  const ls = L.map(l => tramos(l.trimEnd(), o.chem)), lh = o.size * 1.35;
+  return { pre, sang, ls, lh, w: sang + Math.max(8, ...ls.map(l => anchoT(l, o.size, o.b))), h: ls.length * lh };
+}
+
+// ===== Química =====
+let G = null; // vecinos de la página que se dibuja
+function grafo(p) {
+  const g = {}; for (const i in p.a) g[i] = [];
+  for (const i in p.b) { const b = p.b[i]; g[b.a].push({ n: b.b, b, i }); g[b.b].push({ n: b.a, b, i }); }
+  return g;
+}
+const suma = (g, i) => g[i].reduce((s, e) => s + e.b.o, 0);
+function valencia(a, s) { // {h, mal}
+  if (GRUPOS[a.el]) return { h: 0, mal: s > 1 };
+  const v = VAL[a.el]; if (!v) return { h: 0, mal: false };
+  const q = a.q || 0, r = a.rad || 0;
+  const adj = a.el === 'C' || a.el === 'Si' ? -Math.abs(q) : a.el === 'B' ? -q : a.el === 'H' ? -Math.abs(q) : q;
+  for (const x of v) if (x + adj - r >= s) return { h: a.noH || a.el === 'H' ? 0 : x + adj - r - s, mal: false };
+  if (a.el === 'N' && q === 0 && s === 5) return { h: 0, mal: false };
+  return { h: 0, mal: true };
+}
+function componente(p, ids) {
+  const g = grafo(p), v = new Set(ids), c = [...ids];
+  while (c.length) for (const e of g[c.pop()]) if (!v.has(String(e.n))) { v.add(String(e.n)); c.push(String(e.n)); }
+  return v;
+}
+function aOCL(p, ids, expandir = true) { // página -> molécula OpenChemLib
+  const mol = new M(16, 16), mp = {}; ids = [...ids].map(String); let comod = false;
+  for (const i of ids) {
+    const a = p.a[i], gr = GRUPOS[a.el]; let k;
+    if (gr) {
+      if (!gr.smi) { comod = true; k = mol.addAtom(6); }
+      else {
+        const f = M.fromSmiles(gr.smi); f.ensureHelperArrays(M.cHelperNeighbours);
+        k = mol.addAtom(f.getAtomicNo(0)); if (f.getAtomCharge(0)) mol.setAtomCharge(k, f.getAtomCharge(0));
+        if (expandir) {
+          const m2 = [k];
+          for (let j = 1; j < f.getAllAtoms(); j++) { m2[j] = mol.addAtom(f.getAtomicNo(j)); mol.setAtomCharge(m2[j], f.getAtomCharge(j)); mol.setAtomX(m2[j], a.x + 5 * j); mol.setAtomY(m2[j], a.y + 3 * j); }
+          for (let j = 0; j < f.getAllBonds(); j++) { const b = mol.addBond(m2[f.getBondAtom(0, j)], m2[f.getBondAtom(1, j)]); mol.setBondOrder(b, f.getBondOrder(j)); }
+        }
+      }
+    } else {
+      k = mol.addAtom(SIM.indexOf(a.el) + 1); if (a.q) mol.setAtomCharge(k, a.q);
+      if (a.rad) mol.setAtomRadical(k, a.rad === 1 ? M.cAtomRadicalStateD : M.cAtomRadicalStateT);
+    }
+    mol.setAtomX(k, a.x); mol.setAtomY(k, a.y); mp[i] = k;
+  }
+  for (const b of Object.values(p.b)) if (mp[b.a] !== undefined && mp[b.b] !== undefined) {
+    const k = mol.addBond(mp[b.a], mp[b.b]);
+    if (b.o > 1) mol.setBondOrder(k, b.o); else mol.setBondType(k, b.st === 'up' ? M.cBondTypeUp : b.st === 'down' ? M.cBondTypeDown : M.cBondTypeSingle);
+  }
+  const g = grafo(p);
+  for (const i of ids) { const a = p.a[i]; if (!GRUPOS[a.el] && VAL[a.el] && a.el !== 'H') { const s = suma(g, i), val = s + valencia(a, s).h; mol.ensureHelperArrays(M.cHelperNeighbours); if (mol.getImplicitHydrogens(mp[i]) !== val - s) mol.setAtomAbnormalValence(mp[i], val); } }
+  return { mol, mp, comod };
+}
+let _pesos = {};
+const peso = el => _pesos[el] ??= (() => { const m = new M(1, 1), k = m.addAtom(SIM.indexOf(el) + 1); m.setAtomAbnormalValence(k, 0); return m.getMolecularFormula().relativeWeight; })();
+function formulaDe(p, ids) { // conteo propio, con hidrógenos implícitos
+  const c = {}, g = grafo(p); let q = 0; const s = (e, n) => { if (n) c[e] = (c[e] || 0) + n; };
+  for (const i of ids) {
+    const a = p.a[i], gr = GRUPOS[a.el];
+    if (gr) {
+      if (!gr.smi) return null;
+      for (const [, e, n] of gr.d.matchAll(/([A-Z][a-z]?)(\d*)/g)) s(e, +(n || 1));
+      continue;
+    }
+    s(a.el, 1); s('H', valencia(a, suma(g, i)).h); q += a.q || 0;
+  }
+  const ks = Object.keys(c).sort(); if (c.C) ks.sort((a, b) => (b === 'C') - (a === 'C') || (b === 'H') - (a === 'H') || (a < b ? -1 : 1));
+  return { txt: ks.map(k => k + (c[k] > 1 ? c[k] : '')).join('') + (q ? '^{' + (Math.abs(q) > 1 ? Math.abs(q) : '') + (q > 0 ? '+' : '-') + '}' : ''), masa: ks.reduce((m, k) => m + peso(k) * c[k], 0) };
+}
+let _nombres = null;
+function nombreDe(mol) {
+  if (!_nombres) { _nombres = {}; for (const b of BANCO) _nombres[M.fromSmiles(b.smi).getIDCode()] = b.nombre; }
+  const c = mol.getCompactCopy(); c.removeExplicitHydrogens(); return _nombres[c.getIDCode()] || null;
+}
+function deOCL(mol) { // molécula -> fragmento centrado
+  mol.ensureHelperArrays(M.cHelperNeighbours);
+  const n = mol.getAllAtoms(), at = [], bo = [];
+  for (let i = 0; i < n; i++) { const a = { x: mol.getAtomX(i), y: mol.getAtomY(i), el: mol.getAtomLabel(i) }; if (!SIM.includes(a.el)) a.el = a.el === 'D' || a.el === 'T' ? 'H' : 'R'; const q = mol.getAtomCharge(i); if (q) a.q = q; if (mol.getAtomRadical(i)) a.rad = mol.getAtomRadical(i) === M.cAtomRadicalStateD ? 1 : 2; at.push(a); }
+  let L = 0; for (let i = 0; i < mol.getAllBonds(); i++) { const a = mol.getBondAtom(0, i), b = mol.getBondAtom(1, i), t = mol.getBondType(i); L += dist(at[a].x, at[a].y, at[b].x, at[b].y); bo.push({ a, b, o: Math.max(1, mol.getBondOrder(i)), st: t === M.cBondTypeUp ? 'up' : t === M.cBondTypeDown ? 'down' : '' }); }
+  const f = bo.length && L ? BL / (L / bo.length) : 1, xs = at.map(a => a.x * f), ys = at.map(a => a.y * f);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  at.forEach((a, i) => { a.x = xs[i] - cx; a.y = ys[i] - cy; });
+  return { at, bo, w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+}
+const deSmiles = s => deOCL(M.fromSmiles(s));
+function poner(p, f, cx, cy, { esc: e = 1, sol: so } = {}) {
+  const ids = f.at.map(a => { const i = nid(); p.a[i] = { ...a, x: cx + a.x * e, y: cy + a.y * e }; if (so) p.a[i].sol = 1; return i; });
+  for (const b of f.bo) { const i = nid(); p.b[i] = { ...b, a: ids[b.a], b: ids[b.b] }; if (so) p.b[i].sol = 1; }
+  return ids;
+}
+function ordenar(p, ids) { // recalcula la posición de cada molécula
+  const pend = new Set([...ids].map(String));
+  while (pend.size) {
+    const c = [...componente(p, [pend.values().next().value])]; c.forEach(i => pend.delete(i)); if (c.length < 2) continue;
+    const { mol, mp } = aOCL(p, c, false); for (const i of c) mol.setAtomMapNo(mp[i], +c.indexOf(i) + 1, false);
+    mol.ensureHelperArrays(M.cHelperCIP); mol.inventCoordinates();
+    const inv = {}; for (let k = 0; k < mol.getAllAtoms(); k++) inv[k] = c[mol.getAtomMapNo(k) - 1];
+    const f = deOCL(mol), xs = c.map(i => p.a[i].x), ys = c.map(i => p.a[i].y), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    f.at.forEach((a, k) => { p.a[inv[k]].x = cx + a.x; p.a[inv[k]].y = cy + a.y; });
+    for (const b of Object.values(p.b)) { const k = f.bo.find(e => (inv[e.a] == b.a && inv[e.b] == b.b) || (inv[e.a] == b.b && inv[e.b] == b.a)); if (k && b.o === 1) { b.st = k.st; b.a = +inv[k.a]; b.b = +inv[k.b]; } }
+  }
+}
+function anillos(p, g) { // anillo más pequeño de cada enlace
+  const R = {};
+  for (const i in p.b) {
+    const b = p.b[i], d = { [b.b]: 0 }, c = [b.b];
+    while (c.length) { const u = c.shift(); if (d[u] >= 7) continue; for (const e of g[u]) if (e.b !== b && d[e.n] === undefined) { d[e.n] = d[u] + 1; c.push(e.n); } }
+    if (d[b.a] === undefined) continue;
+    let best = null, bn = -1, cnt = 0;
+    const rec = (u, path, dob) => { if (cnt > 40) return; if (u == b.b) { cnt++; if (dob > bn) { bn = dob; best = path; } return; } for (const e of g[u]) if (e.b !== b && d[e.n] === d[u] - 1) rec(e.n, [...path, e.n], dob + (e.b.o === 2)); };
+    rec(b.a, [b.a], 0); R[i] = best;
+  }
+  return R;
+}
+
+// ===== Dibujo SVG =====
+function etiqueta(p, i, g) { // qué símbolo se escribe en el átomo
+  const a = p.a[i], gr = GRUPOS[a.el], vs = g[i], h = valencia(a, suma(g, i)).h;
+  let ver = a.el !== 'C' || a.ver || !vs.length || D.carbono === 'todo' || (D.carbono === 'term' && vs.length === 1);
+  if (a.el === 'C' && a.q && vs.length && !ver) ver = false;
+  const dirs = vs.map(e => Math.atan2(p.a[e.n].y - a.y, p.a[e.n].x - a.x));
+  const der = dirs.some(t => Math.cos(t) > .35), izq = dirs.some(t => Math.cos(t) < -.35);
+  if (!ver) return { ver, dirs, occ: [...dirs], rect: null };
+  const lado = !der ? 'd' : !izq ? 'i' : 'v', sh = h ? 'H' + (h > 1 ? h : '') : '';
+  let T, arriba = 0, ex = null;
+  const solo = !vs.length && ['O', 'S', 'Se', 'F', 'Cl', 'Br', 'I'].includes(a.el) && !a.q;
+  if (gr) T = lado === 'i' ? { s: gr.i, m: 'end' } : { s: gr.d, m: 'start' };
+  else if (solo && h) T = { s: sh + a.el, m: 'end' };
+  else if (!h) T = { s: a.el, m: 'mid' };
+  else if (lado === 'd') T = { s: a.el + sh, m: 'start' };
+  else if (lado === 'i') T = { s: sh + a.el, m: 'end' };
+  else { T = { s: a.el, m: 'mid' }; const up = Math.min(...dirs.map(t => Math.abs(t + Math.PI / 2))), dn = Math.min(...dirs.map(t => Math.abs(t - Math.PI / 2))); arriba = up >= dn ? -1 : 1; ex = sh; }
+  const tr = tramos(T.s, true), w = anchoT(tr, 14), w0 = ancho(gr ? (T.m === 'end' ? T.s.replace(/\d+$/, '').slice(-1) : T.s[0]) : a.el, 14);
+  const x0 = T.m === 'mid' ? -w / 2 : T.m === 'start' ? -w0 / 2 : w0 / 2 - w, occ = [...dirs];
+  if (w - w0 > 3) occ.push(T.m === 'end' ? Math.PI : 0);
+  if (ex) occ.push(arriba * Math.PI / 2);
+  return { ver, dirs, occ, tr, x0, w, ex, arriba, rect: { x0: x0 - 2, x1: x0 + w + 2, y0: -7.5, y1: 7.5 } };
+}
+const salida = (r, ux, uy) => { if (!r) return 0; const tx = ux > 0 ? r.x1 / ux : ux < 0 ? r.x0 / ux : 1e9, ty = uy > 0 ? r.y1 / uy : uy < 0 ? r.y0 / uy : 1e9; return Math.min(tx, ty); };
+const difA = (a, b) => { const d = Math.abs(a - b) % (2 * Math.PI); return d > Math.PI ? 2 * Math.PI - d : d; };
+function libre(occ, pref) { let m = pref[0], v = -1; for (const t of pref) { const d = Math.min(9, ...occ.map(o => difA(o, t))); if (d > v + .02) { v = d; m = t; } } occ.push(m); return m; }
+const ln = (x1, y1, x2, y2, c = '#000', w = 1.5, x = '') => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+function punta(x, y, t, c, medio) { const l = 9, k = .42, p1 = [x - l * Math.cos(t - k), y - l * Math.sin(t - k)], p2 = [x - l * Math.cos(t + k), y - l * Math.sin(t + k)], q = [x - 6 * Math.cos(t), y - 6 * Math.sin(t)]; return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${p1.map(n => n.toFixed(1)).join(' ')}L${q.map(n => n.toFixed(1)).join(' ')}${medio ? '' : 'L' + p2.map(n => n.toFixed(1)).join(' ')}Z" fill="${c}" stroke="${c}" stroke-width=".6"/>`; }
+function dibujar(p, { ver = vista, solo = null } = {}) {
+  const g = grafo(p), R = anillos(p, g), num = numeros(); let s = '';
+  const vis = (it, k) => (ver !== 'alumno' || !it.sol) && (!solo || solo.has(k)), col = it => it.sol ? '#c22f1c' : '#000';
+  const E = {}; for (const i in p.a) E[i] = etiqueta(p, i, g);
+  let arom = new Set(), rs = [];
+  if (D.circulo) {
+    const un = new Map(); for (const i in R) if (R[i]?.length === 6) un.set([...R[i]].sort((a, b) => a - b).join(), R[i]);
+    rs = [...un.values()].filter(r => r.every(a => g[a].some(e => e.b.o === 2 && R[e.i]?.length === 6)));
+    for (const r of rs) r.forEach((a, k) => arom.add([a, r[(k + 1) % 6]].sort((x, y) => x - y).join()));
+  }
+  for (const i in p.b) {
+    const b = p.b[i], A = p.a[b.a], B = p.a[b.b]; if (!vis(b, 'b' + i) || !vis(A, 'a' + b.a) || !vis(B, 'a' + b.b)) continue;
+    const L = dist(A.x, A.y, B.x, B.y) || 1, ux = (B.x - A.x) / L, uy = (B.y - A.y) / L, ea = Math.min(L * .45, salida(E[b.a].rect, ux, uy)), eb = Math.min(L * .45, salida(E[b.b].rect, -ux, -uy));
+    const x1 = A.x + ux * ea, y1 = A.y + uy * ea, x2 = B.x - ux * eb, y2 = B.y - uy * eb, nx = -uy, ny = ux, c = b.sol || A.sol || B.sol ? '#c22f1c' : '#000';
+    const par = (d, e1 = 0, e2 = 0) => ln(x1 + nx * d + ux * e1, y1 + ny * d + uy * e1, x2 + nx * d - ux * e2, y2 + ny * d - uy * e2, c);
+    if (b.o === 1 || arom.has([b.a, b.b].sort((x, y) => x - y).join())) {
+      if (b.st === 'up') s += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${(x2 + nx * 4).toFixed(1)} ${(y2 + ny * 4).toFixed(1)}L${(x2 - nx * 4).toFixed(1)} ${(y2 - ny * 4).toFixed(1)}Z" fill="${c}"/>`;
+      else if (b.st === 'down') { const l = dist(x1, y1, x2, y2), n = Math.max(4, Math.round(l / 3.6)); for (let k = 0; k <= n; k++) { const f = k / n, w = .6 + 3.6 * f; s += ln(x1 + (x2 - x1) * f + nx * w, y1 + (y2 - y1) * f + ny * w, x1 + (x2 - x1) * f - nx * w, y1 + (y2 - y1) * f - ny * w, c, 1.2); } }
+      else s += par(0);
+    } else if (b.o === 3) s += par(0) + par(3.8, ea ? 0 : 2, eb ? 0 : 2) + par(-3.8, ea ? 0 : 2, eb ? 0 : 2);
+    else {
+      const da = g[b.a].length, db = g[b.b].length, r = R[i]; let lado = 0;
+      if (r) { const mx = r.reduce((t, k) => t + p.a[k].x, 0) / r.length, my = r.reduce((t, k) => t + p.a[k].y, 0) / r.length; lado = Math.sign((mx - A.x) * nx + (my - A.y) * ny) || 1; }
+      else if (!(da === 1 && db === 1) && !((da === 1 && (db > 2 || A.el !== 'C')) || (db === 1 && (da > 2 || B.el !== 'C'))) && !(E[b.a].ver && E[b.b].ver)) {
+        let v = 0; for (const [q, o] of [[b.a, b.b], [b.b, b.a]]) for (const e of g[q]) if (e.n != o) v += Math.sign(Math.round((p.a[e.n].x - p.a[q].x) * nx + (p.a[e.n].y - p.a[q].y) * ny)); lado = Math.sign(v) || 1;
+      }
+      if (!lado) s += par(2.3) + par(-2.3); else s += par(0) + par(5 * lado, da > 1 && !ea ? 3.6 : 0, db > 1 && !eb ? 3.6 : 0);
+    }
+  }
+  for (const r of rs) if (r.every(a => vis(p.a[a], 'a' + a))) { const mx = r.reduce((t, k) => t + p.a[k].x, 0) / 6, my = r.reduce((t, k) => t + p.a[k].y, 0) / 6, rr = dist(mx, my, p.a[r[0]].x, p.a[r[0]].y) * .58; s += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${col(p.a[r[0]])}" stroke-width="1.4"/>`; }
+  for (const i in p.a) {
+    const a = p.a[i], e = E[i], c = col(a); if (!vis(a, 'a' + i)) continue;
+    if (e.ver) { s += svgT(e.tr, a.x + e.x0, a.y + 5, 14, { col: c }); if (e.ex) s += svgT(tramos(e.ex, true), a.x - ancho('H', 14) / 2, a.y + 5 + e.arriba * 14, 14, { col: c }); }
+    const occ = e.occ, D4 = [-90, 90, 180, 0, -45, -135, 45, 135].map(x => x * Math.PI / 180);
+    if (a.q) {
+      const t = Math.abs(a.q) > 1 ? Math.abs(a.q) + (a.q > 0 ? '+' : '−') : a.q > 0 ? '+' : '−';
+      let x, y; if (e.ver && e.x0 + e.w > 8) { x = a.x + e.x0 + e.w + 1 + ancho(t, 11) / 2; y = a.y - 7; occ.push(-.6); } else { const d = libre(occ, [-45, -135, 45, 135, -90, 0, 90, 180].map(x => x * Math.PI / 180)); const k = e.ver ? 12.5 : 9; x = a.x + Math.cos(d) * k; y = a.y + Math.sin(d) * k; }
+      s += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="12" text-anchor="middle" fill="${c}">${t}</text>`;
+    }
+    const pto = (d, k, o) => `<circle cx="${(a.x + Math.cos(d) * k - Math.sin(d) * o).toFixed(1)}" cy="${(a.y + Math.sin(d) * k + Math.cos(d) * o).toFixed(1)}" r="1.5" fill="${c}"/>`, R0 = e.ver ? 11 : 7;
+    for (let k = 0; k < (a.lp || 0); k++) { const d = libre(occ, D4); s += pto(d, R0, 2.6) + pto(d, R0, -2.6); }
+    for (let k = 0; k < (a.rad || 0); k++) s += pto(libre(occ, D4), R0, 0);
+  }
+  for (const i in p.o) {
+    const o = p.o[i], c = col(o); if (!vis(o, 'o' + i)) continue;
+    if (o.t === 'text') { const m = maqueta(o, num.get(o)); if (m.pre) s += svgT([{ s: m.pre, m: 0 }], o.x, o.y + o.size, o.size, { b: 1, col: c }); m.ls.forEach((l, k) => s += svgT(l, o.x + m.sang, o.y + o.size + k * m.lh, o.size, { b: o.b, col: c })); }
+    else if (o.t === 'line') s += ln(o.x1, o.y1, o.x2, o.y2, c, 1.1);
+    else if (o.t === 'rect') s += `<rect x="${Math.min(o.x1, o.x2).toFixed(1)}" y="${Math.min(o.y1, o.y2).toFixed(1)}" width="${Math.abs(o.x2 - o.x1).toFixed(1)}" height="${Math.abs(o.y2 - o.y1).toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.1"/>`;
+    else if (o.t === 'curve') { s += `<path d="M${o.x1.toFixed(1)} ${o.y1.toFixed(1)}Q${o.cx.toFixed(1)} ${o.cy.toFixed(1)} ${o.x2.toFixed(1)} ${o.y2.toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.4"/>` + punta(o.x2, o.y2, Math.atan2(o.y2 - o.cy, o.x2 - o.cx), c, o.k === 'half'); }
+    else if (o.t === 'arrow') {
+      const t = Math.atan2(o.y2 - o.y1, o.x2 - o.x1), nx = -Math.sin(t), ny = Math.cos(t), ux = Math.cos(t), uy = Math.sin(t);
+      if (o.k === 'eq') s += ln(o.x1 - nx * 3, o.y1 - ny * 3, o.x2 - nx * 3, o.y2 - ny * 3, c, 1.4) + punta(o.x2 - nx * 3, o.y2 - ny * 3, t, c, true) + ln(o.x1 + nx * 3, o.y1 + ny * 3, o.x2 + nx * 3, o.y2 + ny * 3, c, 1.4) + punta(o.x1 + nx * 3, o.y1 + ny * 3, t + Math.PI, c, true);
+      else if (o.k === 'retro') { s += ln(o.x1 - nx * 3, o.y1 - ny * 3, o.x2 - nx * 3 - ux * 4, o.y2 - ny * 3 - uy * 4, c, 1.4) + ln(o.x1 + nx * 3, o.y1 + ny * 3, o.x2 + nx * 3 - ux * 4, o.y2 + ny * 3 - uy * 4, c, 1.4) + ln(o.x2, o.y2, o.x2 - ux * 9 + nx * 8, o.y2 - uy * 9 + ny * 8, c, 1.4) + ln(o.x2, o.y2, o.x2 - ux * 9 - nx * 8, o.y2 - uy * 9 - ny * 8, c, 1.4); }
+      else s += ln(o.x1 + (o.k === 'res' ? ux * 5 : 0), o.y1 + (o.k === 'res' ? uy * 5 : 0), o.x2 - ux * 5, o.y2 - uy * 5, c, 1.4) + punta(o.x2, o.y2, t, c) + (o.k === 'res' ? punta(o.x1, o.y1, t + Math.PI, c) : '');
+      const mx = (o.x1 + o.x2) / 2, my = (o.y1 + o.y2) / 2, vert = Math.abs(ux) < .5;
+      for (const [k, tx] of [[-1, o.top], [1, o.bot]]) if (tx) { const tr = tramos(tx, true); s += vert ? svgT(tr, k < 0 ? mx - 9 - anchoT(tr, 12) : mx + 9, my + 4, 12, { col: c }) : svgT(tr, mx - anchoT(tr, 12) / 2, my + (k < 0 ? -9 : 19) - (k < 0 ? 1 : -1) * Math.abs(uy) * 14, 12, { col: c }); }
+    }
+  }
+  return `<g font-family="Arial, Helvetica, sans-serif">${s}</g>`;
+}
+function caja(p, k, num) {
+  const i = k.slice(1);
+  if (k[0] === 'a') { const a = p.a[i]; return [a.x - 9, a.y - 9, a.x + 9, a.y + 9]; }
+  if (k[0] === 'b') { const b = p.b[i], A = p.a[b.a], B = p.a[b.b]; return [Math.min(A.x, B.x), Math.min(A.y, B.y), Math.max(A.x, B.x), Math.max(A.y, B.y)]; }
+  const o = p.o[i]; if (o.t === 'text') { const m = maqueta(o, num); return [o.x - 3, o.y, o.x + m.w + 3, o.y + m.h + 2]; }
+  const xs = [o.x1, o.x2], ys = [o.y1, o.y2]; if (o.t === 'curve') { xs.push((o.x1 + o.x2 + 2 * o.cx) / 4); ys.push((o.y1 + o.y2 + 2 * o.cy) / 4); }
+  const e = o.t === 'arrow' ? 9 + (o.top || o.bot ? 12 : 0) : 4; let x0 = Math.min(...xs), x1 = Math.max(...xs);
+  if (o.t === 'arrow') { const w = Math.max(0, ...[o.top, o.bot].filter(Boolean).map(t => anchoT(tramos(t, true), 12))), m = (x0 + x1) / 2, u = Math.abs(o.x2 - o.x1) < Math.abs(o.y2 - o.y1) ? w + 9 : w / 2; x0 = Math.min(x0, m - u); x1 = Math.max(x1, m + u); }
+  return [x0 - 4, Math.min(...ys) - e, x1 + 4, Math.max(...ys) + e];
+}
+const unir = cs => cs.length ? cs.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]) : null;
+const claves = p => [...Object.keys(p.a).map(i => 'a' + i), ...Object.keys(p.b).map(i => 'b' + i), ...Object.keys(p.o).map(i => 'o' + i)];
+const item = (p, k) => p[k[0]][k.slice(1)];
+const visible = it => it && (vista !== 'alumno' || !it.sol);
+const visB = (p, b) => visible(b) && visible(p.a[b.a]) && visible(p.a[b.b]);
+const atomosSel = () => [...sel].filter(k => k[0] === 'a').map(k => k.slice(1));
+const asas = o => o.t === 'text' ? [] : [['x1', 'y1'], ['x2', 'y2'], ...(o.t === 'curve' ? [['cx', 'cy']] : [])];
+
+function pintar() {
+  const p = P(), z = zoom; let ui = '', pre = '';
+  const g = grafo(p);
+  for (const i in p.a) { const a = p.a[i]; if (visible(a) && valencia(a, suma(g, i)).mal) ui += `<circle cx="${a.x}" cy="${a.y}" r="11" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 2"/>`; }
+  for (const k of sel) {
+    const it = item(p, k); if (!visible(it)) continue;
+    if (k[0] === 'a') pre += `<circle cx="${it.x}" cy="${it.y}" r="10" fill="#d3dcff"/>`;
+    else if (k[0] === 'b') { const A = p.a[it.a], B = p.a[it.b]; pre += ln(A.x, A.y, B.x, B.y, '#d3dcff', 12); }
+    else { const c = caja(p, k, 9); ui += `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" fill="none" stroke="#4f46e5" stroke-width="1" stroke-dasharray="4 3"/>`; }
+  }
+  if (sel.size === 1) { const o = item(p, [...sel][0]); if (o?.t) for (const [x, y] of asas(o)) ui += `<circle cx="${o[x]}" cy="${o[y]}" r="5" fill="#fff" stroke="#4f46e5" stroke-width="1.6"/>`; }
+  const gi = giro(); if (gi) ui += ln(gi.x, gi.y + 5, gi.x, gi.y + 18, '#4f46e5', 1) + `<circle cx="${gi.x}" cy="${gi.y}" r="6" fill="#fff" stroke="#4f46e5" stroke-width="1.6"/><title>Girar</title>`;
+  if (hov && !arrastre && item(p, hov)) { const it = item(p, hov); if (hov[0] === 'a') ui += `<circle cx="${it.x}" cy="${it.y}" r="11" fill="none" stroke="#4f46e5" stroke-width="1.5"/>`; else if (hov[0] === 'b') { const A = p.a[it.a], B = p.a[it.b]; ui += ln(A.x, A.y, B.x, B.y, '#4f46e5', 11, 'opacity=".22"'); } else if (!sel.has(hov)) { const c = caja(p, hov, 9); ui += `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" fill="none" stroke="#4f46e5" opacity=".5"/>`; } }
+  if (arrastre?.previa) ui += arrastre.previa;
+  const vacia = !claves(p).length && !arrastre ? `<g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" fill="#526078"><text x="${W() / 2}" y="${H() * .3}" font-size="20" font-weight="600">Hoja en blanco</text><text x="${W() / 2}" y="${H() * .3 + 28}" font-size="15">Elige un enlace o un anillo a la izquierda y haz clic aquí,</text><text x="${W() / 2}" y="${H() * .3 + 50}" font-size="15">o genera un ejercicio completo en el panel derecho.</text></g>` : '';
+  $('#hoja').innerHTML = `<svg id="lienzo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W()} ${H()}" width="${W() * z}" height="${H() * z}" style="cursor:${tool.t === 'sel' ? 'default' : 'crosshair'}">${pre}${dibujar(p)}${ui}${vacia}</svg>`;
+}
+function giro() { if (tool.t !== 'sel' || arrastre?.modo === 'caja') return null; const at = atomosSel(); if (at.length < 2) return null; const c = unir(at.map(i => caja(P(), 'a' + i))); return { x: (c[0] + c[2]) / 2, y: c[1] - 24, cx: (c[0] + c[2]) / 2, cy: (c[1] + c[3]) / 2 }; }
+
+// ===== Historial y archivo =====
+function guardarLocal() { try { localStorage.setItem('quimitrazo', JSON.stringify(D)); } catch { } }
+function hecho() { const s = JSON.stringify(D); if (s !== hist[hi]) { hist = hist.slice(Math.max(0, hi - 99), hi + 1); hist.push(s); hi = hist.length - 1; guardarLocal(); } todo(); }
+function irA(n) { if (n < 0 || n >= hist.length) return; hi = n; D = JSON.parse(hist[hi]); pag = Math.min(pag, D.pags.length - 1); sel.clear(); hov = null; guardarLocal(); $('#titulo').value = D.titulo; todo(); }
+function sanear(j) { // reconstruye el archivo solo con campos conocidos
+  if (!j || !Array.isArray(j.pags)) throw 0;
+  const n = v => { v = Number(v); if (!Number.isFinite(v)) throw 0; return v; }, d = nuevoDoc(); let mx = 0;
+  d.titulo = String(j.titulo || d.titulo).slice(0, 80); d.carbono = ['esq', 'term', 'todo'].includes(j.carbono) ? j.carbono : 'esq'; d.circulo = !!j.circulo; d.horizontal = !!j.horizontal;
+  d.pags = j.pags.map(p => {
+    const r = { a: {}, b: {}, o: {} }, id = i => { i = n(i); if (!Number.isInteger(i) || i < 1) throw 0; mx = Math.max(mx, i); return i; };
+    for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(GRUPOS, a.el)) throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol']) if (a[k]) t[k] = n(a[k]); r.a[id(i)] = t; }
+    for (const [i, b] of Object.entries(p.b || {})) if (r.a[b.a] && r.a[b.b] && b.a !== b.b) { const t = { a: n(b.a), b: n(b.b), o: Math.min(3, Math.max(1, n(b.o))), st: ['up', 'down'].includes(b.st) ? b.st : '' }; if (b.sol) t.sol = 1; r.b[id(i)] = t; }
+    for (const [i, o] of Object.entries(p.o || {})) {
+      if (!['text', 'line', 'rect', 'curve', 'arrow'].includes(o.t)) continue; const t = { t: o.t };
+      for (const k of o.t === 'text' ? ['x', 'y', 'size'] : o.t === 'curve' ? ['x1', 'y1', 'x2', 'y2', 'cx', 'cy'] : ['x1', 'y1', 'x2', 'y2']) t[k] = n(o[k]);
+      if (o.t === 'text') { t.s = String(o.s ?? ''); if (o.w) t.w = n(o.w); } for (const k of ['b', 'chem', 'num', 'sol']) if (o[k]) t[k] = 1; if (o.k) t.k = String(o.k); for (const k of ['top', 'bot']) if (o[k]) t[k] = String(o[k]);
+      r.o[id(i)] = t;
+    }
+    return r;
+  });
+  if (!d.pags.length) d.pags = nuevoDoc().pags; d.sig = mx + 1; return d;
+}
+function cargar(d) { D = d; pag = 0; sel.clear(); hov = null; $('#titulo').value = D.titulo; hecho(); }
+const nomArch = ext => (D.titulo.replace(/[\\/:*?"<>|]/g, '').trim() || 'hoja') + ext;
+function bajar(blob, nom) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+async function guardar() {
+  const txt = JSON.stringify(D);
+  if (window.showSaveFilePicker) try {
+    archivo ??= await showSaveFilePicker({ suggestedName: nomArch('.quim'), types: [{ description: 'Hoja del Quimalia', accept: { 'application/json': ['.quim'] } }] });
+    const w = await archivo.createWritable(); await w.write(txt); await w.close(); return avisar('Guardado en ' + archivo.name);
+  } catch (e) { if (e.name === 'AbortError') return; archivo = null; }
+  bajar(new Blob([txt], { type: 'application/json' }), nomArch('.quim')); avisar('Archivo guardado en Descargas');
+}
+async function abrir(f) {
+  try {
+    const t = await f.text();
+    if (/\.mol$/i.test(f.name)) { insertar(deOCL(M.fromMolfile(t))); return; }
+    archivo = null; cargar(sanear(JSON.parse(t))); avisar('Se abrió ' + f.name);
+  } catch { mensaje('No se pudo abrir el archivo', 'Elige un archivo .quim guardado con este editor o una molécula .mol.'); }
+}
+let _av; function avisar(t) { $('#estado').textContent = t; clearTimeout(_av); _av = setTimeout(ayuda, 5000); }
+
+// ===== Exportar =====
+function svgFuera() {
+  const p = P(), num = numeros(); let ks = [...sel].filter(k => k[0] !== 'b' || true), s = null, c = [0, 0, W(), H()];
+  if (ks.length) { s = new Set(ks); for (const i in p.b) if (s.has('a' + p.b[i].a) && s.has('a' + p.b[i].b)) s.add('b' + i); for (const k of [...s]) if (k[0] === 'b') { s.add('a' + p.b[k.slice(1)].a); s.add('a' + p.b[k.slice(1)].b); } c = unir([...s].map(k => { const q = caja(p, k, num.get(item(p, k))); return k[0] === 'a' ? [q[0] - 32, q[1] - 10, q[2] + 32, q[3] + 10] : q; })); c = [c[0] - 4, c[1] - 4, c[2] + 4, c[3] + 4]; }
+  const w = c[2] - c[0], h = c[3] - c[1];
+  return { w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${c[0]} ${c[1]} ${w} ${h}" width="${w}" height="${h}"><rect x="${c[0]}" y="${c[1]}" width="${w}" height="${h}" fill="#fff"/>${dibujar(p, { solo: s })}</svg>` };
+}
+async function png() {
+  const { svg, w, h } = svgFuera(), im = new Image(), e = 3.125; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode();
+  const c = document.createElement('canvas'); c.width = Math.round(w * e); c.height = Math.round(h * e); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return new Promise(r => c.toBlob(r, 'image/png'));
+}
+async function copiarImagen() { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png() })]); avisar('Imagen copiada. Pégala en Word con Ctrl+V'); } catch { bajar(await png(), nomArch('.png')); avisar('No se pudo copiar; la imagen se guardó en Descargas'); } }
+function prepararImpresion() {
+  let st = $('#pagcss'); if (!st) { st = document.createElement('style'); st.id = 'pagcss'; document.head.append(st); }
+  const [w, h] = D.horizontal ? [297, 210] : [210, 297]; st.textContent = `@page{size:${w}mm ${h}mm;margin:0}`;
+  $('#print').innerHTML = D.pags.map(p => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W()} ${H()}" style="width:${w}mm;height:${h - .6}mm">${dibujar(p)}</svg>`).join('');
+}
+
+// ===== Edición =====
+function mejorAngulo(p, i, orden = 1) {
+  const a = p.a[i], g = grafo(p), th = g[i].map(e => Math.atan2(p.a[e.n].y - a.y, p.a[e.n].x - a.x)).sort((x, y) => x - y), n = th.length;
+  if (!n) return -Math.PI / 6;
+  if (n === 1) {
+    const o1 = g[i][0].b.o; if (o1 === 3 || orden === 3 || (o1 === 2 && orden === 2)) return th[0] + Math.PI;
+    const ot = Object.keys(p.a).filter(k => k != i), pt = t => Math.min(1e9, ...ot.map(k => dist(a.x + BL * Math.cos(t), a.y + BL * Math.sin(t), p.a[k].x, p.a[k].y)));
+    const u = th[0] + 2 * Math.PI / 3, v = th[0] - 2 * Math.PI / 3, far = t => ot.reduce((s, k) => s + (dist(a.x, a.y, p.a[k].x, p.a[k].y) < 2.2 * BL ? dist(a.x + BL * Math.cos(t), a.y + BL * Math.sin(t), p.a[k].x, p.a[k].y) : 0), 0);
+    if (pt(u) < 12) return v; if (pt(v) < 12) return u; const d = far(u) - far(v); return Math.abs(d) < .5 ? (Math.abs(Math.sin(u)) <= Math.abs(Math.sin(v)) + .01 ? u : v) : d > 0 ? u : v;
+  }
+  let m = 0, r = 0; for (let k = 0; k < n; k++) { const d = (k + 1 < n ? th[k + 1] : th[0] + 2 * Math.PI) - th[k]; if (d > m + .01) { m = d; r = th[k] + d / 2; } } return r;
+}
+function nuevoAtomo(p, x, y, el = 'C', ex = {}) { const i = nid(); p.a[i] = { x, y, el, ...ex }; return i; }
+function enlace(p, a, b) { return Object.keys(p.b).find(i => (p.b[i].a == a && p.b[i].b == b) || (p.b[i].a == b && p.b[i].b == a)); }
+function unirAt(p, a, b, o = 1, st = '') { if (a == b) return; const e = enlace(p, a, b); if (e) { p.b[e].o = o; p.b[e].st = st; return e; } const i = nid(); p.b[i] = { a: +a, b: +b, o, st }; return i; }
+function borrar(p, ks) {
+  for (const k of ks) { if (k[0] === 'a') for (const i in p.b) if (p.b[i].a == k.slice(1) || p.b[i].b == k.slice(1)) delete p.b[i]; delete p[k[0]][k.slice(1)]; }
+  hov = null;
+}
+function ponerAnillo(p, n, arom, x, y, k) {
+  const R = BL / (2 * Math.sin(Math.PI / n)); let pts = [], cx = x, cy = y, t0 = n === 4 ? -Math.PI / 4 : n % 2 || n === 6 ? -Math.PI / 2 : -Math.PI / 2 + Math.PI / n;
+  if (k?.[0] === 'a') { const a = p.a[k.slice(1)], t = grafo(p)[k.slice(1)].length === 1 ? Math.atan2(a.y - p.a[grafo(p)[k.slice(1)][0].n].y, a.x - p.a[grafo(p)[k.slice(1)][0].n].x) : mejorAngulo(p, k.slice(1)); cx = a.x + R * Math.cos(t); cy = a.y + R * Math.sin(t); t0 = t + Math.PI; for (let j = 0; j < n; j++) pts.push([cx + R * Math.cos(t0 + j * 2 * Math.PI / n), cy + R * Math.sin(t0 + j * 2 * Math.PI / n)]); }
+  else if (k?.[0] === 'b') {
+    const b = p.b[k.slice(1)], A = p.a[b.a], B = p.a[b.b], L = dist(A.x, A.y, B.x, B.y), ap = L / (2 * Math.tan(Math.PI / n)), R2 = L / (2 * Math.sin(Math.PI / n)), nx = -(B.y - A.y) / L, ny = (B.x - A.x) / L, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    const den = s => Object.entries(p.a).filter(([i, q]) => i != b.a && i != b.b && dist(q.x, q.y, mx + s * nx * ap, my + s * ny * ap) < R2 * 1.15).length, d1 = den(1), d2 = den(-1), s = d1 < d2 ? 1 : d2 < d1 ? -1 : Math.sign((x - mx) * nx + (y - my) * ny) || 1;
+    cx = mx + s * nx * ap; cy = my + s * ny * ap; const ta = Math.atan2(A.y - cy, A.x - cx), tb = Math.atan2(B.y - cy, B.x - cx), dir = Math.sin(tb - ta) > 0 ? 1 : -1;
+    for (let j = 0; j < n; j++) { const t = ta + dir * j * 2 * Math.PI / n; pts.push([cx + R2 * Math.cos(t), cy + R2 * Math.sin(t)]); }
+  } else for (let j = 0; j < n; j++) pts.push([cx + R * Math.cos(t0 + j * 2 * Math.PI / n), cy + R * Math.sin(t0 + j * 2 * Math.PI / n)]);
+  const ids = pts.map(([u, v]) => Object.keys(p.a).find(i => visible(p.a[i]) && dist(p.a[i].x, p.a[i].y, u, v) < BL * .3) || nuevoAtomo(p, u, v));
+  const es = ids.map((a, j) => { const b = ids[(j + 1) % n], e = enlace(p, a, b); return { a, b, prev: e ? p.b[e].o : 0, id: e || unirAt(p, a, b) }; });
+  if (!arom) return;
+  const g = grafo(p), plan = f => { const s = {}; for (const a of ids) s[a] = suma(g, a) + (p.a[a].el === 'C' ? 0 : 1); let pts = 0; const l = []; es.forEach((e, j) => { if (j % 2 !== f) { if (e.prev === 2) pts -= .5; return; } if (e.prev === 2) pts++; else if (!e.prev && s[e.a] < 4 && s[e.b] < 4 && !g[e.a].some(q => q.b.o > 1) && !g[e.b].some(q => q.b.o > 1)) { l.push(e.id); pts++; } }); return { pts, l }; };
+  const A = plan(0), B = plan(1); for (const i of (A.pts >= B.pts ? A : B).l) p.b[i].o = 2;
+}
+function fusionar(p, mov) { // al soltar un átomo sobre otro, se unen
+  let n = 0; for (const i of mov) { const a = p.a[i]; if (!a) continue; const j = Object.keys(p.a).find(k => !mov.includes(k) && visible(p.a[k]) && dist(p.a[k].x, p.a[k].y, a.x, a.y) < 6); if (!j) continue; for (const e in p.b) { const b = p.b[e]; if (b.a == i) b.a = +j; if (b.b == i) b.b = +j; if (b.a == b.b) delete p.b[e]; } const v = new Set(); for (const e in p.b) { const k = [p.b[e].a, p.b[e].b].sort().join(); v.has(k) ? delete p.b[e] : v.add(k); } delete p.a[i]; sel.delete('a' + i); n++; }
+  if (n) for (const k of [...sel]) if (!item(p, k)) sel.delete(k);
+}
+function tocar(x, y, soloMol) {
+  const p = P(); let m = null, d = 12;
+  for (const i in p.a) if (visible(p.a[i])) { const q = dist(p.a[i].x, p.a[i].y, x, y); if (q < d) { d = q; m = 'a' + i; } }
+  if (m) return m; d = 7;
+  for (const i in p.b) if (visB(p, p.b[i])) { const b = p.b[i], A = p.a[b.a], B = p.a[b.b], L2 = (B.x - A.x) ** 2 + (B.y - A.y) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - A.x) * (B.x - A.x) + (y - A.y) * (B.y - A.y)) / L2)), q = dist(A.x + t * (B.x - A.x), A.y + t * (B.y - A.y), x, y); if (q < d) { d = q; m = 'b' + i; } }
+  if (m || soloMol) return m;
+  for (const i of Object.keys(p.o).reverse()) {
+    const o = p.o[i]; if (!visible(o)) continue; const c = caja(p, 'o' + i, 9);
+    if (o.t === 'rect') { const u = 6, dentro = x > c[0] - 2 && x < c[2] + 2 && y > c[1] - 2 && y < c[3] + 2, borde = Math.min(Math.abs(x - o.x1), Math.abs(x - o.x2), Math.abs(y - o.y1), Math.abs(y - o.y2)) < u; if (dentro && borde) return 'o' + i; continue; }
+    if (o.t === 'line' || o.t === 'arrow') { const L2 = (o.x2 - o.x1) ** 2 + (o.y2 - o.y1) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - o.x1) * (o.x2 - o.x1) + (y - o.y1) * (o.y2 - o.y1)) / L2)); if (dist(o.x1 + t * (o.x2 - o.x1), o.y1 + t * (o.y2 - o.y1), x, y) < 9) return 'o' + i; if (o.t === 'line') continue; }
+    if (x > c[0] && x < c[2] && y > c[1] && y < c[3]) return 'o' + i;
+  }
+  return null;
+}
+function selMol(k) { const p = P(), i = k.slice(1), c = componente(p, [k[0] === 'a' ? i : String(p.b[i].a)]), r = [...c].map(a => 'a' + a); for (const b in p.b) if (c.has(String(p.b[b].a))) r.push('b' + b); return r; }
+const punto = e => { const r = $('#lienzo').getBoundingClientRect(); return [(e.clientX - r.left) / zoom, (e.clientY - r.top) / zoom]; };
+const foto = () => { const p = P(), f = new Map(), at = new Set(); for (const k of sel) if (k[0] === 'a') at.add(k.slice(1)); else if (k[0] === 'b') { at.add(String(p.b[k.slice(1)].a)); at.add(String(p.b[k.slice(1)].b)); } else f.set(p.o[k.slice(1)], { ...p.o[k.slice(1)] }); for (const i of at) f.set(p.a[i], { x: p.a[i].x, y: p.a[i].y }); return { f, at: [...at] }; };
+const mover = (f, dx, dy) => { for (const [o, v] of f) for (const k of ['x', 'x1', 'x2', 'cx', 'y', 'y1', 'y2', 'cy']) if (v[k] !== undefined) o[k] = v[k] + (k.includes('x') ? dx : dy); };
+
+function abajo(e) {
+  if (e.button) return; const lz = $('#lienzo'); if (!lz || !e.target.closest('#lienzo')) return; e.preventDefault(); document.activeElement?.blur?.();
+  const [x, y] = punto(e), p = P(), k = tocar(x, y, !['sel', 'del', 'text'].includes(tool.t)); $('#stage').setPointerCapture(e.pointerId);
+  arrastre = { x, y, k, modo: tool.t, movido: false, id: e.pointerId };
+  if (tool.t === 'sel') {
+    const g = giro(); if (g && dist(g.x, g.y, x, y) < 10) { Object.assign(arrastre, { modo: 'girar', g, ...foto() }); return; }
+    if (sel.size === 1) { const kk = [...sel][0], o = item(p, kk); if (o?.t) for (const [ax, ay] of asas(o)) if (dist(o[ax], o[ay], x, y) < 9) { Object.assign(arrastre, { modo: 'asa', o, ax, ay }); return; } }
+    if (!k) { if (!e.shiftKey) sel.clear(); arrastre.modo = 'caja'; arrastre.base = new Set(sel); }
+    else {
+      if (e.shiftKey) { const ks = k[0] === 'o' ? [k] : selMol(k), ya = ks.every(q => sel.has(q)); ks.forEach(q => ya ? sel.delete(q) : sel.add(q)); }
+      else if (!sel.has(k)) sel = new Set(k[0] === 'o' ? [k] : selMol(k)); else arrastre.yaSel = true;
+      arrastre.modo = 'mover'; Object.assign(arrastre, foto());
+    }
+    todo();
+  } else if (tool.t === 'del') { if (k) borrar(p, [k]); pintar(); }
+  else sel.clear();
+}
+function moverP(e) {
+  if (!e.target.closest?.('#stage') && !arrastre) return; if (!$('#lienzo')) return;
+  const [x, y] = punto(e), p = P(), A = arrastre;
+  if (!A) { const h = tocar(x, y, !['sel', 'del', 'text'].includes(tool.t)); if (h !== hov) { hov = h; pintar(); } return; }
+  if (!A.movido && dist(x, y, A.x, A.y) * zoom < 4) return; A.movido = true; A.previa = '';
+  const ang = Math.atan2(y - A.y, x - A.x), sn = t => Math.round(t / (Math.PI / 12)) * Math.PI / 12;
+  if (A.modo === 'mover') mover(A.f, x - A.x, y - A.y);
+  else if (A.modo === 'girar') { const paso = Math.PI / 12, t = Math.atan2(y - A.g.cy, x - A.g.cx) + Math.PI / 2, r = e.shiftKey ? t : Math.round(t / paso) * paso, c = Math.cos(r), s = Math.sin(r); for (const [o, v] of A.f) if (v.x !== undefined && o.el) { o.x = A.g.cx + (v.x - A.g.cx) * c - (v.y - A.g.cy) * s; o.y = A.g.cy + (v.x - A.g.cx) * s + (v.y - A.g.cy) * c; } }
+  else if (A.modo === 'asa') { A.o[A.ax] = x; A.o[A.ay] = y; if (A.o.t === 'arrow' || A.o.t === 'line') { const [bx, by] = A.ax === 'x1' ? ['x2', 'y2'] : ['x1', 'y1']; if (Math.abs(A.o[by] - y) < 7) A.o[A.ay] = A.o[by]; else if (Math.abs(A.o[bx] - x) < 7) A.o[A.ax] = A.o[bx]; } }
+  else if (A.modo === 'caja') {
+    const [a, b, c, d] = [Math.min(x, A.x), Math.min(y, A.y), Math.max(x, A.x), Math.max(y, A.y)]; sel = new Set(A.base);
+    for (const i in p.a) if (visible(p.a[i]) && p.a[i].x > a && p.a[i].x < c && p.a[i].y > b && p.a[i].y < d) sel.add('a' + i);
+    for (const i in p.b) if (sel.has('a' + p.b[i].a) && sel.has('a' + p.b[i].b)) sel.add('b' + i);
+    for (const i in p.o) if (visible(p.o[i])) { const q = caja(p, 'o' + i, 9); if (q[0] < c && q[2] > a && q[1] < d && q[3] > b && (p.o[i].t !== 'rect' || (q[0] > a && q[2] < c))) sel.add('o' + i); }
+    A.previa = `<rect x="${a}" y="${b}" width="${c - a}" height="${d - b}" fill="#4f46e514" stroke="#4f46e5" stroke-dasharray="4 3"/>`;
+  } else if (A.modo === 'del') { const k = tocar(x, y); if (k) borrar(p, [k]); }
+  else if (A.modo === 'bond' || A.modo === 'el') {
+    const o = A.k?.[0] === 'a' ? p.a[A.k.slice(1)] : A, k = tocar(x, y, true); if (A.k?.[0] === 'b') { pintar(); return; }
+    if (k?.[0] === 'a' && k !== A.k) { A.fin = { k: k.slice(1), x: p.a[k.slice(1)].x, y: p.a[k.slice(1)].y }; } else { const t = sn(Math.atan2(y - o.y, x - o.x)); A.fin = { x: o.x + BL * Math.cos(t), y: o.y + BL * Math.sin(t) }; }
+    A.previa = ln(o.x, o.y, A.fin.x, A.fin.y, '#4f46e5', 2);
+  } else if (A.modo === 'chain') {
+    const o = A.k?.[0] === 'a' ? p.a[A.k.slice(1)] : A, t = sn(Math.atan2(y - o.y, x - o.x)), n = Math.max(1, Math.min(40, Math.round(dist(x, y, o.x, o.y) / (BL * Math.cos(Math.PI / 6))))), lado = (Math.cos(t) >= 0 ? -1 : 1); let u = o.x, v = o.y; A.pts = [];
+    for (let j = 0; j < n; j++) { const q = t + (j % 2 ? -1 : 1) * lado * Math.PI / 6; const u2 = u + BL * Math.cos(q), v2 = v + BL * Math.sin(q); A.previa += ln(u, v, u2, v2, '#4f46e5', 2); u = u2; v = v2; A.pts.push([u, v]); }
+    A.previa += `<text x="${u + 12}" y="${v - 8}" font-size="14" font-family="sans-serif" fill="#4f46e5" font-weight="bold">${A.k?.[0] === 'a' ? '+' + n : n + 1} C</text>`;
+  } else if (['arrow', 'line', 'rect', 'curve'].includes(A.modo)) {
+    let u = x, v = y; if (A.modo === 'arrow' || A.modo === 'line') { const t = sn(ang), L = dist(x, y, A.x, A.y); if (difA(t, ang) < .09) { u = A.x + L * Math.cos(t); v = A.y + L * Math.sin(t); } }
+    A.obj = forma(A.modo, A.x, A.y, u, v); A.previa = dibujar({ a: {}, b: {}, o: { 1: A.obj } });
+  }
+  pintar();
+}
+function forma(t, x1, y1, x2, y2) { const o = { t, x1, y1, x2, y2 }; if (tool.k) o.k = tool.k; if (t === 'curve') { const dx = x2 - x1, dy = y2 - y1; o.cx = (x1 + x2) / 2 + dy * .55; o.cy = (y1 + y2) / 2 - dx * .55; if (o.cy > (y1 + y2) / 2 && Math.abs(dx) > Math.abs(dy)) { o.cx = (x1 + x2) / 2 - dy * .55; o.cy = (y1 + y2) / 2 + dx * .55; } } return o; }
+function arriba(e) {
+  const A = arrastre; if (!A) return; arrastre = null; const p = P(), { x, y, k } = A, i = k?.slice(1);
+  if (A.modo === 'mover') { if (!A.movido && A.yaSel && !e.shiftKey && k[0] !== 'o' && sel.size > 1) { sel = new Set([k]); } else if (A.movido && A.at.length) fusionar(p, A.at); }
+  else if (A.modo === 'bond' || A.modo === 'el') {
+    const o = tool.o || 1, st = tool.st || '', nel = A.modo === 'el' ? tool.el : 'C', ex = A.modo === 'el' && tool.ver ? { ver: 1 } : {};
+    if (A.fin) { const a = k ? i : nuevoAtomo(p, x, y, 'C'), b = A.fin.k || nuevoAtomo(p, A.fin.x, A.fin.y, nel, ex); unirAt(p, a, b, o, st); }
+    else if (k?.[0] === 'b') { const b = p.b[i]; if (A.modo === 'el') avisar('Haz clic sobre un átomo (la punta del enlace) para cambiarlo'); else if (st) { if (b.st === st) [b.a, b.b] = [b.b, b.a]; b.st = st; b.o = 1; } else if (o === 1) { if (b.st) b.st = ''; else b.o = b.o % 3 + 1; } else { b.o = b.o === o ? 1 : o; b.st = ''; } }
+    else if (A.modo === 'el') { if (k) { const a = p.a[i]; a.el = tool.el; delete a.ver; delete a.noH; if (ex.ver) a.ver = 1; } else nuevoAtomo(p, x, y, tool.el, ex); }
+    else if (k) { const t = mejorAngulo(p, i, o), a = p.a[i], u = a.x + BL * Math.cos(t), v = a.y + BL * Math.sin(t), ya = Object.keys(p.a).find(j => j != i && dist(p.a[j].x, p.a[j].y, u, v) < 8); unirAt(p, i, ya || nuevoAtomo(p, u, v), o, st); }
+    else { const a = nuevoAtomo(p, x - BL * .433, y + BL / 4); unirAt(p, a, nuevoAtomo(p, x + BL * .433, y - BL / 4), o, st); }
+  } else if (A.modo === 'chain') { if (A.pts) { let a = k?.[0] === 'a' ? i : nuevoAtomo(p, x, y); for (const [u, v] of A.pts) { const j = Object.keys(p.a).find(q => q != a && dist(p.a[q].x, p.a[q].y, u, v) < 8) || nuevoAtomo(p, u, v); unirAt(p, a, j); a = j; } } else avisar('Arrastra para dibujar la cadena; verás el número de carbonos'); }
+  else if (A.modo === 'ring') ponerAnillo(p, tool.n, tool.ar, x, y, k);
+  else if (['q', 'lp', 'rad'].includes(A.modo)) {
+    if (k?.[0] !== 'a') avisar('Haz clic sobre un átomo'); else { const a = p.a[i]; if (A.modo === 'q') a.q = Math.max(-4, Math.min(7, (a.q || 0) + tool.d)); else if (A.modo === 'lp') a.lp = ((a.lp || 0) + 1) % 5; else a.rad = ((a.rad || 0) + 1) % 3; for (const f of ['q', 'lp', 'rad']) if (!a[f]) delete a[f]; }
+  } else if (['arrow', 'line', 'rect', 'curve'].includes(A.modo)) { const o = A.obj || forma(A.modo, x, y, x + (A.modo === 'curve' ? 60 : A.modo === 'line' ? 160 : A.modo === 'rect' ? 180 : 110), y + (A.modo === 'rect' ? 110 : 0)), n = nid(); p.o[n] = o; usar({ t: 'sel' }); sel = new Set(['o' + n]); verTab('sel'); }
+  else if (A.modo === 'text') { todo(); if (k?.[0] === 'o' && p.o[i].t === 'text') return editarTexto(i); return editarTexto(null, { x, y: y - 10, num: tool.num }); }
+  hecho();
+}
+function insertar(f, op) {
+  const p = P(), oc = claves(p).filter(k => k[0] !== 'b').map(k => caja(p, k, 9)), w = f.w + 50, h = f.h + 40; let pos = null;
+  for (let y = 50; y + h < H() - 30 && !pos; y += 20) for (let x = 50; x + w < W() - 30; x += 20) if (!oc.some(c => c[0] < x + w && c[2] > x && c[1] < y + h && c[3] > y)) { pos = [x + w / 2, y + h / 2]; break; }
+  pos ||= [W() / 2, H() / 2]; const ids = poner(p, f, ...pos, op); sel = new Set(selDe(ids)); usar({ t: 'sel' }); hecho();
+  const st = $('#stage'), hy = $('#hoja').offsetTop + pos[1] * zoom; if (hy < st.scrollTop + 40 || hy > st.scrollTop + st.clientHeight - 60) st.scrollTop = hy - st.clientHeight / 2;
+}
+const selDe = ids => { const s = new Set(ids.map(String)), r = [...s].map(i => 'a' + i); for (const b in P().b) if (s.has(String(P().b[b].a))) r.push('b' + b); return r; };
+function copiar() { if (!sel.size) return false; const p = P(), r = { a: {}, b: {}, o: {} }; for (const k of sel) if (k[0] !== 'b') r[k[0]][k.slice(1)] = { ...item(p, k) }; for (const i in p.b) if (r.a[p.b[i].a] && r.a[p.b[i].b]) r.b[i] = { ...p.b[i] }; porta = JSON.stringify(r); return true; }
+function pegar(d = 24) { if (!porta) return; const r = JSON.parse(porta), p = P(), m = {}; sel.clear(); for (const i in r.a) { m[i] = nid(); p.a[m[i]] = { ...r.a[i], x: r.a[i].x + d, y: r.a[i].y + d }; sel.add('a' + m[i]); } for (const i in r.b) { const n = nid(); p.b[n] = { ...r.b[i], a: m[r.b[i].a], b: m[r.b[i].b] }; sel.add('b' + n); } for (const i in r.o) { const n = nid(), o = r.o[i]; mover(new Map([[o, { ...o }]]), d, d); p.o[n] = o; sel.add('o' + n); } copiar(); usar({ t: 'sel' }); hecho(); }
+function transformar(fn) { const p = P(), at = atomosSel(); if (!at.length) return; const c = unir(at.map(i => caja(p, 'a' + i))), cx = (c[0] + c[2]) / 2, cy = (c[1] + c[3]) / 2; for (const i of at) { const [x, y] = fn(p.a[i].x - cx, p.a[i].y - cy); p.a[i].x = cx + x; p.a[i].y = cy + y; } }
+function voltear(h) { const p = P(), at = new Set(atomosSel()); transformar(h ? (x, y) => [-x, y] : (x, y) => [x, -y]); /* gira en el espacio: se conserva la quiralidad */ for (const b of Object.values(p.b)) if (at.has(String(b.a)) && at.has(String(b.b)) && b.st) b.st = b.st === 'up' ? 'down' : 'up'; hecho(); }
+function mostrarH() {
+  const p = P(), at = atomosSel(), g = grafo(p), hs = Object.keys(p.a).filter(i => at.includes(i) && p.a[i].el === 'H' && g[i].length === 1 && !p.a[i].q);
+  if (hs.length) { borrar(p, hs.map(i => 'a' + i)); for (const k of [...sel]) if (!item(p, k)) sel.delete(k); for (const i of at) if (p.a[i]?.el === 'C') delete p.a[i].ver; return hecho(); }
+  for (const i of at) {
+    const a = p.a[i], n = valencia(a, suma(g, i)).h; if (!n) continue; const th = g[i].map(e => Math.atan2(p.a[e.n].y - a.y, p.a[e.n].x - a.x)).sort((x, y) => x - y);
+    let gap = 2 * Math.PI, ini = th[0] ?? (n === 2 ? .91 : 0), m = 0; if (th.length > 1) th.forEach((t, k) => { const d = (k + 1 < th.length ? th[k + 1] : th[0] + 2 * Math.PI) - t; if (d > m + .01) { m = d; gap = d; ini = t; } });
+    const div = th.length ? n + 1 : n === 2 ? 3.44 : n; for (let k = 1; k <= n; k++) { const t = ini + gap * k / div, j = nuevoAtomo(p, a.x + BL * .85 * Math.cos(t), a.y + BL * .85 * Math.sin(t), 'H', a.sol ? { sol: 1 } : {}); const b = unirAt(p, i, j); if (a.sol) p.b[b].sol = 1; sel.add('a' + j); sel.add('b' + b); }
+    if (a.el === 'C') a.ver = 1;
+  }
+  hecho();
+}
