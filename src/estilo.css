@@ -128,7 +128,7 @@ body{background:var(--mesa)}
 /* íconos ilustrados: retícula de 24 y trazo único; colores en :root */
 :root{--g:1.250;--p:url(#gp);--ps:#4650bd;--mf:url(#gm);--ms:#2b2f9e;--af:url(#ga);--af2:url(#gb);--as:#b01c33;--yf:url(#gy);--ys:#9a6400;--tf:#fff1cf;--l:#343bb5;--k:#cf1f38}
 .ii{fill:none;stroke-linecap:round;stroke-linejoin:round;display:block;overflow:visible}
-.ii *{stroke-width:var(--g)}.ii .f{stroke-width:1.050}.ii .g{stroke-width:1.700}.ii .gg{stroke-width:2.400}
+.ii *{stroke-width:var(--g)}.ii .f{stroke-width:1.050}.ii .g{stroke-width:1.700}.ii .gg{stroke-width:2.400}.ii .h{stroke-width:1.450}
 .ii .p{fill:var(--p);stroke:var(--ps)}.ii .p2{fill:#c3ccff;stroke:var(--ps)}.ii .m{fill:var(--mf);stroke:var(--ms)}.ii .a{fill:var(--af);stroke:var(--as)}.ii .a2{fill:var(--af2);stroke:var(--as)}.ii .y{fill:var(--yf);stroke:var(--ys)}.ii .t{fill:var(--tf);stroke:var(--ys)}.ii .ap{fill:#ff8f9b}
 .ii .bi{stroke:var(--ms)}.ii .ba{stroke:var(--as)}.ii .c{fill:url(#gc)}.ii .ca{fill:url(#gd)}.ii .l{stroke:var(--l)}.ii .k{stroke:var(--k)}.ii .ko{fill:#fff;stroke:var(--k);stroke-width:1.700}.ii .w{stroke:#fff}.ii .ab{fill:#fff;stroke:var(--k)}.ii .lb{fill:#fff;stroke:var(--l)}
 .ii text{font-family:Inter,sans-serif;font-weight:700;stroke:none}.ii .xa{fill:var(--k)}.ii .xm{fill:var(--l)}
