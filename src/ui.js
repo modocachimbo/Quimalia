@@ -102,21 +102,25 @@ $('#t-ejer').innerHTML = `<h3>Generar un ejercicio</h3><label class="campo"><spa
 <label class="campo"><span>Cantidad de compuestos</span><input id="en" type="number" min="1" max="24" value="6"></label><button class="pri ancho" data-cmd="generar">Agregar a la hoja</button><p class="nota" style="margin-top:8px">Se eligen al azar, con las respuestas en rojo. En la versión del alumno, las respuestas desaparecen.</p>
 <h3>Versión que se ve e imprime</h3><div class="seg" role="group" aria-label="Versión"><button data-vista="profe">Con respuestas</button><button data-vista="alumno">Alumno</button></div><h3>Armar a mano</h3><div class="dos"><button data-cmd="encabezado">Encabezado</button><button data-cmd="enunciado">Enunciado</button></div><p class="nota">Los enunciados se numeran solos. Para ocultar algo al alumno, selecciónalo y marca «Es respuesta».</p>`;
 function fondo(p) { const n = numeros(), c = unir(claves(p).map(k => caja(p, k, n.get(item(p, k))))); return c ? c[3] : 30; }
-function generar() {
-  const tipo = $('#et').value, cat = $('#ec').value; let n = Math.max(1, Math.min(24, Math.round(+$('#en').value) || 6));
+function sacaEjer(cat, n) { // compuestos al azar del tema
   let l = BANCO.filter(b => cat ? b.cat === cat : !['Inorgánicos', 'Aminoácidos', 'Biomoléculas y fármacos', 'Heterociclos'].includes(b.cat)); l = l.map(b => ({ b, f: deSmiles(b.smi) })).filter(e => e.f.at.length <= 16);
-  for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } const pedidos = n; l = l.slice(0, n); n = l.length;
+  for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l.slice(0, n);
+}
+const canEjer = v => Math.max(1, Math.min(24, Math.round(+v) || 6)), avEjer = (n, m) => n < m ? `Este tema solo tiene ${n} compuestos adecuados; se usaron todos` : 'Ejercicio agregado';
+function celdaEjer(p, tipo, { b, f }, k, x, y, cw) { // un compuesto con su letra, su espacio y su respuesta
+  const T = o => { p.o[nid()] = { t: 'text', size: 13, ...o }; }, e = Math.min(1, (cw - 62) / (f.w || 1), 86 / (f.h || 1)); T({ s: String.fromCharCode(97 + k) + ')', x, y, b: 1 });
+  const lin = (yy, x0 = x + 4) => p.o[nid()] = { t: 'line', x1: x0, y1: yy, x2: x + cw - 16, y2: yy };
+  if (tipo === 'dibujar') { T({ s: b.nombre, x: x + 20, y, w: cw - 34 }); p.o[nid()] = { t: 'rect', x1: x + 4, y1: y + 38, x2: x + cw - 14, y2: y + 162 }; poner(p, f, x + cw / 2 - 5, y + 100, { esc: e, sol: 1 }); return; }
+  const ids = poner(p, f, x + cw / 2, y + 62, { esc: e }); if (tipo === 'formula') { const q = formulaDe(p, ids); T({ s: 'Fórmula:', x: x + 4, y: y + 118, size: 12 }); lin(y + 134, x + 58); T({ s: q.txt, x: x + 64, y: y + 116, chem: 1, sol: 1 }); T({ s: 'M:', x: x + 4, y: y + 146, size: 12 }); lin(y + 162, x + 58); T({ s: kg(q.masa) + ' g/mol', x: x + 64, y: y + 144, sol: 1 }); }
+  else { lin(y + 146); const s = tipo === 'grupo' ? b.grupo : b.nombre, an = ancho(s, 13); T({ s, x: x + 6, y: y + (an > cw - 24 ? 110 : 127), w: cw - 22, sol: 1 }); }
+}
+function generar() {
+  const tipo = $('#et').value, pedidos = canEjer($('#en').value), l = sacaEjer($('#ec').value, pedidos), n = l.length;
   const mx = 50, cols = D.horizontal ? 4 : 3, cw = (W() - 2 * mx) / cols, alto = tipo === 'dibujar' ? 178 : tipo === 'formula' ? 192 : 172; let p = P(), y = fondo(p) + 22;
-  const T = (o) => { p.o[nid()] = { t: 'text', size: 13, ...o }; }, nueva = () => { D.pags.splice(++pag, 0, { a: {}, b: {}, o: {} }); p = P(); y = 50; };
-  if (y + 34 + alto > H() - 30) nueva(); T({ s: TIPOS[tipo], x: mx, y, size: 14, num: 1 }); y += 34;
-  l.forEach(({ b, f }, k) => {
-    const c = k % cols; if (k && !c) { y += alto; if (y + alto > H() - 24) nueva(); } const x = mx + c * cw, e = Math.min(1, (cw - 62) / (f.w || 1), 86 / (f.h || 1)); T({ s: String.fromCharCode(97 + k) + ')', x, y, b: 1 });
-    const lin = (yy, x0 = x + 4) => p.o[nid()] = { t: 'line', x1: x0, y1: yy, x2: x + cw - 16, y2: yy };
-    if (tipo === 'dibujar') { T({ s: b.nombre, x: x + 20, y, w: cw - 34 }); p.o[nid()] = { t: 'rect', x1: x + 4, y1: y + 38, x2: x + cw - 14, y2: y + 162 }; poner(p, f, x + cw / 2 - 5, y + 100, { esc: e, sol: 1 }); return; }
-    const ids = poner(p, f, x + cw / 2, y + 62, { esc: e }); if (tipo === 'formula') { const q = formulaDe(p, ids); T({ s: 'Fórmula:', x: x + 4, y: y + 118, size: 12 }); lin(y + 134, x + 58); T({ s: q.txt, x: x + 64, y: y + 116, chem: 1, sol: 1 }); T({ s: 'M:', x: x + 4, y: y + 146, size: 12 }); lin(y + 162, x + 58); T({ s: kg(q.masa) + ' g/mol', x: x + 64, y: y + 144, sol: 1 }); }
-    else { lin(y + 146); const s = tipo === 'grupo' ? b.grupo : b.nombre, an = ancho(s, 13); T({ s, x: x + 6, y: y + (an > cw - 24 ? 110 : 127), w: cw - 22, sol: 1 }); }
-  });
-  sel.clear(); usar({ t: 'sel' }); hecho(); avisar(n < pedidos ? `Este tema solo tiene ${n} compuestos adecuados; se usaron todos` : 'Ejercicio agregado');
+  const nueva = () => { D.pags.splice(++pag, 0, { a: {}, b: {}, o: {} }); p = P(); y = 50; };
+  if (y + 34 + alto > H() - 30) nueva(); p.o[nid()] = { t: 'text', s: TIPOS[tipo], x: mx, y, size: 14, num: 1 }; y += 34;
+  l.forEach((q, k) => { const c = k % cols; if (k && !c) { y += alto; if (y + alto > H() - 24) nueva(); } celdaEjer(p, tipo, q, k, mx + c * cw, y, cw); });
+  sel.clear(); usar({ t: 'sel' }); hecho(); avisar(avEjer(n, pedidos));
 }
 
 // ===== Órdenes =====
@@ -131,7 +135,7 @@ const cmd = {
   rotular() { const p = P(), at = atomosSel(), nom = nombreDe(aOCL(p, at).mol), s = nom || formulaDe(p, at).txt, c = unir(at.map(i => caja(p, 'a' + i))), n = nid(); p.o[n] = { t: 'text', s, size: 13, x: (c[0] + c[2]) / 2 - anchoT(tramos(s, !nom), 13) / 2, y: c[3] + 12, ...(nom ? {} : { chem: 1 }) }; hecho(); },
   edfig() { editarFig([...sel][0].slice(1)); }, edtexto() { editarTexto([...sel][0].slice(1)); }, duplicar() { const a = porta; copiar(); pegar(); porta = a; }, eliminar() { borrar(P(), sel); sel.clear(); hecho(); }, generar,
   enunciado() { const p = P(), y = fondo(p) + 22; editarTexto(null, { x: 50, y: Math.min(y, H() - 60), num: 1 }); },
-  encabezado() { const p = P(), c = claves(p); if (c.length) { const t = unir(c.map(k => caja(p, k, 9)))[1]; if (t < 125) { const f = new Map(); for (const k of c) if (k[0] !== 'b') { const i = item(p, k); f.set(i, { ...i }); } mover(f, 0, 125 - t); } } const y0 = 36; p.o[nid()] = { t: 'text', s: 'Práctica de Química', size: 22, b: 1, x: W() / 2 - ancho('Práctica de Química', 22, true) / 2, y: y0 }; for (const [s, x, a] of [['Nombre:', 50, .62], ['Fecha:', W() * .66, 1]]) { p.o[nid()] = { t: 'text', s, size: 13, x, y: y0 + 46 }; p.o[nid()] = { t: 'line', x1: x + ancho(s, 13) + 6, y1: y0 + 62, x2: a === 1 ? W() - 50 : W() * a, y2: y0 + 62 }; } hecho(); if (fondo(p) > H()) avisar('El contenido se salió de la hoja; mueve una parte a otra hoja'); }
+  encabezado() { const p = P(), c = claves(p); if (Object.values(p.o).some(o => o.s === 'Práctica de Química' && o.size === 22)) return avisar('Esta hoja ya tiene encabezado'); if (c.length) { const t = unir(c.map(k => caja(p, k, 9)))[1]; if (t < 125) { const f = new Map(); for (const k of c) if (k[0] !== 'b') { const i = item(p, k); f.set(i, { ...i }); } mover(f, 0, 125 - t); } } const y0 = 36; p.o[nid()] = { t: 'text', s: 'Práctica de Química', size: 22, b: 1, x: W() / 2 - ancho('Práctica de Química', 22, true) / 2, y: y0 }; for (const [s, x, a] of [['Nombre:', 50, .62], ['Fecha:', W() * .66, 1]]) { p.o[nid()] = { t: 'text', s, size: 13, x, y: y0 + 46 }; p.o[nid()] = { t: 'line', x1: x + ancho(s, 13) + 6, y1: y0 + 62, x2: a === 1 ? W() - 50 : W() * a, y2: y0 + 62 }; } hecho(); if (fondo(p) > H()) avisar('El contenido se salió de la hoja; mueve una parte a otra hoja'); }
 };
 // ===== Ketcher =====
 let marco = null, ketListo = false, ketPend = null, ketSel = null;

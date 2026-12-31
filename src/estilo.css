@@ -272,3 +272,4 @@ body.inf.ddib #barra2{flex-wrap:wrap;overflow:visible;row-gap:2px}body.inf.ddib 
 @media screen and (max-width:860px){.tirp,.tlado button,#ipar .ich button{display:none!important}.fij{display:none!important}#capas{position:static;display:grid;gap:12px;background:#fff;padding:0 18px 18px}.capa{position:static;max-width:100%;height:auto}}
 .barra :is([data-cmd=ilis],[data-cmd=ilin],[data-cmd=ipb]) span{display:none!important}
 body.inf.ddib #barra2 :is(.me,.md) *{order:2}
+:is(.fl,.apa) ol:has(+figure.ej){break-after:avoid}
