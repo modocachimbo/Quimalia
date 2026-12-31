@@ -37,7 +37,8 @@ const numTxt = a => a.nt ?? (a.n ? (a.np || '') + (FNUM[a.nf || 0] || String)(a.
 const nuevoDoc = () => ({ v: 1, titulo: 'Hoja sin título', carbono: 'esq', circulo: false, horizontal: false, sig: 1, pags: [{ a: {}, b: {}, o: {} }] });
 let D = nuevoDoc(), pag = 0, tool = { t: 'bond', o: 1 }, sel = new Set(), hov = null, zoom = 1, vista = 'profe', arrastre = null, tab = 'sel', archivo = null;
 let hist = [], hi = -1, porta = null;
-const P = () => D.pags[pag], W = () => D.horizontal ? 1123 : 794, H = () => D.horizontal ? 794 : 1123;
+let dd = null; // dibujando dentro del documento: { p: hoja }
+const P = () => dd && D.inf ? (D.inf.cap[dd.p] ||= { a: {}, b: {}, o: {} }) : D.pags[pag], W = () => dd && D.inf ? anchoU() : D.horizontal ? 1123 : 794, H = () => dd && D.inf ? altoU() : D.horizontal ? 794 : 1123;
 const nid = () => D.sig++;
 const dist = (x, y, u, v) => Math.hypot(x - u, y - v);
 const mtx = document.createElement('canvas').getContext('2d');
@@ -328,8 +329,8 @@ function pintar() {
   const gi = giro(); if (gi) ui += ln(gi.x, gi.y + 5, gi.x, gi.y + 18, '#4f46e5', 1) + `<circle cx="${gi.x}" cy="${gi.y}" r="6" fill="#fff" stroke="#4f46e5" stroke-width="1.6"/><title>Girar</title>`;
   if (hov && !arrastre && item(p, hov)) { const it = item(p, hov); if (hov[0] === 'a') ui += `<circle cx="${it.x}" cy="${it.y}" r="11" fill="none" stroke="#4f46e5" stroke-width="1.5"/>`; else if (hov[0] === 'b') { const A = p.a[it.a], B = p.a[it.b]; ui += ln(A.x, A.y, B.x, B.y, '#4f46e5', 11, 'opacity=".22"'); } else if (!sel.has(hov)) { const c = caja(p, hov, 9); ui += `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" fill="none" stroke="#4f46e5" opacity=".5"/>`; } }
   if (arrastre?.previa) ui += arrastre.previa; ui += previaTrazo();
-  const vacia = !claves(p).length && !arrastre && !trazo ? `<g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" fill="#526078"><text x="${W() / 2}" y="${H() * .3}" font-size="20" font-weight="600">Hoja en blanco</text><text x="${W() / 2}" y="${H() * .3 + 28}" font-size="15">Elige un enlace arriba o un anillo a la derecha y haz clic aquí,</text><text x="${W() / 2}" y="${H() * .3 + 50}" font-size="15">o genera una práctica completa en Plantillas, Generar ejercicios.</text></g>` : '';
-  $('#hoja').innerHTML = `<svg id="lienzo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W()} ${H()}" width="${W() * z}" height="${H() * z}" style="cursor:${tool.t === 'sel' ? 'default' : 'crosshair'}">${guias()}${pre}${dibujar(p)}${ui}${vacia}</svg>`;
+  const vacia = !claves(p).length && !arrastre && !trazo && !dd ? `<g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" fill="#526078"><text x="${W() / 2}" y="${H() * .3}" font-size="20" font-weight="600">Hoja en blanco</text><text x="${W() / 2}" y="${H() * .3 + 28}" font-size="15">Elige un enlace arriba o un anillo a la derecha y haz clic aquí,</text><text x="${W() / 2}" y="${H() * .3 + 50}" font-size="15">o genera una práctica completa en Plantillas, Generar ejercicios.</text></g>` : '';
+  $('#hoja').innerHTML = `<svg id="lienzo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W()} ${H()}" width="${W() * z}" height="${H() * z}" style="cursor:${tool.t === 'sel' ? 'default' : 'crosshair'}">${dd ? '' : guias()}${pre}${dibujar(p)}${ui}${vacia}</svg>`;
 }
 function giro() { if (tool.t !== 'sel' || tool.nodo || arrastre?.modo === 'caja') return null; const p = P(), at = atomosSel(), ob = [...sel].filter(k => k[0] === 'o'); if (at.length < 2 && !ob.some(k => girable(item(p, k)))) return null; const c = unir([...at.map(i => 'a' + i), ...ob].map(k => caja(p, k, 9))); return { x: (c[0] + c[2]) / 2, y: Math.max(8, c[1] - 24), cx: (c[0] + c[2]) / 2, cy: (c[1] + c[3]) / 2 }; }
 
@@ -353,9 +354,9 @@ function sanear(j) { // reconstruye el archivo solo con campos conocidos
     }
     return r;
   }; d.pags = j.pags.map(hojaS); const inf = sanInf(j.inf, hojaS); if (inf) d.inf = inf;
-  if (!d.pags.length) d.pags = nuevoDoc().pags; for (const q of d.pags) for (const z of [...Object.values(q.a), ...Object.values(q.o)]) mx = Math.max(mx, z.g || 0); d.sig = mx + 1; return d;
+  if (!d.pags.length) d.pags = nuevoDoc().pags; for (const q of d.pags) for (const z of [...Object.values(q.a), ...Object.values(q.o)]) mx = Math.max(mx, z.g || 0); if (inf) for (const q of Object.values(inf.cap)) for (const z of [...Object.values(q.a), ...Object.values(q.o)]) mx = Math.max(mx, z.g || 0); d.sig = mx + 1; return d;
 }
-function cargar(d) { D = d; pend = null; verPend(); sGuard = JSON.stringify(D); pag = 0; sel.clear(); hov = null; $('#titulo').value = D.titulo; hecho(); }
+function cargar(d) { D = d; pend = null; dd = null; ddv = 0; verPend(); sGuard = JSON.stringify(D); pag = 0; sel.clear(); hov = null; $('#titulo').value = D.titulo; hecho(); }
 const nomArch = ext => (D.titulo.replace(/[\\/:*?"<>|]/g, '').trim() || 'hoja') + ext;
 function bajar(blob, nom) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 async function guardar() {
