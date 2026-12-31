@@ -33,7 +33,7 @@ function escalaG(A, x, y) {
 // Giro en 3D: cada átomo recuerda su profundidad (z); las cuñas se invierten al ver la molécula por detrás
 function empiezaG3() {
   const p = P(), at = atomosSel(), c = cajaG(), g = grafo(p), cz = at.reduce((s, i) => s + (p.a[i].z || 0), 0) / at.length, cu = [];
-  const v0 = Object.fromEntries(at.map(i => [i, [p.a[i].x, p.a[i].y, (p.a[i].z || 0) - cz]])); for (const b of Object.values(p.b)) if (b.st && v0[b.a] && v0[b.b]) cu.push([b, b.st, g[b.a].map(e => e.n).filter(n => v0[n])]);
+  const v0 = Object.fromEntries(at.map(i => [i, [p.a[i].x, p.a[i].y, (p.a[i].z || 0) - cz]])); for (const b of Object.values(p.b)) if (CUNA(b.st) && v0[b.a] && v0[b.b]) cu.push([b, b.st, g[b.a].map(e => e.n).filter(n => v0[n])]);
   return { modo: 'g3', v0, cu, cz, r: Math.hypot(c[2] - c[0], c[3] - c[1]) / 2 + 4, cx: (c[0] + c[2]) / 2, cy: (c[1] + c[3]) / 2 };
 }
 function giraG3(A, dx, dy, libre) {

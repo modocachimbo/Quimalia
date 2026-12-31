@@ -24,14 +24,14 @@ function abreFly(k, de) {
   const v = $('#volante'), r = de.getBoundingClientRect(); v.className = k === 'mas' ? 'gmas' : 'g' + k; v.dataset.k = k;
   v.innerHTML = k === 'mas' ? `<div class="gels">${elMas.map(e => boton(secN('Átomos'), elsBarra().indexOf(e))).join('')}</div><button class="txt" data-cmd="tabla">Buscar en la tabla periódica</button><button class="txt" data-cmd="botonesat">Elegir qué botones se ven</button>` : TOOLS[secN(FLY[k])][1].map(([, , t], i) => boton(secN(FLY[k]), i).replace('</button>', `<em>${esc(t.split(':')[0])}</em></button>`)).join('');
   v.hidden = false; $$('#volante [data-t]').forEach(b => { const [i, j] = b.dataset.t.split(',').map(Number); b.classList.toggle('on', elegido(TOOLS[i][1][j][0])); });
-  const w = v.offsetWidth, h = v.offsetHeight; if (innerWidth <= 860) { v.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left)) + 'px'; v.style.top = Math.max(6, r.top - h - 6) + 'px'; } else { v.style.left = r.right + 5 + 'px'; v.style.top = Math.max(6, Math.min(innerHeight - h - 6, r.top - 5)) + 'px'; }
+  const w = v.offsetWidth, h = v.offsetHeight; if (innerWidth <= 860) { v.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left)) + 'px'; v.style.top = Math.max(6, r.top - h - 6) + 'px'; } else if (de.closest('.barra')) { v.style.left = Math.min(innerWidth - w - 6, r.left) + 'px'; v.style.top = r.bottom + 5 + 'px'; } else { v.style.left = r.right + 5 + 'px'; v.style.top = Math.max(6, Math.min(innerHeight - h - 6, r.top - 5)) + 'px'; }
 }
 function montarAt() {
   const v = document.createElement('div'); v.id = 'volante'; v.hidden = true; document.body.append(v); try { leeAT(JSON.parse(localStorage.getItem('quimalia-espacio'))?.at); } catch { } barraAt();
   document.addEventListener('pointerdown', e => { if (!e.target.closest('#volante,[data-fly]')) cierraFly(); });
   document.addEventListener('click', e => { // corre después del manejador general, que ya eligió la herramienta
-    const f = e.target.closest('.tira [data-fly]'); if (f) { const k = f.dataset.fly, ab = !v.hidden && v.dataset.k === k; return ab ? cierraFly() : abreFly(k, f); }
-    if (!e.target.closest('#volante button')) return; const t = e.target.closest('[data-t]'); if (t && FLY[v.dataset.k]) { FL[v.dataset.k] = +t.dataset.t.split(',')[1]; barraAt(); barraDib(); } cierraFly(); todo();
+    const f = e.target.closest('.tira [data-fly],.barra .me [data-fly]'); if (f) { const k = f.dataset.fly, ab = !v.hidden && v.dataset.k === k; return ab ? cierraFly() : abreFly(k, f); }
+    if (!e.target.closest('#volante button')) return; const t = e.target.closest('[data-t]'); if (t && FLY[v.dataset.k]) { FL[v.dataset.k] = +t.dataset.t.split(',')[1]; barraAt(); barraDib(); $('#barra2 .me').innerHTML = barraEst(); } cierraFly(); todo();
   });
   addEventListener('resize', barraAt); addEventListener('keydown', e => { if (e.key === 'Escape') cierraFly(); });
 }
