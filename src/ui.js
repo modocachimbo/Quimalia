@@ -197,10 +197,11 @@ window.addEventListener('beforeprint', prepararImpresion);
 function verTab(t) { tab = t; if (innerWidth > 860 && !U.panel && t !== 'sel') { U.panel = 1; vistaU(); } }
 function ajustar() { if (enInf()) { verTiras(); zoom = Math.max(.4, Math.min(1.15, ($('#ilz').clientWidth - 40) / PAPEL[D.inf?.papel || 'a4'][0])); return; } const w = $('#stage').clientWidth - 24; zoom = Math.max(.3, Math.min(1.6, w / W())); }
 function todo() {
+  alInicio();
   ponCapa(); pintar(); panelSel(); $$('[data-tab]').forEach(b => { const o = b.dataset.tab === tab; b.classList.toggle('on', o); b.setAttribute('aria-selected', o); $('#t-' + b.dataset.tab).hidden = !o; });
   $$('[data-t]').forEach(b => { const [i, j] = b.dataset.t.split(',').map(Number), o = elegido(TOOLS[i][1][j][0]); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
   $$('[data-vista]').forEach(b => { b.classList.toggle('on', b.dataset.vista === vista); b.setAttribute('aria-pressed', b.dataset.vista === vista); });
-  document.body.classList.toggle('nodo', !!tool.nodo); botones(); reglas(); acomodarPL(); marcaAt();
+  document.body.classList.toggle('nodo', !!tool.nodo); botones(); apagaU(); reglas(); acomodarPL(); marcaAt();
   $('#paginas').innerHTML = `<button data-cmd="hant" title="Hoja anterior (Re Pág)" aria-label="Hoja anterior"${pag ? '' : ' disabled'}>◀</button><button data-cmd="hren" title="Cambiar nombre de la hoja">${P().n ? esc(P().n) + ' · ' : 'Hoja '}${pag + 1}/${D.pags.length}</button><button data-cmd="hsig" title="Hoja siguiente (Av Pág)" aria-label="Hoja siguiente"${pag < D.pags.length - 1 ? '' : ' disabled'}>▶</button><button data-cmd="hnueva" title="Agregar hoja" aria-label="Agregar hoja">+</button>`; $('#farch').textContent = archivo?.name || nomArch('.quim'); $('#fmod').textContent = (hist[hi] === sGuard ? 'Sin cambios' : 'Modificado') + (vista === 'alumno' ? ' · Versión del alumno' : ''); ayuda(); pintaInf();
 }
 try { const g = localStorage.getItem('quimitrazo'); if (g) D = sanear(JSON.parse(g)); } catch { }

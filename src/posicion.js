@@ -4,6 +4,11 @@ const esEl = t => t.t === 'el' && !t.ver && (SIM.includes(t.el) || Object.hasOwn
 const elegido = t => t === 'normal' ? esEl(tool) : JSON.stringify(t) === JSON.stringify(tool) || (MODOS.includes(tool.t) && t.t === 'el' && !t.ver && t.el === elAct);
 const enDib = () => U.dib === 1 || (U.dib === 2 && ddv === 2);
 
+// Hoja en blanco: como no hay nada que elegir, solo quedan activas las formas de dibujar, con el carbono
+const vaciaU = () => enInf() ? !Object.values(D.inf?.cap || {}).some(q => claves(q).length) : !claves(P()).length;
+function alInicio() { if (!enDib() && (!enInf() || dd) && vaciaU() && ['sel', 'del'].includes(tool.t)) usar({ t: 'el', el: 'C' }, 1); }
+function apagaU() { const v = vaciaU(); $$('#barra2 .me [data-t]').forEach(b => { const [i, j] = b.dataset.t.split(','); b.disabled = v && ['sel', 'del'].includes(TOOLS[i][1][j][0].t); }); $$('#atomos .conv').forEach(c => { if ('A Cq'.split(' ').includes(c.dataset.fly)) { c.classList.toggle('no', v); c.querySelector('button').disabled = v; } }); }
+
 // Caja con esquinas y centro que se puede mover
 const cajaG = () => { const p = P(), ks = [...sel].filter(k => k[0] !== 'b' && item(p, k)); return ks.length ? unir([...atomosSel().map(i => 'a' + i), ...ks.filter(k => k[0] === 'o')].map(k => caja(p, k, 9))).map((v, i) => v + (i < 2 ? -7 : 7)) : null; };
 const hayG = () => tool.t === 'sel' && (tool.giro || tool.g3) && !(sel.size === 1 && [...sel][0][0] === 'o') && (sel.size > 1 || atomosSel().length > 1);

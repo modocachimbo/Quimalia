@@ -229,7 +229,7 @@ const ln = (x1, y1, x2, y2, c = '#000', w = 1.5, x = '') => `<line x1="${x1.toFi
 function punta(x, y, t, c, medio) { const l = 9, k = .42, p1 = [x - l * Math.cos(t - k), y - l * Math.sin(t - k)], p2 = [x - l * Math.cos(t + k), y - l * Math.sin(t + k)], q = [x - 6 * Math.cos(t), y - 6 * Math.sin(t)]; return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${p1.map(n => n.toFixed(1)).join(' ')}L${q.map(n => n.toFixed(1)).join(' ')}${medio ? '' : 'L' + p2.map(n => n.toFixed(1)).join(' ')}Z" fill="${c}" stroke="${c}" stroke-width=".6"/>`; }
 function dibujar(p, { ver = vista, solo = null } = {}) {
   const g = grafo(p), R = anillos(p, g), num = numeros(); let s = '';
-  const vis = (it, k) => (ver !== 'alumno' || !it.sol) && (!solo || solo.has(k)), col = it => it.sol ? '#c22f1c' : it.c || '#000', EZ = D.rs && ver !== 'alumno' ? estereo(p) : null;
+  const vis = (it, k) => (ver !== 'alumno' || !it.sol) && (!solo || solo.has(k)), col = it => it.sol ? '#c22f1c' : it.c || '#000', EZ = (D.rs || D.ez) && ver !== 'alumno' ? letrasRS(p) : null;
   const E = {}; for (const i in p.a) E[i] = etiqueta(p, i, g);
   let arom = new Set(), rs = [];
   if (D.circulo) {
@@ -341,7 +341,7 @@ function irA(n) { if (n < 0 || n >= hist.length) return; hi = n; D = JSON.parse(
 function sanear(j) { // reconstruye el archivo solo con campos conocidos
   if (!j || !Array.isArray(j.pags)) throw 0;
   const n = v => { v = Number(v); if (!Number.isFinite(v)) throw 0; return v; }, d = nuevoDoc(); let mx = 0;
-  d.titulo = String(j.titulo || d.titulo).slice(0, 80); d.carbono = ['esq', 'term', 'todo'].includes(j.carbono) ? j.carbono : 'esq'; d.circulo = !!j.circulo; d.horizontal = !!j.horizontal; d.rs = !!j.rs; const col = (o, t) => { if (/^#[0-9a-f]{6}$/i.test(o.c || '')) t.c = o.c; return t; };
+  d.titulo = String(j.titulo || d.titulo).slice(0, 80); d.carbono = ['esq', 'term', 'todo'].includes(j.carbono) ? j.carbono : 'esq'; d.circulo = !!j.circulo; d.horizontal = !!j.horizontal; d.rs = !!j.rs; d.ez = !!(j.ez ?? j.rs); const col = (o, t) => { if (/^#[0-9a-f]{6}$/i.test(o.c || '')) t.c = o.c; return t; };
   const hojaS = p => {
     const r = { a: {}, b: {}, o: {}, ...(p.n ? { n: String(p.n).slice(0, 30) } : {}) }, id = i => { i = n(i); if (!Number.isInteger(i) || i < 1) throw 0; mx = Math.max(mx, i); return i; };
     for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el) && a.el !== 'L' && a.el !== 'Et') throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n', 'g', 'h0', 'no', 'ec', 'iso', 'rn', 'nf', 'ri', 'z']) if (a[k]) t[k] = n(a[k]); if (a.val !== undefined) t.val = n(a.val); for (const k of ['np', 'ns', 'nt', 'et', 'lis']) if (a[k]) t[k] = String(a[k]).slice(0, 40); r.a[id(i)] = col(a, t); }

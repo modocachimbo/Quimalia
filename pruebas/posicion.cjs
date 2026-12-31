@@ -1,5 +1,12 @@
 const h=require('./h.cjs');h({width:1366,height:768},async({p,clic,arr,tool,txt,ok,at})=>{
 const A=()=>p.evaluate(()=>Object.values(__ed.P().a)),B=()=>p.evaluate(()=>Object.values(__ed.P().b)),smi=()=>p.evaluate(()=>{const q=__ed.P(),c=Object.keys(q.a);return __ed.aOCL(q,c).mol.toIsomericSmiles()}),limpio=async()=>{await p.keyboard.press('Escape');await p.keyboard.press('Escape');await p.keyboard.press('Control+a');await p.keyboard.press('Delete')},on=()=>p.evaluate(()=>[...document.querySelectorAll('.barra .on[data-t],#atomos .on')].map(b=>b.title.split(':')[0]));
+// al abrir
+const apag=()=>p.evaluate(()=>[...document.querySelectorAll('#barra2 .me button:disabled[data-t],#barra2 .me [data-cmd=lazo]:disabled,#atomos .conv button:disabled')].length);
+ok('al abrir: dibujo normal con carbono',await on(),['Dibujo normal','Átomo de carbono']);ok('en blanco se apaga elegir, girar, borrar, A y Cq',await apag(),7);
+await p.keyboard.press('Escape');ok('en blanco Esc sigue dibujando',(await on())[0],'Dibujo normal');
+await p.evaluate(()=>{__ed.poner(__ed.P(),__ed.deSmiles('C/C=C/[C@H](O)N'),300,300);__ed.todo()});ok('con algo dibujado se encienden',await apag(),0);
+const let_=()=>p.evaluate(()=>[...document.querySelectorAll('#lienzo text')].map(t=>t.textContent.trim()).filter(t=>/^\(?[RSEZ]\)?$/.test(t)).map(t=>t.replace(/[()]/g,'')).sort().join(''));ok('sin letras al inicio',await let_(),'');
+await p.click('#barra1 [data-cmd=ez]');ok('E/Z solo pone la E',await let_(),'E');await p.click('#barra1 [data-cmd=rs]');ok('R/S se suma',(await let_()).length,2);await p.click('#barra1 [data-cmd=ez]');ok('E/Z la quita',/^[RS]$/.test(await let_()),true);await p.click('#barra1 [data-cmd=rs]');ok('y todo limpio',await let_(),'');await limpio();ok('al borrar todo vuelve al lápiz con C',await on(),['Dibujo normal','Átomo de carbono']);
 // dibujo normal
 await tool('Dibujo normal');ok('normal marca el carbono',await on(),['Dibujo normal','Átomo de carbono']);await clic(200,200);ok('un clic pone un carbono',(await A()).length,1);
 await clic(200,200);await clic(200,200);ok('otro clic saca ramas',await smi(),'CCC');await tool('Átomo de oxí');ok('cambia el átomo y sigue normal',await on(),['Dibujo normal','Átomo de oxígeno']);const [,c2]=await A();await clic(c2.x,c2.y);ok('en otro átomo lo cambia',await smi(),'CCO');
@@ -28,5 +35,5 @@ await p.keyboard.press('F9');ok('F9 la deja plana',(await A()).some(a=>a.z),fals
 // lazo
 await tool('Benceno');await clic(300,300);await clic(420,300);await p.click('[data-cmd=lazo]');await p.mouse.move(...await at(240,240));await p.mouse.down();for(const [x,y] of [[350,240],[355,290],[300,300],[355,320],[340,360],[240,350]])await p.mouse.move(...await at(x,y),{steps:3});await p.screenshot({path:'p-lazo.png'});await p.mouse.up();
 ok('el lazo elige lo rodeado',await p.evaluate(()=>[...__ed.sel].filter(k=>k[0]==='a').length),6);await p.click('[data-cmd=lazo]');await arr(220,220,470,380);ok('apagado: recuadro',await p.evaluate(()=>[...__ed.sel].filter(k=>k[0]==='a').length),12);
-for(const w of [1366,1280]){await p.setViewportSize({width:w,height:580});ok('la barra cabe '+w,await p.evaluate(()=>{const b=document.querySelector('#barra2');return b.scrollWidth<=b.clientWidth+1}),true)}
+for(const w of [1366,1280]){await p.waitForTimeout(50);await p.setViewportSize({width:w,height:580});ok('las barras caben '+w,await p.evaluate(()=>['#barra1','#barra2'].every(s=>{const b=document.querySelector(s);return b.scrollWidth<=b.clientWidth+1})),true)}
 });
