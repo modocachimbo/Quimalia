@@ -12,6 +12,7 @@ const html = process.env.QUIMALIA || (fs.existsSync(path.join(__dirname, '../ind
   // todos los radicales: se unen y se leen; aminoácidos S salvo Cys (R) y Gly
   const r = await p.evaluate(() => __ed.RADL.map(r => { const q = { a: {}, b: {}, o: {} }; try { __ed.ponerRad(q, r.smi, 300, 300, null); const e = __ed.estereo(q); return { g: r.g, t: r.txt, n: Object.keys(q.a).length, e: Object.values(e.a).join('') }; } catch (x) { return { t: r.txt, err: x.message }; } }));
   ok('radicales sin error', r.filter(x => x.err || !x.n), []); ok('aminoácidos CIP', r.filter(x => /Amino/.test(x.g)).map(x => x.t + x.e).join(' '), 'Gly AlaS ValS LeuS IleSS ProS PheS TyrS TrpS SerS ThrSR CysR MetS AsnS GlnS AspS GluS LysS ArgS HisS');
+  ok('radicales unidos = estructura esperada', await p.evaluate(() => __ed.RADL.map(r => { const q = { a: {}, b: {}, o: {} }, m = __OCL.Molecule, k = __ed.ponerRad(q, 'C', 300, 300, null)[0]; __ed.ponerRad(q, r.smi, 0, 0, k); const x = __ed.aOCL(q, Object.keys(q.a)).mol.getIDCode(), y = m.fromSmiles('C' + r.smi).getIDCode(); return x === y ? '' : r.txt; }).filter(Boolean)), []);
   await tool('Benceno'); await clic(300, 300); const ids = await p.evaluate(() => Object.entries(__ed.P().a).map(([, a]) => [a.x, a.y]));
   await p.keyboard.press('F6'); await p.screenshot({ path: 'rad.png' }); await p.click('[data-r][title="carboxilo"]'); await clic(...ids[0]);
   await tool('Seleccionar'); await clic(...ids[3]); ok('benceno + COOH', await p.textContent('#nom'), 'ácido benzoico');
