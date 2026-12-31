@@ -48,7 +48,6 @@ const IC = {
   buscar: POL(6, 9.500, 9.500, 7, 'p') + '<circle class="p" cx="14.500" cy="14.500" r="4.700"/><path class="k gg" d="m18 18 3.500 3.500"/>',
   nombrar: POL(6, 12, 7.500, 5.500, 'm') + txt(12, 22, 9.500, 'Abc', 'xa'),
   desplegar: '<path class="l g" d="M3 19 8.500 14"/><path class="p" d="M8 4h13v9H8z"/>' + txt(14.500, 10.900, 6.300, 'NO₂', 'xm') + '<path class="k g" d="M12 21.500l3.500-3.200M20.500 21.500 17 18.300M13.500 21.800l-1.800.1.100-1.800M19 21.800l1.800.1-.1-1.800"/>',
-  alquilos: REJ('c') + '<rect class="ab" x="3" y="2" width="18" height="10.200" rx="1.500"/><path class="k g" d="m5.200 9 2.600-3.800"/><path class="l g" d="m7.800 5.200 3.300 4 3.300-4 3.900 4"/>',
   numerar: '<path class="l g" d="M9.800 4 7.800 20M16.200 4l-2 16"/><path class="k g" d="M4.500 9.300h16M3.500 14.700h16"/>',
   almed: '<path class="m" d="M5 4h5.500v16H5z"/><path class="p" d="M14 7.500h5v9h-5z"/><path class="k g" d="M2.500 12h19"/>', aldist: '<path class="k g" d="M3 3v18M21 3v18"/><path class="m" d="M7 6.500h3.500v11H7z"/><path class="m" d="M13.500 6.500H17v11h-3.500z"/>',
   encabezado: '<path class="p" d="M4.500 2.500h15v19h-15z"/><path class="a" d="M4.500 2.500h15v5h-15z"/><path class="l f" d="M7.500 11.500h9M7.500 14.500h9M7.500 17.500h5"/>', enunciado: txt(5, 10, 8.500, '1', 'xa') + txt(5, 20, 8.500, '2', 'xa') + '<path class="l g" d="M10 7h11M10 17h11"/>',
