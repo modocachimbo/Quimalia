@@ -37,7 +37,7 @@ const RAD = {
 };
 const RADL = Object.entries(RAD).flatMap(([g, t]) => t.split(';').map(x => { const [nombre, txt, smi] = x.split('|'); return { g, nombre, txt, smi }; }));
 const subs = t => /^[a-z]+-|^\d-/.test(t) ? esc(t) : esc(t).replace(/\d/g, '<sub>$&</sub>');
-function fragRad(smi) { return typeof smi === 'string' ? deSmiles('[At]' + smi) : JSON.parse(JSON.stringify(smi)); } // el At marca el punto de unión
+function fragRad(smi) { return ARMA[smi] ? ARMA[smi]() : typeof smi === 'string' ? deSmiles('[At]' + smi) : JSON.parse(JSON.stringify(smi)); } // el At marca el punto de unión
 function ponerRad(p, smi, x, y, k) {
   const f = fragRad(smi), a0 = f.at[0], b0 = f.bo.find(b => b.a === 0 || b.b === 0), j = b0.a === 0 ? b0.b : b0.a; let ang = 0, ox = x, oy = y;
   if (k) { const a = p.a[k]; ox = a.x; oy = a.y; ang = mejorAngulo(p, k) - Math.atan2(f.at[j].y - a0.y, f.at[j].x - a0.x); } else { a0.x = f.at[j].x; a0.y = f.at[j].y; }

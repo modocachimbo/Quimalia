@@ -53,7 +53,7 @@ function pintaFan() {
   if (!fanU || arrastre || !conFan()) return ''; const p = P(), k = tocar(...fanU, true), q = { a: {}, b: {}, o: {} }, s0 = D.sig, c0 = colAct;
   for (const i in p.a) q.a[i] = { ...p.a[i] }; for (const i in p.b) q.b[i] = { ...p.b[i] }; const solo = new Set();
   try {
-    colAct = '#4f46e5'; if (ponerHerr(q, ...fanU, k)) return ''; const otros = new Set();
+    colAct = '#4f46e5'; if (ponerHerr(q, ...fanU, k)) return ''; const otros = new Set(); for (const i in q.o) solo.add('o' + i);
     for (const i in q.a) if (!p.a[i] || q.a[i].el !== p.a[i].el) solo.add('a' + i); for (const i in q.b) { const b = q.b[i]; if (!p.b[i] || b.o !== p.b[i].o) { b.c = colAct; delete b.sol; solo.add('b' + i); for (const j of [b.a, b.b]) if (p.a[j] && !solo.has('a' + j)) otros.add(j); } }
     for (const j of otros) { solo.add('a' + j); q.a[j] = { ...q.a[j], c: '#4f46e500' }; for (const f of ['n', 'nt', 'mp', 'lp', 'rad', 'h0', 'q', 'sol']) delete q.a[j][f]; }
     return `<g opacity=".55" pointer-events="none" id="fan">${dibujar(q, { ver: 'profe', solo })}</g>`;
