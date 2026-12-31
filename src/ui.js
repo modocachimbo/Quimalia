@@ -207,7 +207,7 @@ document.addEventListener('keydown', e => {
 st.addEventListener('pointerleave', () => { if (fanU) { fanU = null; pintar(); } });
 window.addEventListener('beforeprint', prepararImpresion);
 function verTab(t) { tab = t; if (innerWidth > 860 && !U.panel && t !== 'sel') { U.panel = 1; vistaU(); } }
-function ajustar() { if (enInf()) { verTiras(); zoom = Math.max(.4, Math.min(1.15, ($('#ilz').clientWidth - 40) / PAPEL[D.inf?.papel || 'a4'][0])); return; } const w = $('#stage').clientWidth - 24; zoom = Math.max(.3, Math.min(1.6, w / W())); }
+function ajustar() { if (enInf()) { verTiras(); zoom = Math.max(.4, Math.min(1.15, ($('#ilz').clientWidth - 40) / PAPEL[D.inf?.papel || 'a4'][0])); return; } const w = $('#stage').clientWidth - 26; zoom = Math.max(.3, Math.min(1.6, w / W())); }
 function todo() {
   BL = D.est?.l || 32;
   alInicio();

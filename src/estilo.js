@@ -30,7 +30,7 @@ const muestraEs = (smi, s, m = 30, min = 0) => { // dibuja un ejemplo con ese es
 };
 const htmlEs = c => { // los mismos controles en la ventana y en el panel
   const seg = (k, l) => `<span class="esg" role="group">${l.map(([v, t]) => `<button data-es="${k}" data-v="${v}">${t}</button>`).join('')}</span>`, fila = (t, k, a, b, p) => `<label class="esf"><span>${t}</span><input type="range" data-er="${k}" min="${a}" max="${b}" step="${p}"><output></output></label>`;
-  return `<h3>Empezar con</h3><span class="esg">${LISTOS.map(([n], i) => `<button data-el="${i}">${n}</button>`).join('')}<button data-el="mio" title="El último que usaste en todas">Mi estilo</button></span>
+  return `<h3>Empezar con</h3><span class="esg">${LISTOS.map(([n], i) => `<button data-el="${i}">${n}</button>`).join('')}<button data-el="mio" title="El último que usaste en todas">${c ? 'Mío' : 'Mi estilo'}</button></span>
   <h3 class="esh">Carbonos<button data-verc title="Elegir con clic qué carbonos se muestran">Personalizado</button></h3><div class="es3">${[['esq', 'Solo líneas'], ['term', c ? 'Puntas CH₃' : 'CH₃ en las puntas'], ['todo', c ? 'Todos' : 'Todos escritos']].map(([k, t]) => `<button data-es="ca" data-v="${k}">${muestraEs('CCCC(C)C', { ...EST0, ca: k }, k === 'todo' ? 24 : 14)}<span>${t}</span></button>`).join('')}</div>
   <h3>Letra y enlaces</h3><div class="esf esl"><span>Tipo de letra</span><select data-er="f" aria-label="Tipo de letra">${LETRAS.map(([n], i) => `<option value="${i}">${n}</option>`).join('')}</select><button data-es="b" data-v="x" title="Negrita" aria-label="Negrita"><b>N</b></button></div>
   ${fila('Tamaño', 't', 10, 30, 1)}${fila(c ? 'Grosor' : 'Grosor de línea', 'w', .6, 4, .1)}${fila(c ? 'Largo' : 'Largo de enlace', 'l', 24, 54, 1)}

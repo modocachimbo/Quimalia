@@ -67,7 +67,7 @@ body:not(.dib) .barra .md,body.dib .barra .me{display:none}
 main,body.sinpanel main{grid-template-columns:38px minmax(0,1fr) 50px 300px}body.sinpanel main{grid-template-columns:38px minmax(0,1fr) 50px}
 .tira{background:linear-gradient(90deg,var(--b1),var(--b2));border-color:var(--borde)!important;padding:2px;gap:0}.tira button{background:none;border-radius:2px;height:27px;min-height:22px;flex:0 1 27px;color:var(--tinta)}.tira button:hover{background:#fff;border-color:#8fa9d8}.tira hr{border-color:var(--borde);margin:2px auto}
 .tira .at,.tira .tt{font:700 15px "Times New Roman","Liberation Serif",serif;color:#0a0fa8}.tira .tt{font-size:20px;color:#000}#grupos button{min-height:21px;font-size:11.500px;letter-spacing:-.2px}
-#mesa canvas,#esq{background:#fff}#stage{padding:0 24px 16px 0;background:#cbdaf2}#hoja{margin:0;box-shadow:none;border-right:2px solid #23315e;border-bottom:2px solid #23315e}
+#mesa canvas,#esq{background:#fff}#stage{padding:0 24px 16px 0;background:#cbdaf2;scrollbar-gutter:stable}#hoja{margin:0;box-shadow:none;border-right:2px solid #23315e;border-bottom:2px solid #23315e}
 #mesa{background:#fff}
 .tab .seg{margin-bottom:12px}.tab .seg button{flex:1}#mg button{min-height:40px;display:grid;place-items:center}
 /* panel */
@@ -312,7 +312,7 @@ body.inf.ddib #barra2 :is(.me,.md) *{order:2}
 .esg{display:flex;gap:6px}.esg button{height:30px;min-height:0;padding:0 11px;font-size:13px;background:#fff;white-space:nowrap}:is(.esc,#lat) button.on{border-color:var(--ac);background:#eceaff;color:#3730a3}
 .es3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.es3 button{height:88px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 6px;background:#fff;font-size:12.500px}.es3 svg{height:50px;width:100%}.es3 span{white-space:nowrap}
 .esf{display:grid;grid-template-columns:112px 1fr 56px;align-items:center;gap:10px;min-height:33px;font-size:13.500px}.esf>span:first-child{white-space:nowrap}.esf .esg{grid-column:2/4}.esf input{accent-color:var(--ac);width:100%;min-width:0;margin:0}.esf output{color:var(--sua);text-align:right;white-space:nowrap}.esf select{height:30px;min-height:0;min-width:0;padding:0 6px}.esl button{height:30px;min-height:0;padding:0;background:#fff;font-family:Arial,sans-serif}
-#lat{position:fixed;z-index:21;width:292px;box-sizing:border-box;background:#fff;border-left:1px solid var(--lin);box-shadow:-6px 0 18px #0f172a14;padding:7px 14px;overflow:auto}#lat[hidden]{display:none}#lat header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:15px}#latx{border:0;background:none;width:28px;height:28px;min-height:0;padding:0}#lat h3{margin:5px 0 3px}.esq2 button{flex:1}#lat .es3 button{height:62px;font-size:11.500px;padding:4px 2px}#lat .es3 svg{height:34px}#lat .esf{grid-template-columns:84px 1fr 50px;gap:8px;min-height:28px;font-size:13px}#lat .esf+.esf:has(.esg){margin-top:3px}#lat .esg button{height:27px}#lat .esf select,#lat .esl button{height:27px}#lat .esg button{padding:0 9px}#lat0{width:100%;height:28px;min-height:0;margin-top:7px;font-size:13px}#lat button:disabled{opacity:.5}
+#lat{position:fixed;z-index:21;width:292px;box-sizing:border-box;background:#fff;border-left:1px solid var(--lin);box-shadow:-6px 0 18px #0f172a14;padding:0 14px 8px;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#9aa1c4 #eef0f9}#lat[hidden]{display:none}#lat header{position:sticky;top:0;z-index:1;background:#fff;margin:0 -14px;padding:6px 14px 4px;display:flex;justify-content:space-between;align-items:center;font-size:15px}#latx{border:0;background:none;width:28px;height:28px;min-height:0;padding:0}#lat h3{margin:5px 0 3px}.esq2 button{flex:1}#lat .es3 button{height:62px;font-size:11.500px;padding:4px 2px}#lat .es3 svg{height:34px}#lat .esf{grid-template-columns:84px 1fr 50px;gap:8px;min-height:28px;font-size:13px}#lat .esf+.esf:has(.esg){margin-top:3px}#lat .esg button{height:27px}#lat .esf select,#lat .esl button{height:27px}#lat .esg button{padding:0 8px}#lat .esg{gap:5px}#lat0{width:100%;height:28px;min-height:0;margin-top:7px;font-size:13px}#lat button:disabled{opacity:.5}
 #dlg .esh,#lat .esh{display:flex;justify-content:space-between;align-items:center}.esh button{height:26px;min-height:0;padding:0 10px;font-size:12.500px;font-weight:500;background:#fff}#lat .esh button{height:23px}#dlg .esh button:disabled{opacity:.5}
 </style></head><body>
 <header id="top">
@@ -3091,7 +3091,7 @@ const muestraEs = (smi, s, m = 30, min = 0) => { // dibuja un ejemplo con ese es
 };
 const htmlEs = c => { // los mismos controles en la ventana y en el panel
   const seg = (k, l) => `<span class="esg" role="group">${l.map(([v, t]) => `<button data-es="${k}" data-v="${v}">${t}</button>`).join('')}</span>`, fila = (t, k, a, b, p) => `<label class="esf"><span>${t}</span><input type="range" data-er="${k}" min="${a}" max="${b}" step="${p}"><output></output></label>`;
-  return `<h3>Empezar con</h3><span class="esg">${LISTOS.map(([n], i) => `<button data-el="${i}">${n}</button>`).join('')}<button data-el="mio" title="El último que usaste en todas">Mi estilo</button></span>
+  return `<h3>Empezar con</h3><span class="esg">${LISTOS.map(([n], i) => `<button data-el="${i}">${n}</button>`).join('')}<button data-el="mio" title="El último que usaste en todas">${c ? 'Mío' : 'Mi estilo'}</button></span>
   <h3 class="esh">Carbonos<button data-verc title="Elegir con clic qué carbonos se muestran">Personalizado</button></h3><div class="es3">${[['esq', 'Solo líneas'], ['term', c ? 'Puntas CH₃' : 'CH₃ en las puntas'], ['todo', c ? 'Todos' : 'Todos escritos']].map(([k, t]) => `<button data-es="ca" data-v="${k}">${muestraEs('CCCC(C)C', { ...EST0, ca: k }, k === 'todo' ? 24 : 14)}<span>${t}</span></button>`).join('')}</div>
   <h3>Letra y enlaces</h3><div class="esf esl"><span>Tipo de letra</span><select data-er="f" aria-label="Tipo de letra">${LETRAS.map(([n], i) => `<option value="${i}">${n}</option>`).join('')}</select><button data-es="b" data-v="x" title="Negrita" aria-label="Negrita"><b>N</b></button></div>
   ${fila('Tamaño', 't', 10, 30, 1)}${fila(c ? 'Grosor' : 'Grosor de línea', 'w', .6, 4, .1)}${fila(c ? 'Largo' : 'Largo de enlace', 'l', 24, 54, 1)}
@@ -3341,7 +3341,7 @@ document.addEventListener('keydown', e => {
 st.addEventListener('pointerleave', () => { if (fanU) { fanU = null; pintar(); } });
 window.addEventListener('beforeprint', prepararImpresion);
 function verTab(t) { tab = t; if (innerWidth > 860 && !U.panel && t !== 'sel') { U.panel = 1; vistaU(); } }
-function ajustar() { if (enInf()) { verTiras(); zoom = Math.max(.4, Math.min(1.15, ($('#ilz').clientWidth - 40) / PAPEL[D.inf?.papel || 'a4'][0])); return; } const w = $('#stage').clientWidth - 24; zoom = Math.max(.3, Math.min(1.6, w / W())); }
+function ajustar() { if (enInf()) { verTiras(); zoom = Math.max(.4, Math.min(1.15, ($('#ilz').clientWidth - 40) / PAPEL[D.inf?.papel || 'a4'][0])); return; } const w = $('#stage').clientWidth - 26; zoom = Math.max(.3, Math.min(1.6, w / W())); }
 function todo() {
   BL = D.est?.l || 32;
   alInicio();
