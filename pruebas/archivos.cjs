@@ -4,5 +4,5 @@ await tool('Seleccionar');await clic(300,332);await arr(300,332,400,400);ok('mov
 await tool('Enlace simple');await clic(300,300);await p.mouse.move(0,0);await tool('Cuña: hacia');await clic(313.8,292);await tool('Par de elec');await clic(286,308);await tool('Carga pos');await clic(313.8,292);
 await p.evaluate(()=>{window.__saved=null;window.showSaveFilePicker=undefined});const [d]=await Promise.all([p.waitForEvent('download'),p.click('[data-cmd=guardar]')]);await d.saveAs('x.quim');const n=await p.evaluate(()=>JSON.stringify(__ed.P()));
 await p.click('[data-cmd=nuevo]');await p.click('#n1');await p.setInputFiles('#file','x.quim');await p.waitForTimeout(500);ok('guardar y abrir',await p.evaluate(()=>{const g=__ed.P();return [Object.keys(g.a).length,Object.values(g.a).some(a=>a.lp===1),Object.values(g.a).some(a=>a.q===1),Object.values(g.b).some(b=>b.st==='up')]}),[3,true,true,true]);
-await tool('Tabla');await p.screenshot({path:'e1.png'});await p.click('#dlg [data-el=Fe]');await clic(500,300);await tool('Seleccionar');await clic(500,300);ok('hierro',[await txt('#fml'),await txt('#msa')],['Fe','55,85 g/mol']);
+await tool('Tabla per');await p.screenshot({path:'e1.png'});await p.click('#dlg [data-el=Fe]');await clic(500,300);await tool('Seleccionar');await clic(500,300);ok('hierro',[await txt('#fml'),await txt('#msa')],['Fe','55,85 g/mol']);
 })

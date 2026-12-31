@@ -13,7 +13,7 @@ const n0=await p.evaluate(()=>Object.keys(__ed.P().a).length);await p.keyboard.p
 await p.keyboard.press('Escape');await p.click('[data-tab=sel]');await p.selectOption('#pc','todo');await p.check('#pa');await p.screenshot({path:'a2.png'});
 await p.reload();await p.waitForFunction('window.__ed');ok('autoguardado',await p.evaluate(()=>Object.keys(__ed.P().a).length),n0);
 const orig=await p.evaluate(()=>JSON.stringify(__ed.D));ok('archivo ida y vuelta',await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(__ed.D)),s=__ed.sanear(o),n=Object.keys(s.pags[0].a).length;return n>0&&n===Object.keys(o.pags[0].a).length&&Object.keys(s.pags[0].o).length===Object.keys(o.pags[0].o).length}),true);
-await p.click('[data-menu=mexp]');const [d]=await Promise.all([p.waitForEvent('download'),p.click('[data-cmd=png]')]);await d.saveAs('exp.png');
+await p.click('[data-m1="0"]');const [d]=await Promise.all([p.waitForEvent('download'),p.click('[data-cmd=png]')]);await d.saveAs('exp.png');
 await p.click('[data-cmd=copiarimg]');await p.waitForTimeout(1500);console.log('copiar:',await txt('#estado'));
 await p.keyboard.press('Escape');await clic(500,408);
 })

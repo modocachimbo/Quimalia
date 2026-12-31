@@ -4,18 +4,21 @@
 <link rel="icon" type="image/svg+xml" href="/*ICONO*/">
 <style>/*CSS*/</style></head><body>
 <header id="top">
-  <div class="marca"><img src="/*BARRA*/" alt="Quimalia" height="34">
-  <input id="titulo" aria-label="Nombre del documento" value="Hoja sin título" maxlength="80"></div>
-  <div class="grupo"><button data-cmd="nuevo">Nuevo</button><button data-cmd="abrir">Abrir</button><button data-cmd="guardar">Guardar</button></div>
-  <div class="grupo"><button data-cmd="deshacer" title="Deshacer (Ctrl+Z)">Deshacer</button><button data-cmd="rehacer" title="Rehacer (Ctrl+Y)">Rehacer</button></div>
+  <button class="marca" data-cmd="acerca" title="Acerca de Quimalia"><img src="/*BARRA*/" alt="Quimalia" height="30"></button>
+  <nav id="menus" role="menubar" aria-label="Menú principal"></nav>
+  <input id="titulo" aria-label="Nombre del documento" title="Nombre del documento" value="Hoja sin título" maxlength="80">
   <div class="seg" role="group" aria-label="Versión"><button data-vista="profe">Con respuestas</button><button data-vista="alumno">Alumno</button></div>
-  <div class="grupo fin"><button data-cmd="copiarimg" title="Copia la selección, o toda la hoja, para pegarla en Word">Copiar imagen</button>
-  <div class="menu"><button data-menu="mexp">Exportar</button><div id="mexp" class="pop" hidden><button data-cmd="png">Imagen PNG</button><button data-cmd="svg">Imagen SVG</button><button data-cmd="mol">Molécula MOL (ChemSketch)</button></div></div>
-  <button data-cmd="imprimir" class="pri" title="Imprime la versión que estás viendo (Ctrl+P)">Imprimir o PDF</button></div>
+  <button data-cmd="imprimir" class="pri" title="Imprime la versión que estás viendo (Ctrl+P)">Imprimir o PDF</button>
 </header>
+<div id="barra1" class="barra" role="toolbar" aria-label="Acciones"></div>
+<div id="barra2" class="barra" role="toolbar" aria-label="Herramientas de dibujo"></div>
 <main>
-  <nav id="tools" aria-label="Herramientas"></nav>
-  <section id="stage"><div id="hoja"></div></section>
+  <nav id="atomos" class="tira" aria-label="Átomos"></nav>
+  <div id="mesa">
+    <div id="esq">mm</div><canvas id="rh" aria-hidden="true"></canvas><canvas id="rv" aria-hidden="true"></canvas>
+    <section id="stage"><div id="hoja"></div></section>
+  </div>
+  <nav id="grupos" class="tira" aria-label="Anillos y grupos"></nav>
   <aside id="panel">
     <div class="tabs" role="tablist"><button role="tab" data-tab="sel">Dibujo</button><button role="tab" data-tab="banco">Moléculas</button><button role="tab" data-tab="ejer">Ejercicios</button></div>
     <div id="t-sel" class="tab"></div>
@@ -23,9 +26,8 @@
     <div id="t-ejer" class="tab" hidden></div>
   </aside>
 </main>
-<footer><div id="paginas"></div><span id="estado" role="status"></span>
-<button class="credito" data-cmd="acerca"><span>Desarrollado por</span><img src="/*NYXEL*/" alt="Nyxel Studio"></button><div class="zoom"><button data-cmd="zmenos" aria-label="Alejar">−</button><button data-cmd="zfit" id="zval" title="Ajustar al ancho">100%</button><button data-cmd="zmas" aria-label="Acercar">+</button></div>
-<button id="verpanel">Panel</button></footer>
+<footer><div id="paginas"></div><div id="paleta" role="group" aria-label="Colores"></div><span id="estado" role="status"></span>
+<button class="credito" data-cmd="acerca"><span>Desarrollado por</span><img src="/*NYXEL*/" alt="Nyxel Studio"></button></footer>
 <dialog id="dlg"></dialog>
 <div id="ket" hidden><header><b>Dibujo avanzado con Ketcher</b><button data-cmd="ketno">Cancelar</button><button class="pri" data-cmd="ketsi" disabled>Poner en la hoja</button></header><div id="ketm"><div id="kete" role="status">Abriendo Ketcher…</div></div></div>
 <div id="print"></div>
