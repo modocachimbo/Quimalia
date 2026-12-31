@@ -2,11 +2,12 @@
 
 Editor de estructuras químicas y hojas de ejercicios. Desarrollado por Nyxel Studio.
 
-Funciona sin internet: abre `index.html` con doble clic en Chrome o Edge. Las hojas se guardan en la computadora de cada persona.
+Funciona sin internet: abre `programa.html` con doble clic en Chrome o Edge. Las hojas se guardan en la computadora de cada persona.
 
 ## Carpetas
 
-- `index.html`: el programa armado, en un solo archivo.
+- `index.html` e `inicio/`: portada de la página web.
+- `programa.html`: el programa armado, en un solo archivo.
 - `src/`: código propio (pantallas, dibujo, ejercicios y banco de moléculas).
 - `logo/`: logo en SVG y PNG.
 - `recursos/`: imágenes y letra que usa el programa.
@@ -16,7 +17,7 @@ Funciona sin internet: abre `index.html` con doble clic en Chrome o Edge. Las ho
 
 ## Cambiar el programa
 
-Edita los archivos de `src/` y ejecuta `node build.mjs`. Eso vuelve a crear `index.html`.
+Edita los archivos de `src/` y ejecuta `node build.mjs`. Eso vuelve a crear `programa.html` y la portada `index.html`.
 
 ## Software incluido
 

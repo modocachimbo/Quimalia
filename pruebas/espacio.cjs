@@ -1,6 +1,6 @@
 // Espacio de trabajo: menús, radicales (CIP), numeración, colores, hojas y pantallas
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
-const html = process.env.QUIMALIA || (fs.existsSync(path.join(__dirname, '../index.html')) ? path.join(__dirname, '../index.html') : '/home/user/quimalia/index.html');
+const html = process.env.QUIMALIA || (fs.existsSync(path.join(__dirname, '../programa.html')) ? path.join(__dirname, '../programa.html') : '/home/user/quimalia/programa.html');
 (async () => {
   const br = await chromium.launch({ executablePath: '/usr/bin/google-chrome' }), errs = []; let mal = 0;
   const p = await br.newPage({ viewport: { width: 1366, height: 768 } }); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
