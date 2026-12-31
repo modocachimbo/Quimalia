@@ -213,7 +213,7 @@ function anillos(p, g) { // anillo más pequeño de cada enlace
 function etiqueta(p, i, g, S) { LET = LETRAS[S.f][1]; try { return etiqueta0(p, i, g, S); } finally { LET = LETRAS[0][1]; } }
 function etiqueta0(p, i, g, { ca, t: tz, b: bo }) { // qué símbolo se escribe en el átomo
   const a = p.a[i], gr = grupo(a), vs = g[i], h = valencia(a, suma(g, i)).h;
-  let ver = a.el !== 'C' || a.ver || a.iso || !vs.length || (vs.length === 2 && vs.every(e => e.b.o === 2)) || ca === 'todo' || (ca === 'term' && vs.length === 1);
+  let ver = a.el !== 'C' || a.ver || a.iso || !vs.length || (vs.length === 2 && vs.every(e => e.b.o === 2)) || ca === 'todo' || (ca === 'term' && vs.length === 1); if (a.oc && a.el === 'C' && !a.iso && vs.length && !(vs.length === 2 && vs.every(e => e.b.o === 2))) ver = false; // oculto a mano
   if (a.el === 'C' && a.q && vs.length && !ver) ver = false;
   const dirs = vs.map(e => Math.atan2(p.a[e.n].y - a.y, p.a[e.n].x - a.x));
   const der = dirs.some(t => Math.cos(t) > .35), izq = dirs.some(t => Math.cos(t) < -.35);
@@ -363,7 +363,7 @@ function sanear(j) { // reconstruye el archivo solo con campos conocidos
   d.titulo = String(j.titulo || d.titulo).slice(0, 80); d.carbono = ['esq', 'term', 'todo'].includes(j.carbono) ? j.carbono : 'esq'; d.circulo = !!j.circulo; d.horizontal = !!j.horizontal; d.rs = !!j.rs; d.ez = !!(j.ez ?? j.rs); const col = (o, t) => { if (/^#[0-9a-f]{6}$/i.test(o.c || '')) t.c = o.c; return t; };
   const hojaS = p => {
     const r = { a: {}, b: {}, o: {}, ...(p.n ? { n: String(p.n).slice(0, 30) } : {}) }, id = i => { i = n(i); if (!Number.isInteger(i) || i < 1) throw 0; mx = Math.max(mx, i); return i; };
-    for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el) && a.el !== 'L' && a.el !== 'Et') throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n', 'g', 'h0', 'no', 'ec', 'iso', 'rn', 'nf', 'ri', 'z', 'mp']) if (a[k]) t[k] = n(a[k]); if (a.val !== undefined) t.val = n(a.val); if (a.es) t.es = cadEst(sanEst(deCad(a.es))); for (const k of ['np', 'ns', 'nt', 'et', 'lis']) if (a[k]) t[k] = String(a[k]).slice(0, 40); r.a[id(i)] = col(a, t); }
+    for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el) && a.el !== 'L' && a.el !== 'Et') throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'oc', 'sol', 'n', 'g', 'h0', 'no', 'ec', 'iso', 'rn', 'nf', 'ri', 'z', 'mp']) if (a[k]) t[k] = n(a[k]); if (a.val !== undefined) t.val = n(a.val); if (a.es) t.es = cadEst(sanEst(deCad(a.es))); for (const k of ['np', 'ns', 'nt', 'et', 'lis']) if (a[k]) t[k] = String(a[k]).slice(0, 40); r.a[id(i)] = col(a, t); }
     for (const [i, b] of Object.entries(p.b || {})) if (r.a[b.a] && r.a[b.b] && b.a !== b.b) { const t = { a: n(b.a), b: n(b.b), o: Math.min(3, Math.max(1, n(b.o))), st: ['up', 'down', 'ond', 'coord', 'part', 'cruz'].includes(b.st) ? b.st : '' }; if (b.sol) t.sol = 1; if (b.pv) t.pv = 1; for (const k of ['fr', 'de']) if (b[k]) t[k] = n(b[k]); if (b.ci === 1 || b.ci === 2) t.ci = b.ci; if (Object.hasOwn(CQ, b.cq || '')) t.cq = b.cq; r.b[id(i)] = col(b, t); }
     for (const [i, o] of Object.entries(p.o || {})) {
       if (!(['text', 'curve', 'arrow', 'fig'].includes(o.t) || NUEVAS.includes(o.t)) || (o.t === 'fig' && !Object.hasOwn(FIG, o.k))) continue; const t = { t: o.t }; if (o.g) t.g = n(o.g); if (o.t === 'fig') { for (const k of ['r', 'fx', 'nv']) if (o[k] !== undefined) t[k] = n(o[k]); if (/^#[0-9a-f]{6}$/i.test(o.l || '')) t.l = o.l; }
@@ -488,7 +488,7 @@ function abajo(e) {
     }
     todo();
   } else if (tool.t === 'del') { if (k) borrar(p, [k]); pintar(); }
-  else { sel.clear(); if (tool.t === 'cont') contU = [x, y, e.shiftKey]; }
+  else { if (tool.t !== 'verc') sel.clear(); if (tool.t === 'cont') contU = [x, y, e.shiftKey]; }
 }
 function moverP(e) {
   if (!e.target.closest?.('#stage') && !arrastre) return; if (!$('#lienzo')) return;
@@ -540,7 +540,7 @@ function arriba(e) {
     else if (A.modo === 'el') { if (k && esEl(tool) && p.a[i].el === tool.el && !['ver', 'noH', 'h0', 'iso', 'val', 'ri'].some(q => p.a[i][q])) brota(p, i, tool.el); else if (k) { const a = p.a[i]; limpiaAt(a).el = tool.el; if (ex.ver) a.ver = 1; } else nuevoAtomo(p, x, y, tool.el, ex); }
     else if (k) brota(p, i, 'C', o, st);
     else { const a = nuevoAtomo(p, x - BL * .433, y + BL / 4); unirAt(p, a, nuevoAtomo(p, x + BL * .433, y - BL / 4), o, st); }
-  } else if (A.modo === 'cont') clicCont(A, p, e);
+  } else if (A.modo === 'verc') { if (!clicVerc(p, k)) return pintar(); } else if (A.modo === 'cont') clicCont(A, p, e);
   else if (A.modo === 'chain') { if (A.pts) { let a = k?.[0] === 'a' ? i : nuevoAtomo(p, x, y); for (const [n, [u, v]] of A.pts.entries()) { const j = Object.keys(p.a).find(q => q != a && dist(p.a[q].x, p.a[q].y, u, v) < 8) || nace(p, a, u, v, n === A.pts.length - 1 ? elAct : 'C'); unirAt(p, a, j); a = j; } } else avisar('Arrastra para dibujar la cadena; verás el número de carbonos'); }
   else if (['ring', 'rad2', 'sis'].includes(A.modo)) { const t = ponerHerr(p, x, y, k); if (t) avisar(t); else cuentaGr(); }
   else if (A.modo === 'num') { if (k?.[0] !== 'a') avisar('Haz clic en los átomos en el orden en que quieres numerarlos'); else { const a = p.a[i]; if (numTxt(a)) for (const f of ['n', 'np', 'ns', 'nf', 'nt']) delete a[f]; else { a.n = Math.max(NUM.ini - 1, ...[...componente(p, [i])].map(j => p.a[j]).filter(z => z.n && (z.np || '') === NUM.np && (z.ns || '') === NUM.ns && (z.nf || 0) === NUM.nf).map(z => z.n)) + 1; if (NUM.np) a.np = NUM.np; if (NUM.ns) a.ns = NUM.ns; if (NUM.nf) a.nf = NUM.nf; } } }

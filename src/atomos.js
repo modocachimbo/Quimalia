@@ -41,7 +41,7 @@ function botonesAt() {
   $('#bn').onclick = () => dlg.close(); $('#bi').onclick = () => { AT.oc = []; AT.ex = []; dlg.close(); barraAt(); todo(); }; $('#bs').onclick = () => { AT.oc = [...dlg.querySelectorAll('.ebot input')].filter(c => c.value[0] === '+' ? c.checked : !c.checked).map(c => c.value); dlg.close(); barraAt(); todo(); };
 }
 // --- acciones al hacer clic en la hoja ---
-const limpiaAt = a => { for (const k of ['ver', 'noH', 'h0', 'lis', 'no', 'et', 'ec', 'iso', 'val', 'rn', 'ri']) delete a[k]; return a; };
+const limpiaAt = a => { for (const k of ['ver', 'oc', 'noH', 'h0', 'lis', 'no', 'et', 'ec', 'iso', 'val', 'rn', 'ri']) delete a[k]; return a; };
 function clicAt(A, p, k, i) { // devuelve true si ya terminó (abre un diálogo)
   const at = k?.[0] === 'a' ? p.a[i] : null, m = A.modo;
   if (m === 'enl') { if (k?.[0] !== 'b') return avisar('Haz clic en un enlace'), false; const b = p.b[i]; if (b.cq === tool.k) delete b.cq; else { b.cq = tool.k; b.st = ''; } return false; }
