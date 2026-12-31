@@ -20,4 +20,4 @@ Edita los archivos de `src/` y ejecuta `node build.mjs`. Eso vuelve a crear `ind
 
 ## Software incluido
 
-Ketcher (EPAM Systems, Apache 2.0), OpenChemLib JS (BSD de 3 cláusulas) y la letra Inter (SIL OFL 1.1).
+Ketcher (EPAM Systems, Apache 2.0), OpenChemLib JS (BSD de 3 cláusulas), la letra Inter (SIL OFL 1.1) y los datos de los elementos de mendeleev (MIT; se generan con `herramientas/elementos.py`).

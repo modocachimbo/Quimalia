@@ -17,12 +17,6 @@ function editarTexto(id, ini = {}) {
   const ok = () => { const s = t.value.trimEnd(); const val = { ...o, s, size: +$('#tz').value }; for (const [k, q] of [['b', '#tb'], ['num', '#tn'], ['chem', '#tc'], ['sol', '#ts']]) if ($(q).checked) val[k] = 1; else delete val[k]; dlg.close(); if (!s.trim()) { if (id) borrar(p, ['o' + id]); sel.clear(); return hecho(); } const n = id || nid(); p.o[n] = val; usar({ t: 'sel' }); sel = new Set(['o' + n]); hecho(); };
   $('#tx0').onclick = () => dlg.close(); $('#tx1').onclick = ok; t.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ok(); };
 }
-function tablaPeriodica() {
-  const pos = z => { if (z >= 57 && z <= 71) return [9, z - 57 + 4]; if (z >= 89 && z <= 103) return [10, z - 89 + 4]; if (z === 1) return [1, 1]; if (z === 2) return [1, 18]; for (const [f, a, b] of [[2, 3, 10], [3, 11, 18], [4, 19, 36], [5, 37, 54], [6, 55, 86], [7, 87, 118]]) if (z <= b) { const n = z - a + 1, l = b - a + 1; if (l === 8) return [f, n <= 2 ? n : n + 10]; if (l === 18) return [f, n]; return [f, n <= 2 ? n : n - 14]; } };
-  dialogo(`<h2>Tabla periódica</h2><div class="tabla">${SIM.map((s, k) => { const [f, c] = pos(k + 1); return `<button data-el="${s}" title="${k + 1}" style="grid-row:${f};grid-column:${c}">${s}</button>`; }).join('')}</div><div class="dos" style="grid-template-columns:repeat(4,1fr);margin-top:12px">${[['R', 'R'], ["R'", 'R′'], ['X', 'X (halógeno)'], ['Ar', 'Ar (arilo)']].map(([e, t]) => `<button data-el="${e}">${t}</button>`).join('')}</div><div class="pie"><button id="tp0">Cancelar</button></div>`, 'tp');
-  $('#tp0').onclick = () => dlg.close(); dlg.querySelectorAll('[data-el]').forEach(b => b.onclick = () => { dlg.close(); usar({ t: 'el', el: b.dataset.el }); });
-}
-
 // ===== Barra de herramientas =====
 const TOOLS = [
   ['Editar', [[{ t: 'sel' }, svgI('sel'), 'Seleccionar y mover (Esc)', 2], [{ t: 'del' }, svgI('del'), 'Borrar', 2]]],
@@ -51,7 +45,7 @@ $('#atomos').querySelectorAll('[title^="Átomo"]').forEach(b => b.classList.add(
 document.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const [i, j] = b.dataset.t.split(',').map(Number), t = TOOLS[i][1][j][0]; if (t === 'tabla') tablaPeriodica(); else if (t === 'mas') { const c = unir(claves(P()).filter(k => sel.has(k)).map(k => caja(P(), k, 9))), n = nid(); P().o[n] = { t: 'text', s: '+', size: 22, x: c ? Math.min(c[2] + 20, W() - 60) : W() / 2, y: c ? (c[1] + c[3]) / 2 - 15 : 120 }; usar({ t: 'sel' }); sel = new Set(['o' + n]); hecho(); } else { usar(t); todo(); } });
 montarEspacio();
 function usar(t) { tool = t; if (t.t !== 'sel') sel.clear(); hov = null; }
-function ayuda() { let d = ''; for (const [, l] of TOOLS) for (const [t, , n] of l) if (JSON.stringify(t) === JSON.stringify(tool)) d = n; if (tool.t === 'el' && !d) d = 'Átomo de ' + tool.el; if (tool.t === 'num') d = 'Haz clic en los átomos en orden: 1, 2, 3… Otro clic quita el número.'; if (tool.t === 'rad2') d = `Radical ${tool.nom}: haz clic en un átomo para unirlo`; $('#estado').classList.remove('toast'); const at = atomosSel(), f = at.length ? formulaDe(P(), at) : null; $('#estado').textContent = f ? `${at.length} átomos · ${f.txt.replace(/[\^{}]/g, '')} · ${kg(f.masa)} g/mol` : tool.t === 'sel' ? 'Clic: toda la molécula. Segundo clic: un solo átomo o enlace. Doble clic: editar texto.' : d; }
+function ayuda() { let d = ''; for (const [, l] of TOOLS) for (const [t, , n] of l) if (JSON.stringify(t) === JSON.stringify(tool)) d = n; if (tool.t === 'el' && !d) d = 'Átomo de ' + (nomEl(tool.el) || tool.el) + ': haz clic en la hoja'; if (tool.t === 'num') d = 'Haz clic en los átomos en orden: 1, 2, 3… Otro clic quita el número.'; if (tool.t === 'rad2') d = `Radical ${tool.nom}: haz clic en un átomo para unirlo`; $('#estado').classList.remove('toast'); const at = atomosSel(), f = at.length ? formulaDe(P(), at) : null; $('#estado').textContent = f ? `${at.length} átomos · ${f.txt.replace(/[\^{}]/g, '')} · ${kg(f.masa)} g/mol` : tool.t === 'sel' ? 'Clic: toda la molécula. Segundo clic: un solo átomo o enlace. Doble clic: editar texto.' : d; totalHoja(at.length); }
 
 // ===== Panel =====
 function panelSel() {
@@ -136,7 +130,7 @@ async function abrirKetcher(mol, reemplaza) {
   try {
     marco = document.createElement('iframe'); marco.title = 'Ketcher'; const [js, css] = await Promise.all([inflar('#kjs'), inflar('#kcss')]); try { if (!localStorage.getItem('ketcher-language')) localStorage.setItem('ketcher-language', 'es'); } catch { }
     const u = URL.createObjectURL(new Blob([js], { type: 'text/javascript' })), c = URL.createObjectURL(new Blob([css], { type: 'text/css' }));
-    marco.srcdoc = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="${c}"><style>html,body,#root{height:100%;margin:0}</style></head><body><div id="root"></div><script src="${u}"><\/script></body></html>`; $('#ketm').append(marco);
+    marco.srcdoc = `<!DOCTYPE html><html lang="es" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><link rel="stylesheet" href="${c}"><style>html,body,#root{height:100%;margin:0}</style></head><body><div id="root"></div><script src="${u}"><\/script></body></html>`; $('#ketm').append(marco);
   } catch (e) { marco?.remove(); marco = null; kEstado('No se pudo abrir Ketcher en este navegador. Usa Chrome o Edge actualizado.'); }
 }
 window.addEventListener('message', e => {
@@ -155,7 +149,7 @@ window.addEventListener('message', e => {
 Object.assign(cmd, cmdEspacio, {
   ketcher() { abrirKetcher('', null); }, ketno() { $('#ket').hidden = true; }, ketsi() { marco.contentWindow.postMessage({ dame: 1 }, '*'); },
   ketsel() { const p = P(), at = [...componente(p, atomosSel())], r = aOCL(p, at); if (r.comod) return mensaje('No se puede abrir en Ketcher', 'Quita antes los grupos R, X o Ar.'); if (at.some(i => GRUPOS[p.a[i].el])) r.mol.inventCoordinates(); abrirKetcher(r.mol.toMolfile(), at); if (at.some(i => p.a[i].lp)) avisar('Los pares de electrones se vuelven a poner en la hoja'); },
-  acerca() { dialogo(`<img src="${LOGO}" alt="Quimalia" style="width:min(340px,100%)"><p>Editor de estructuras químicas y hojas de ejercicios. Funciona sin internet y tus hojas se quedan en tu computadora.</p><p>Desarrollado por</p><img src="${$('.credito img').src}" alt="Nyxel Studio" style="height:64px"><p class="nota" style="margin-top:16px">Incluye software libre: Ketcher, de EPAM Systems (licencia Apache 2.0), y OpenChemLib JS (licencia BSD de 3 cláusulas). Letra Inter (licencia SIL OFL 1.1).</p><details class="nota"><summary>Ver licencias</summary><pre style="white-space:pre-wrap;max-height:240px;overflow:auto;font-size:11px">${esc(LICENCIAS)}</pre></details><div class="pie"><button class="pri" id="ac0">Cerrar</button></div>`); $('#ac0').onclick = () => dlg.close(); }
+  acerca() { dialogo(`<img src="${LOGO}" alt="Quimalia" style="width:min(340px,100%)"><p>Editor de estructuras químicas y hojas de ejercicios. Funciona sin internet y tus hojas se quedan en tu computadora.</p><p>Desarrollado por</p><img src="${$('.credito img').src}" alt="Nyxel Studio" style="height:64px"><p class="nota" style="margin-top:16px">Incluye software libre: Ketcher, de EPAM Systems (licencia Apache 2.0), OpenChemLib JS (licencia BSD de 3 cláusulas) y los datos de los elementos de mendeleev (licencia MIT). Letra Inter (licencia SIL OFL 1.1).</p><details class="nota"><summary>Ver licencias</summary><pre style="white-space:pre-wrap;max-height:240px;overflow:auto;font-size:11px">${esc(LICENCIAS)}</pre></details><div class="pie"><button class="pri" id="ac0">Cerrar</button></div>`); $('#ac0').onclick = () => dlg.close(); }
 });
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cmd]'); if (c && !c.disabled) { cerrarMenus(); return cmd[c.dataset.cmd](); }
@@ -189,4 +183,4 @@ function todo() {
 }
 try { const g = localStorage.getItem('quimitrazo'); if (g) D = sanear(JSON.parse(g)); } catch { }
 $('#titulo').value = D.titulo; ajustar(); sGuard = D.pags.some(p => claves(p).length) ? '' : JSON.stringify(D); hecho(); window.addEventListener('resize', () => { if (innerWidth < 860) ajustar(); todo(); });
-window.__ed = { M, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U };
+window.__ed = { M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U };

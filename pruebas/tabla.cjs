@@ -1,0 +1,24 @@
+const h=require('./h.cjs');h({width:1366,height:768},async({p,clic,tool,txt,ok})=>{
+ok('sin traducir',await p.evaluate(()=>[document.documentElement.translate,document.querySelector('meta[name=google]').content]),[false,'notranslate']);
+await tool('Tabla per');ok('118 + 6',await p.locator('#tpm [data-el]').count(),124);
+ok('nada encimado',await p.evaluate(()=>{const s=new Set([...document.querySelectorAll('#tpm [data-el]')].map(b=>b.style.gridArea||b.style.gridRow+b.style.gridColumn));return s.size}),124);
+ok('cabe sin deslizar',await p.evaluate(()=>{const d=document.querySelector('#dlg');return d.scrollHeight<=d.clientHeight+1&&d.scrollWidth<=d.clientWidth+1}),true);
+const f=async s=>{await p.click(`#tpm [data-el="${s}"]`);return (await p.locator('.tpk.pc').innerText()).replace(/\s+/g,' ')};
+console.log(await f('P'));await p.screenshot({path:'t1.png'});ok('fósforo',/Fósforo/.test(await f('P'))&&/30,973761998/.test(await f('P'))&&/2-8-5/.test(await f('P')),true);
+await p.keyboard.press('ArrowRight');ok('flechas',await txt('#tpu'),'Usar S en el dibujo');
+await p.hover('#tpm [data-el=Fe]');ok('al pasar',/Hierro/.test(await txt('.tpk.pc')),true);
+await p.fill('#tpb','oxigeno');ok('buscar nombre',await txt('#tpu'),'Usar O en el dibujo');await p.fill('#tpb','26');ok('buscar número',await txt('#tpu'),'Usar Fe en el dibujo');await p.fill('#tpb','tungs');ok('tungsteno',await txt('#tpu'),'Usar W en el dibujo');await p.fill('#tpb','');
+for(const k of ['blo','est','met','ele','rad','nin','fam']){await p.selectOption('#tpc',k);await p.screenshot({path:`t-${k}.png`})}
+ok('colores',await p.evaluate(()=>document.querySelector('#tpm [data-el=Na]').style.background!==document.querySelector('#tpm [data-el=Cl]').style.background),true);
+await p.click('#tpn button:nth-child(8)');ok('resaltar gases nobles',await p.locator('#tpm [data-el]:not(.ap)').count(),7);await p.click('#tpn button:nth-child(8)');
+await f('Fe');await p.click('[data-tpp=cap]');await p.screenshot({path:'t-cap.png'});await p.click('[data-tpp=iso]');ok('isótopos',/91,754 %/.test(await txt('#tpf')),true);await f('Sn');await p.screenshot({path:'t-iso.png'});ok('estaño cabe',await p.evaluate(()=>{const d=document.querySelector('#dlg');return d.scrollHeight<=d.clientHeight+1}),true);await p.click('[data-tpp=dat]');
+const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#tpi')]);await dl.saveAs('tabla.png');
+await f('Fe');await p.click('#tph');ok('ficha',await p.evaluate(()=>Object.values(__ed.P().o).map(o=>o.t)),['rect','text','text']);await p.keyboard.press('Escape');await p.screenshot({path:'t-ficha.png'});
+const pon=async(e,x)=>{await tool('Tabla per');await p.dblclick(`#tpm [data-el=${e}]`);await clic(x,400);await tool('Seleccionar');await clic(x,400);const r=[await txt('#t-sel').then(t=>t.slice(0,160))];await p.keyboard.press('Escape');return r[0]};
+ok('deuterio 2,01',/D.*2,01/.test(await pon('D',300)),true);ok('tritio 3,02',/T.*3,02/.test(await pon('T',400)),true);ok('argón 39,95',/Ar.*39,95/.test(await pon('Ar',500)),true);ok('arilo sin fórmula',/no se puede calcular/.test(await pon('Arilo',600)),true);
+ok('D2O',await p.evaluate(()=>{const m=__ed.M.fromSmiles('[2H]O[2H]');const t=__ed.deOCL(m);const p={a:{},b:{},o:{}};t.at.forEach((a,i)=>p.a[i+1]=a);t.bo.forEach((b,i)=>p.b[i+9]={...b,a:b.a+1,b:b.b+1});const f=__ed.formulaDe(p,Object.keys(p.a));return [f.txt,f.masa.toFixed(2),__ed.aOCL(p,Object.keys(p.a)).mol.toIsomericSmiles()]}),['D2O','20.03','[2H]O[2H]']);
+ok('archivo viejo con arilo',await p.evaluate(()=>Object.values(__ed.sanear({sig:9,pags:[{a:{1:{x:1,y:1,el:'Ar'},2:{x:9,y:9,el:'C'},4:{x:99,y:9,el:'Ar'}},b:{3:{a:1,b:2,o:1}},o:{}}]}).pags[0].a).map(a=>a.el)),['Arilo','C','Ar']);
+await p.evaluate(()=>{__ed.cargar(__ed.sanear({sig:9,pags:[{a:{1:{x:200,y:200,el:'C'},2:{x:240,y:200,el:'O'},4:{x:300,y:200,el:'O'}},b:{3:{a:1,b:2,o:1}},o:{}}]}))});ok('total de la hoja',await txt('#ftot'),'2 moléculas · CH6O2 · 50,06 g/mol');await p.screenshot({path:'t-total.png'});
+for(const [w,h] of [[1366,768],[1280,720],[1366,625],[1280,580]]){await p.setViewportSize({width:w,height:h});await tool('Tabla per');ok(`cabe ${w}x${h}`,await p.evaluate(()=>{const d=document.querySelector('#dlg');return d.scrollHeight<=d.clientHeight+1&&d.scrollWidth<=d.clientWidth+1}),true);await p.screenshot({path:`t-${h}.png`});await p.keyboard.press('Escape')}
+await p.setViewportSize({width:390,height:844});await p.reload();await p.waitForFunction('window.__ed');await tool('Tabla per');await p.screenshot({path:'t-cel.png'});ok('celular sin desborde',await p.evaluate(()=>{const d=document.querySelector('#dlg');return d.scrollWidth<=d.clientWidth+1&&document.querySelector('#tpm button').offsetHeight>=44}),true);await p.click('#tpm [data-el=Au]');await p.click('#tpu');ok('usa oro',await p.evaluate(()=>document.querySelector('#dlg').open),false);
+});

@@ -2,13 +2,14 @@
 const M = OCL.Molecule, BL = 32, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SIM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
-const VAL = { H: [1], B: [3], C: [4], Si: [4], N: [3], P: [3, 5], As: [3, 5], O: [2], S: [2, 4, 6], Se: [2, 4, 6], F: [1], Cl: [1, 3, 5, 7], Br: [1, 3, 5, 7], I: [1, 3, 5, 7] };
+const ISO = { D: 2, T: 3 }, numAt = e => ISO[e] ? 1 : SIM.indexOf(e) + 1, esH = e => e === 'H' || !!ISO[e]; // deuterio y tritio
+const VAL = { H: [1], D: [1], T: [1], B: [3], C: [4], Si: [4], N: [3], P: [3, 5], As: [3, 5], O: [2], S: [2, 4, 6], Se: [2, 4, 6], F: [1], Cl: [1, 3, 5, 7], Br: [1, 3, 5, 7], I: [1, 3, 5, 7] };
 // d: texto a la derecha, i: texto a la izquierda, smi: el primer átomo es el que se enlaza
 const GRUPOS = {
   COOH: { d: 'COOH', i: 'HOOC', smi: 'C(=O)O' }, CHO: { d: 'CHO', i: 'OHC', smi: 'C=O' }, 'NO2': { d: 'NO2', i: 'O2N', smi: '[N+](=O)[O-]' },
   CN: { d: 'CN', i: 'NC', smi: 'C#N' }, OCH3: { d: 'OCH3', i: 'H3CO', smi: 'OC' }, SO3H: { d: 'SO3H', i: 'HO3S', smi: 'S(=O)(=O)O' },
   C6H5: { d: 'C6H5', i: 'H5C6', smi: 'c1ccccc1' }, C2H5: { d: 'C2H5', i: 'H5C2', smi: 'CC' }, CONH2: { d: 'CONH2', i: 'H2NOC', smi: 'C(=O)N' },
-  R: { d: 'R', i: 'R' }, "R'": { d: "R'", i: "R'" }, X: { d: 'X', i: 'X' }, Ar: { d: 'Ar', i: 'Ar' }
+  R: { d: 'R', i: 'R' }, "R'": { d: "R'", i: "R'" }, X: { d: 'X', i: 'X' }, Arilo: { d: 'Ar', i: 'Ar' } /* Ar a secas es argón */
 };
 const nuevoDoc = () => ({ v: 1, titulo: 'Hoja sin título', carbono: 'esq', circulo: false, horizontal: false, sig: 1, pags: [{ a: {}, b: {}, o: {} }] });
 let D = nuevoDoc(), pag = 0, tool = { t: 'bond', o: 1 }, sel = new Set(), hov = null, zoom = 1, vista = 'profe', arrastre = null, tab = 'sel', archivo = null;
@@ -70,8 +71,8 @@ function valencia(a, s) { // {h, mal}
   if (GRUPOS[a.el]) return { h: 0, mal: s > 1 };
   const v = VAL[a.el]; if (!v) return { h: 0, mal: false };
   const q = a.q || 0, r = a.rad || 0;
-  const adj = a.el === 'C' || a.el === 'Si' ? -Math.abs(q) : a.el === 'B' ? -q : a.el === 'H' ? -Math.abs(q) : q;
-  for (const x of v) if (x + adj - r >= s) return { h: a.noH || a.el === 'H' ? 0 : x + adj - r - s, mal: false };
+  const adj = a.el === 'C' || a.el === 'Si' ? -Math.abs(q) : a.el === 'B' ? -q : esH(a.el) ? -Math.abs(q) : q;
+  for (const x of v) if (x + adj - r >= s) return { h: a.noH || esH(a.el) ? 0 : x + adj - r - s, mal: false };
   if (a.el === 'N' && q === 0 && s === 5) return { h: 0, mal: false };
   return { h: 0, mal: true };
 }
@@ -96,7 +97,7 @@ function aOCL(p, ids, expandir = true) { // página -> molécula OpenChemLib
         }
       }
     } else {
-      k = mol.addAtom(SIM.indexOf(a.el) + 1); if (a.q) mol.setAtomCharge(k, a.q);
+      k = mol.addAtom(numAt(a.el)); if (ISO[a.el]) mol.setAtomMass(k, ISO[a.el]); if (a.q) mol.setAtomCharge(k, a.q);
       if (a.rad) mol.setAtomRadical(k, a.rad === 1 ? M.cAtomRadicalStateD : M.cAtomRadicalStateT);
     }
     mol.setAtomX(k, a.x); mol.setAtomY(k, a.y); mp[i] = k;
@@ -106,11 +107,11 @@ function aOCL(p, ids, expandir = true) { // página -> molécula OpenChemLib
     if (b.o > 1) mol.setBondOrder(k, b.o); else mol.setBondType(k, b.st === 'up' ? M.cBondTypeUp : b.st === 'down' ? M.cBondTypeDown : M.cBondTypeSingle);
   }
   const g = grafo(p);
-  for (const i of ids) { const a = p.a[i]; if (!GRUPOS[a.el] && VAL[a.el] && a.el !== 'H') { const s = suma(g, i), val = s + valencia(a, s).h; mol.ensureHelperArrays(M.cHelperNeighbours); if (mol.getImplicitHydrogens(mp[i]) !== val - s) mol.setAtomAbnormalValence(mp[i], val); } }
+  for (const i of ids) { const a = p.a[i]; if (!GRUPOS[a.el] && VAL[a.el] && !esH(a.el)) { const s = suma(g, i), val = s + valencia(a, s).h; mol.ensureHelperArrays(M.cHelperNeighbours); if (mol.getImplicitHydrogens(mp[i]) !== val - s) mol.setAtomAbnormalValence(mp[i], val); } }
   return { mol, mp, comod };
 }
 let _pesos = {};
-const peso = el => _pesos[el] ??= (() => { const m = new M(1, 1), k = m.addAtom(SIM.indexOf(el) + 1); m.setAtomAbnormalValence(k, 0); return m.getMolecularFormula().relativeWeight; })();
+const peso = el => _pesos[el] ??= (() => { const m = new M(1, 1), k = m.addAtom(numAt(el)); if (ISO[el]) return { D: 2.014102, T: 3.016049 }[el]; m.setAtomAbnormalValence(k, 0); return m.getMolecularFormula().relativeWeight; })();
 function formulaDe(p, ids) { // conteo propio, con hidrógenos implícitos
   const c = {}, g = grafo(p); let q = 0; const s = (e, n) => { if (n) c[e] = (c[e] || 0) + n; };
   for (const i of ids) {
@@ -133,7 +134,7 @@ function nombreDe(mol) {
 function deOCL(mol) { // molécula -> fragmento centrado
   mol.ensureHelperArrays(M.cHelperNeighbours);
   const n = mol.getAllAtoms(), at = [], bo = [];
-  for (let i = 0; i < n; i++) { const a = { x: mol.getAtomX(i), y: mol.getAtomY(i), el: mol.getAtomLabel(i) }; if (!SIM.includes(a.el)) a.el = a.el === 'D' || a.el === 'T' ? 'H' : 'R'; const q = mol.getAtomCharge(i); if (q) a.q = q; if (mol.getAtomRadical(i)) a.rad = mol.getAtomRadical(i) === M.cAtomRadicalStateD ? 1 : 2; at.push(a); }
+  for (let i = 0; i < n; i++) { const a = { x: mol.getAtomX(i), y: mol.getAtomY(i), el: mol.getAtomLabel(i) }; if (a.el === 'H') a.el = { 2: 'D', 3: 'T' }[mol.getAtomMass(i)] || 'H'; else if (!SIM.includes(a.el) && !ISO[a.el]) a.el = 'R'; const q = mol.getAtomCharge(i); if (q) a.q = q; if (mol.getAtomRadical(i)) a.rad = mol.getAtomRadical(i) === M.cAtomRadicalStateD ? 1 : 2; at.push(a); }
   let L = 0; for (let i = 0; i < mol.getAllBonds(); i++) { const a = mol.getBondAtom(0, i), b = mol.getBondAtom(1, i), t = mol.getBondType(i); L += dist(at[a].x, at[a].y, at[b].x, at[b].y); bo.push({ a, b, o: Math.max(1, mol.getBondOrder(i)), st: t === M.cBondTypeUp ? 'up' : t === M.cBondTypeDown ? 'down' : '' }); }
   const f = bo.length && L ? BL / (L / bo.length) : 1, xs = at.map(a => a.x * f), ys = at.map(a => a.y * f);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
@@ -310,7 +311,7 @@ function sanear(j) { // reconstruye el archivo solo con campos conocidos
   d.titulo = String(j.titulo || d.titulo).slice(0, 80); d.carbono = ['esq', 'term', 'todo'].includes(j.carbono) ? j.carbono : 'esq'; d.circulo = !!j.circulo; d.horizontal = !!j.horizontal; d.rs = !!j.rs; const col = (o, t) => { if (/^#[0-9a-f]{6}$/i.test(o.c || '')) t.c = o.c; return t; };
   d.pags = j.pags.map(p => {
     const r = { a: {}, b: {}, o: {}, ...(p.n ? { n: String(p.n).slice(0, 30) } : {}) }, id = i => { i = n(i); if (!Number.isInteger(i) || i < 1) throw 0; mx = Math.max(mx, i); return i; };
-    for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(GRUPOS, a.el)) throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n']) if (a[k]) t[k] = n(a[k]); r.a[id(i)] = col(a, t); }
+    for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el)) throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n']) if (a[k]) t[k] = n(a[k]); r.a[id(i)] = col(a, t); }
     for (const [i, b] of Object.entries(p.b || {})) if (r.a[b.a] && r.a[b.b] && b.a !== b.b) { const t = { a: n(b.a), b: n(b.b), o: Math.min(3, Math.max(1, n(b.o))), st: ['up', 'down'].includes(b.st) ? b.st : '' }; if (b.sol) t.sol = 1; r.b[id(i)] = col(b, t); }
     for (const [i, o] of Object.entries(p.o || {})) {
       if (!['text', 'line', 'rect', 'curve', 'arrow'].includes(o.t)) continue; const t = { t: o.t };
