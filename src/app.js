@@ -341,7 +341,7 @@ function sanear(j) { // reconstruye el archivo solo con campos conocidos
   if (!j || !Array.isArray(j.pags)) throw 0;
   const n = v => { v = Number(v); if (!Number.isFinite(v)) throw 0; return v; }, d = nuevoDoc(); let mx = 0;
   d.titulo = String(j.titulo || d.titulo).slice(0, 80); d.carbono = ['esq', 'term', 'todo'].includes(j.carbono) ? j.carbono : 'esq'; d.circulo = !!j.circulo; d.horizontal = !!j.horizontal; d.rs = !!j.rs; const col = (o, t) => { if (/^#[0-9a-f]{6}$/i.test(o.c || '')) t.c = o.c; return t; };
-  d.pags = j.pags.map(p => {
+  const hojaS = p => {
     const r = { a: {}, b: {}, o: {}, ...(p.n ? { n: String(p.n).slice(0, 30) } : {}) }, id = i => { i = n(i); if (!Number.isInteger(i) || i < 1) throw 0; mx = Math.max(mx, i); return i; };
     for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el) && a.el !== 'L' && a.el !== 'Et') throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n', 'g', 'h0', 'no', 'ec', 'iso', 'rn', 'nf', 'ri']) if (a[k]) t[k] = n(a[k]); if (a.val !== undefined) t.val = n(a.val); for (const k of ['np', 'ns', 'nt', 'et', 'lis']) if (a[k]) t[k] = String(a[k]).slice(0, 40); r.a[id(i)] = col(a, t); }
     for (const [i, b] of Object.entries(p.b || {})) if (r.a[b.a] && r.a[b.b] && b.a !== b.b) { const t = { a: n(b.a), b: n(b.b), o: Math.min(3, Math.max(1, n(b.o))), st: ['up', 'down'].includes(b.st) ? b.st : '' }; if (b.sol) t.sol = 1; if (Object.hasOwn(CQ, b.cq || '')) t.cq = b.cq; r.b[id(i)] = col(b, t); }
@@ -352,7 +352,7 @@ function sanear(j) { // reconstruye el archivo solo con campos conocidos
       if (!sanO(o, t, n)) continue; r.o[id(i)] = col(o, t);
     }
     return r;
-  });
+  }; d.pags = j.pags.map(hojaS); const inf = sanInf(j.inf, hojaS); if (inf) d.inf = inf;
   if (!d.pags.length) d.pags = nuevoDoc().pags; for (const q of d.pags) for (const z of [...Object.values(q.a), ...Object.values(q.o)]) mx = Math.max(mx, z.g || 0); d.sig = mx + 1; return d;
 }
 function cargar(d) { D = d; sGuard = JSON.stringify(D); pag = 0; sel.clear(); hov = null; $('#titulo').value = D.titulo; hecho(); }
@@ -370,7 +370,7 @@ async function abrir(f) {
   try {
     const t = await f.text();
     if (/\.mol$/i.test(f.name)) { insertar(deOCL(M.fromMolfile(t))); return; }
-    archivo = null; cargar(sanear(JSON.parse(t))); avisar('Se abrió ' + f.name);
+    archivo = null; cargar(sanear(JSON.parse(t))); if (D.inf && D.pags.every(p => !claves(p).length)) { entraDoc(); todo(); } avisar('Se abrió ' + f.name);
   } catch { mensaje('No se pudo abrir el archivo', 'Elige un archivo .quim guardado con este editor o una molécula .mol.'); }
 }
 let sGuard = '', _av; function avisar(t) { $('#estado').textContent = t; $('#estado').classList.add('toast'); clearTimeout(_av); _av = setTimeout(ayuda, 5000); }
@@ -389,7 +389,7 @@ async function png() {
 async function copiarImagen() { avisar('Copiando la imagen…'); try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png() })]); avisar('Imagen copiada. Pégala en Word con Ctrl+V'); } catch { bajar(await png(), nomArch('.png')); avisar('No se pudo copiar; la imagen se guardó en Descargas'); } }
 function prepararImpresion() {
   let st = $('#pagcss'); if (!st) { st = document.createElement('style'); st.id = 'pagcss'; document.head.append(st); }
-  const [w, h] = D.horizontal ? [297, 210] : [210, 297]; st.textContent = `@page{size:${w}mm ${h}mm;margin:0}`;
+  const [w, h] = D.horizontal ? [297, 210] : [210, 297]; if (enInf() && D.inf) return imprimeInf(st); st.textContent = `@page{size:${w}mm ${h}mm;margin:0}`;
   $('#print').innerHTML = D.pags.map(p => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W()} ${H()}" style="width:${w}mm;height:${h - .6}mm">${dibujar(p)}</svg>`).join('');
 }
 
