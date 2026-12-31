@@ -183,4 +183,4 @@ function todo() {
 }
 try { const g = localStorage.getItem('quimitrazo'); if (g) D = sanear(JSON.parse(g)); } catch { }
 $('#titulo').value = D.titulo; ajustar(); sGuard = D.pags.some(p => claves(p).length) ? '' : JSON.stringify(D); hecho(); window.addEventListener('resize', () => { if (innerWidth < 860) ajustar(); todo(); });
-window.__ed = { M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U };
+window.__ed = { FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U };
