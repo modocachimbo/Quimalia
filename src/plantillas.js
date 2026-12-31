@@ -18,7 +18,7 @@ const PL = { modo: 'flota', ver: 0, x: null, y: null, w: 1180, h: 624, tema: 0, 
 const leeEspacio = () => { try { const g = JSON.parse(localStorage.getItem('quimalia-espacio')); return g?.u && g.p ? g : null; } catch { return null; } };
 function ponPL(g) { if (['flota', 'der', 'izq'].includes(g.modo)) PL.modo = g.modo; for (const k of ['x', 'y', 'w', 'h']) if (Number.isFinite(g[k]) || g[k] === null) PL[k] = g[k]; if (['no', 'si', 'resp'].includes(g.nom)) PL.nom = g.nom; PL.ver = g.ver && innerWidth > 860 ? 1 : 0; }
 { const g = leeEspacio(); if (g) ponPL(g.p); } // solo se recuerda lo que la persona guardó
-function guardaEspacio() { const { modo, ver, x, y, w, h, nom } = PL; try { localStorage.setItem('quimalia-espacio', JSON.stringify({ u: U, p: { modo, ver, x, y, w, h, nom } })); avisar('Espacio de trabajo guardado: así se abrirá la próxima vez'); } catch { avisar('No se pudo guardar el espacio de trabajo'); } }
+function guardaEspacio() { const { modo, ver, x, y, w, h, nom } = PL; try { localStorage.setItem('quimalia-espacio', JSON.stringify({ u: U, p: { modo, ver, x, y, w, h, nom }, at: AT })); avisar('Espacio de trabajo guardado: así se abrirá la próxima vez'); } catch { avisar('No se pudo guardar el espacio de trabajo'); } }
 const ANF = 320, plv = document.createElement('section'); let plItems = [];
 const tamPL = grande => { if (grande) { PL.w = 1180; PL.h = 624; PL.x = PL.y = null; } else { PL.w = 340; PL.h = 560; } };
 function acomodarPL() { // coloca la ventana según el modo; en el celular ocupa la pantalla

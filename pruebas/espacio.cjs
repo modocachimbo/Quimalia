@@ -17,7 +17,7 @@ const html = process.env.QUIMALIA || (fs.existsSync(path.join(__dirname, '../ind
   await p.keyboard.press('F6'); await p.screenshot({ path: 'rad.png' }); await p.click('[data-r][title="carboxilo"]'); await clic(...ids[0]);
   await tool('Seleccionar'); await clic(...ids[3]); ok('benceno + COOH', await p.textContent('#nom'), 'ácido benzoico');
   await p.keyboard.press('Alt+p'); await p.screenshot({ path: 'prop.png' }); console.log((await p.textContent('#dlg')).slice(0, 300)); await p.click('#pp0');
-  await menu(3, 'numerar'); await clic(...ids[1]); await clic(...ids[2]); ok('numeración', await p.evaluate(() => Object.values(__ed.P().a).map(a => a.n).filter(Boolean)), [1, 2]);
+  await menu(3, 'numerar'); await p.click('#ny'); await clic(...ids[1]); await clic(...ids[2]); ok('numeración', await p.evaluate(() => Object.values(__ed.P().a).map(a => a.n).filter(Boolean)), [1, 2]);
   await tool('Seleccionar'); await p.keyboard.press('Control+a'); await p.click('#paleta [data-c="#0000ff"]'); ok('color', await p.evaluate(() => Object.values(__ed.P().a).every(a => a.c === '#0000ff')));
   await p.click('#menus [data-m1="2"]'); await p.screenshot({ path: 'menu.png' }); await p.keyboard.press('Escape');
   await menu(2, 'hdup'); await menu(2, 'hren'); await p.fill('#hn', 'Práctica 1'); await p.click('#hn1'); ok('hojas', await p.textContent('#paginas'), '◀Práctica 1 · 2/2▶+');

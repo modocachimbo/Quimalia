@@ -211,6 +211,14 @@ body{background:var(--mesa)}
 @media(max-height:680px){#plv:not(.ancha):not(.cel){grid-template-rows:40px auto auto auto minmax(0,1fr) auto}#plv:not(.ancha):not(.cel) #plf h3{display:none}#plv:not(.ancha):not(.cel) :is(.plliq,.plnom){grid-template-columns:58px 1fr;align-items:center}#plv:not(.ancha):not(.cel) .plliq label{grid-column:1/-1}#plv:not(.ancha):not(.cel) #plc{grid-auto-rows:104px}}
 
 .tabs button{padding:6px 4px}.tabs .cierra{padding:0;display:grid;place-items:center}.tabs .cierra:hover{background:var(--hov)}@media(max-width:860px){.tabs{grid-template-columns:repeat(3,1fr) 48px}.tabs button{min-height:44px}}
+
+/* barra de átomos: grupos desplegables */
+.tira .conv{position:relative;display:grid;flex:0 1 27px;min-height:21px}.tira .conv button{height:auto;min-height:0;font-weight:700;font-size:13px;color:#343bb5}.tira .conv>i{position:absolute;right:1px;bottom:1px;border:solid transparent;border-width:0 0 6px 6px;border-bottom-color:#7a80a8;pointer-events:none}#atomos button{min-height:21px}#atomos .mas{color:#4b5178}
+#volante{position:fixed;z-index:30;background:#fff;border:1px solid var(--lin);border-radius:10px;box-shadow:0 10px 30px #0f172a33;padding:5px;display:grid;gap:2px;min-width:190px}#volante>button{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:8px;text-align:left;border-color:transparent;background:none;height:34px;padding:0 10px 0 4px;color:var(--txt)}#volante button>span,#volante button>svg{justify-self:center;font-weight:700;color:#343bb5}#volante em{font-style:normal;font-size:13px}#volante button:hover{background:var(--hov)}#volante button.on{background:#e4e6ff;border-color:var(--ac)}#volante .ii{width:22px;height:22px}#volante>.txt{display:block;font-size:13px;padding:0 10px}
+.gels{display:grid;grid-template-columns:repeat(5,40px);gap:3px;padding:3px 3px 6px}.gels button{padding:0;height:34px;border-color:transparent;background:var(--hov)}
+.ebot{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}.ebot b{display:inline-block;min-width:24px}#dlg.ancho2,#dlg.etq{width:min(540px,94vw)}#dlg h3{margin:12px 0 4px}.tres{display:grid;grid-template-columns:1fr 1.300fr 1fr;gap:10px}
+.esim{display:flex;gap:4px;margin:8px 0}.esim button{min-width:36px;padding:4px}#ei{width:100%}#ep{height:58px}#el{display:flex;flex-wrap:wrap;gap:5px;max-height:150px;overflow:auto;margin:10px 0;align-content:start}#el button{padding:4px 9px}#el .mia{border-color:var(--ac)}#el sub,#el sup{font-size:.75em;line-height:0}
+@media(max-width:860px){.tira .conv{flex:0 0 48px}.tira .conv button{height:44px;min-height:44px}#volante>button,.gels button{height:44px}.ebot{grid-template-columns:1fr 1fr}.esim button,#el button{min-height:44px;min-width:44px}}
 </style></head><body>
 <header id="top">
   <button class="marca" data-cmd="acerca" title="Acerca de Quimalia"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjY1IDEzMSAxMDgxIDI4NiIgcm9sZT0iaW1nIj48dGl0bGU+UXVpbWFsaWE8L3RpdGxlPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0IDEzMCkgc2NhbGUoLjI1KSI+PGcgZmlsbD0iIzEwMTQ5YyI+PHBhdGggZD0iTTk4OS43IDM4NC45TDk4OS43IDM1OC41QTg4IDg4IDAgMCAwIDk0NS43IDI4Mi4zTDU2Mi4wIDYwLjhBODggODggMCAwIDAgNDc0LjAgNjAuOEw5MC4zIDI4Mi4zQTg4IDg4IDAgMCAwIDQ2LjMgMzU4LjVMNDYuMyA4MDEuNUE4OCA4OCAwIDAgMCA5MC4zIDg3Ny43TDQ3NC4wIDEwOTkuMkE4OCA4OCAwIDAgMCA1NjIuMCAxMDk5LjJMOTQ1LjcgODc3LjdBODggODggMCAwIDAgOTg5LjcgODAxLjVMOTg5LjcgNjkwLjdMOTAwLjMgNzg1LjBMOTAwLjMgNzg1LjdBMjYgMjYgMCAwIDEgODg3LjMgODA4LjJMNTMxLjAgMTAxMy45QTI2IDI2IDAgMCAxIDUwNS4wIDEwMTMuOUwxNDguNyA4MDguMkEyNiAyNiAwIDAgMSAxMzUuNyA3ODUuN0wxMzUuNyAzNzQuM0EyNiAyNiAwIDAgMSAxNDguNyAzNTEuOEw1MDUuMCAxNDYuMUEyNiAyNiAwIDAgMSA1MzEuMCAxNDYuMUw4ODcuMyAzNTEuOEEyNiAyNiAwIDAgMSA5MDAuMyAzNzQuM0w5MDAuMyA0NzQuM1oiLz48cGF0aCBkPSJNNTE4LjIgMjcyLjhBMjcuNSAyNy41IDAgMCAxIDU0NS44IDIyNS4yTDgxMC44IDM3OS4yQTI3LjUgMjcuNSAwIDAgMSA3ODMuMiA0MjYuOFpNMjAwLjUgNDM4LjBBMjcuNSAyNy41IDAgMCAxIDI1NS41IDQzOC4wTDI1NS41IDczMS4wQTI3LjUgMjcuNSAwIDAgMSAyMDAuNSA3MzEuMFpNNTQ1LjggOTM0LjhBMjcuNSAyNy41IDAgMCAxIDUxOC4yIDg4Ny4yTDY3My4yIDc5Ny4xQTQyIDQyIDAgMCAwIDY3NC45IDg1OS44WiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwOC40MCAtNzUuMzIpIHNjYWxlKDAuODYpIj48cGF0aCBkPSJNOTQwIDU0OUw5NjQgNTI2QTkxIDkxIDAgMCAxIDEwOTIgNjU0TDEwNjcgNjc4WiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTkxMiA1NzZMMTA0OCA2OThMNzkwIDk3MEw1ODIgMTA2MlE1NjAgMTA2OSA1NTYgMTA0Nkw2MzYgODQzWk03MDggODE0TDYyNiA5NTVRNjU0IDk2NiA2NjIgOTkxTDc3NSA5NDBMODA2IDkwN1oiLz48L2c+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTM4IC01OCkgc2NhbGUoMS4zKSI+PHBhdGggZmlsbD0iIzEwMTQ5YyIgZD0iTTQ4Mi4yOCAzMDYuNzJBNTguOCA1OC40IDAgMSAxIDUwNS40OCAyODguNzJMNDg4LjI4IDI3MC41MkEzMyAzNC42IDAgMSAwIDQ2NC42IDI4Ny45NlpNNTI4LjggMjI1LjhINTQ3LjZRNTUwIDIyNS44IDU1MCAyMjguMlYyNzEuOEExMyAxMyAwIDAgMCA1NzYgMjcxLjhWMjI4LjJRNTc2IDIyNS44IDU3OC40IDIyNS44SDU5Ni44UTU5OS4yIDIyNS44IDU5OS4yIDIyOC4yVjI2OS40QTM2LjQgMzYuNCAwIDAgMSA1MjYuNCAyNjkuNFYyMjguMlE1MjYuNCAyMjUuOCA1MjguOCAyMjUuOFpNNjEwLjggMjI1LjhINjI5LjZRNjMyIDIyNS44IDYzMiAyMjguMlYzMDIuNlE2MzIgMzA1IDYyOS42IDMwNUg2MTAuOFE2MDguNCAzMDUgNjA4LjQgMzAyLjZWMjI4LjJRNjA4LjQgMjI1LjggNjEwLjggMjI1LjhaTTYwNyAyMDQuNkExMy4yIDEzLjIgMCAxIDEgNjMzLjQgMjA0LjZBMTMuMiAxMy4yIDAgMSAxIDYwNyAyMDQuNlpNNjQzLjYgMzA1UTY0MS4yIDMwNSA2NDEuMiAzMDIuNlYyMzkuOEM2NDYgMjI5IDY1OS4yIDIyMi42IDY3NS4yIDIyMi42QzY4NS4yIDIyMi42IDY5My42IDIyNS44IDY5OS4yIDIzMS40QzcwNS42IDIyNS44IDcxNC40IDIyMyA3MjMuMiAyMjNDNzQ0LjQgMjIzIDc1Ny42IDIzNy40IDc1Ny42IDI1Ny44VjMwMi42UTc1Ny42IDMwNSA3NTUuMiAzMDVINzM2LjhRNzM0LjQgMzA1IDczNC40IDMwMi42VjI1NC42QTExLjYgMTEuNiAwIDAgMCA3MTEuMiAyNTQuNlYzMDIuNlE3MTEuMiAzMDUgNzA4LjggMzA1SDY5MFE2ODcuNiAzMDUgNjg3LjYgMzAyLjZWMjU0LjZBMTEuNiAxMS42IDAgMCAwIDY2NC40IDI1NC42VjMwMi42UTY2NC40IDMwNSA2NjIgMzA1Wk03NzIgMjMzLjRRNzcyIDIzMSA3NzQgMjI5LjhDNzgxLjIgMjI1IDc5MC40IDIyMi4yIDgwMC40IDIyMi4yQzgyMy4yIDIyMi4yIDgzNi40IDIzNSA4MzYuNCAyNTdWMzAyLjZRODM2LjQgMzA1IDgzNCAzMDVIODE3LjZRODE1LjIgMzA1IDgxNC44IDMwM0w4MTQgMzAwLjJDODA4LjQgMzAzLjggODAxLjYgMzA1LjggNzk0IDMwNS44Qzc3Ni40IDMwNS44IDc2NCAyOTUuNCA3NjQgMjc5LjhDNzY0IDI2My40IDc3Ni40IDI1My40IDc5My4yIDI1My40QzgwMC40IDI1My40IDgwNy4yIDI1NC42IDgxMy4yIDI1N1YyNTQuNkM4MTMuMiAyNDUuOCA4MDcuMiAyNDEgNzk3LjIgMjQxQzc5MCAyNDEgNzgzLjYgMjQyLjYgNzc2LjggMjQ1LjRRNzcyIDI0NyA3NzIgMjQyLjJaTTgxMy4yIDI3Mi4yQzgwOC44IDI3MC4yIDgwNC40IDI2OSA3OTkuNiAyNjlDNzkxLjIgMjY5IDc4NiAyNzMgNzg2IDI3OUM3ODYgMjg1IDc5MS4yIDI4OSA3OTkuMiAyODlDODA1LjIgMjg5IDgxMCAyODYuNiA4MTMuMiAyODNaTTg0Ny42IDE5NC42SDg2Ny4yUTg2OS42IDE5NC42IDg2OS42IDE5N1YzMDIuNlE4NjkuNiAzMDUgODY3LjIgMzA1SDg0Ny42UTg0NS4yIDMwNSA4NDUuMiAzMDIuNlYxOTdRODQ1LjIgMTk0LjYgODQ3LjYgMTk0LjZaTTg4My4yIDIyNS44SDkwMlE5MDQuNCAyMjUuOCA5MDQuNCAyMjguMlYzMDIuNlE5MDQuNCAzMDUgOTAyIDMwNUg4ODMuMlE4ODAuOCAzMDUgODgwLjggMzAyLjZWMjI4LjJRODgwLjggMjI1LjggODgzLjIgMjI1LjhaTTg3OS40IDIwNC42QTEzLjIgMTMuMiAwIDEgMSA5MDUuOCAyMDQuNkExMy4yIDEzLjIgMCAxIDEgODc5LjQgMjA0LjZaTTkyMi44IDIzMy40UTkyMi44IDIzMSA5MjQuOCAyMjkuOEM5MzIgMjI1IDk0MS4yIDIyMi4yIDk1MS4yIDIyMi4yQzk3NCAyMjIuMiA5ODcuMiAyMzUgOTg3LjIgMjU3VjMwMi42UTk4Ny4yIDMwNSA5ODQuOCAzMDVIOTY4LjRROTY2IDMwNSA5NjUuNiAzMDNMOTY0LjggMzAwLjJDOTU5LjIgMzAzLjggOTUyLjQgMzA1LjggOTQ0LjggMzA1LjhDOTI3LjIgMzA1LjggOTE0LjggMjk1LjQgOTE0LjggMjc5LjhDOTE0LjggMjYzLjQgOTI3LjIgMjUzLjQgOTQ0IDI1My40Qzk1MS4yIDI1My40IDk1OCAyNTQuNiA5NjQgMjU3VjI1NC42Qzk2NCAyNDUuOCA5NTggMjQxIDk0OCAyNDFDOTQwLjggMjQxIDkzNC40IDI0Mi42IDkyNy42IDI0NS40UTkyMi44IDI0NyA5MjIuOCAyNDIuMlpNOTY0IDI3Mi4yQzk1OS42IDI3MC4yIDk1NS4yIDI2OSA5NTAuNCAyNjlDOTQyIDI2OSA5MzYuOCAyNzMgOTM2LjggMjc5QzkzNi44IDI4NSA5NDIgMjg5IDk1MCAyODlDOTU2IDI4OSA5NjAuOCAyODYuNiA5NjQgMjgzWiIvPjxwYXRoIGZpbGw9IiMxMDE0OWMiIGQ9Ik00NjEuMiAyNzFINDgyUTQ4NC44IDI3MSA0ODYuOCAyNzNMNTI0LjQgMzEyLjJRNTI2LjQgMzE0LjYgNTI1LjYgMzE3UTUyNC40IDMxOS44IDUyMS4yIDMxOS44SDUwMi40UTUwMCAzMTkuOCA0OTggMzE3LjhMNDU4LjggMjc2LjZRNDU3LjIgMjc0LjYgNDU4IDI3Mi42UTQ1OC44IDI3MSA0NjEuMiAyNzFaIi8+PC9nPjwvc3ZnPgo=" alt="Quimalia" height="26"></button>
@@ -471,8 +479,31 @@ const GRUPOS = {
   COOH: { d: 'COOH', i: 'HOOC', smi: 'C(=O)O' }, CHO: { d: 'CHO', i: 'OHC', smi: 'C=O' }, 'NO2': { d: 'NO2', i: 'O2N', smi: '[N+](=O)[O-]' },
   CN: { d: 'CN', i: 'NC', smi: 'C#N' }, OCH3: { d: 'OCH3', i: 'H3CO', smi: 'OC' }, SO3H: { d: 'SO3H', i: 'HO3S', smi: 'S(=O)(=O)O' },
   C6H5: { d: 'C6H5', i: 'H5C6', smi: 'c1ccccc1' }, C2H5: { d: 'C2H5', i: 'H5C2', smi: 'CC' }, CONH2: { d: 'CONH2', i: 'H2NOC', smi: 'C(=O)N' },
+  'Ac': { d: 'Ac', i: 'Ac', smi: 'C(C)=O', f: 'C2H3O' },
+  'OAc': { d: 'OAc', i: 'AcO', smi: 'OC(C)=O', f: 'C2H3O2' },
+  'Bn': { d: 'Bn', i: 'Bn', smi: 'Cc1ccccc1', f: 'C7H7' },
+  'OBn': { d: 'OBn', i: 'BnO', smi: 'OCc1ccccc1', f: 'C7H7O' },
+  'Boc': { d: 'Boc', i: 'Boc', smi: 'C(=O)OC(C)(C)C', f: 'C5H9O2' },
+  'Cbz': { d: 'Cbz', i: 'Cbz', smi: 'C(=O)OCc1ccccc1', f: 'C8H7O2' },
+  'CF3': { d: 'CF3', i: 'F3C', smi: 'C(F)(F)F', f: 'CF3' },
+  'COOCH3': { d: 'COOCH3', i: 'H3COOC', smi: 'C(=O)OC', f: 'C2H3O2' },
+  'COOC2H5': { d: 'COOC2H5', i: 'H5C2OOC', smi: 'C(=O)OCC', f: 'C3H5O2' },
+  'COCl': { d: 'COCl', i: 'ClOC', smi: 'C(=O)Cl', f: 'COCl' },
+  'OC2H5': { d: 'OC2H5', i: 'H5C2O', smi: 'OCC', f: 'C2H5O' },
+  'OMs': { d: 'OMs', i: 'MsO', smi: 'OS(C)(=O)=O', f: 'CH3O3S' },
+  'OTs': { d: 'OTs', i: 'TsO', smi: 'OS(=O)(=O)c1ccc(C)cc1', f: 'C7H7O3S' },
+  'Ts': { d: 'Ts', i: 'Ts', smi: 'S(=O)(=O)c1ccc(C)cc1', f: 'C7H7O2S' },
+  'TMS': { d: 'TMS', i: 'TMS', smi: '[Si](C)(C)C', f: 'C3H9Si' },
+  'Ph': { d: 'Ph', i: 'Ph', smi: 'c1ccccc1', f: 'C6H5' },
+  't-Bu': { d: 't-Bu', i: 't-Bu', smi: 'C(C)(C)C', f: 'C4H9' },
+  'i-Pr': { d: 'i-Pr', i: 'i-Pr', smi: 'C(C)C', f: 'C3H7' },
+  A: { d: 'A', i: 'A', com: 1 }, Q: { d: 'Q', i: 'Q', com: 1 }, // comodines: cualquier átomo; cualquiera menos C e H
   R: { d: 'R', i: 'R' }, "R'": { d: "R'", i: "R'" }, X: { d: 'X', i: 'X' }, Arilo: { d: 'Ar', i: 'Ar' } /* Ar a secas es argón */
 };
+const grupo = a => a.el === 'L' ? { d: `${a.no ? 'no' : ''}[${a.lis || ''}]`, com: 1 } : a.el === 'Et' ? { d: a.et || '?', i: a.et || '?', lit: !a.ec } : a.el === 'R' && a.rn ? { d: `R^{${a.rn}}`, cen: 1 } : GRUPOS[a.el];
+const rom = n => { let s = ''; for (const [v, r] of [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { s += r; n -= v; } return s; }, letra = (n, L) => { let s = ''; for (; n > 0; n = Math.floor((n - 1) / L.length)) s = L[(n - 1) % L.length] + s; return s; }, ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const FNUM = [n => String(n), rom, n => rom(n).toLowerCase(), n => letra(n, ABC), n => letra(n, ABC.toLowerCase()), n => letra(n, 'αβγδεζηθικλμνξοπρστυφχψω')], NUM = { np: '', ns: '', nf: 0, ini: 1 };
+const numTxt = a => a.nt ?? (a.n ? (a.np || '') + (FNUM[a.nf || 0] || String)(a.n) + (a.ns || '') : ''), CQ = { any: 'Cq', ar: 'Ar', sd: 'S/D', rn: 'An', ch: 'Cd' };
 const nuevoDoc = () => ({ v: 1, titulo: 'Hoja sin título', carbono: 'esq', circulo: false, horizontal: false, sig: 1, pags: [{ a: {}, b: {}, o: {} }] });
 let D = nuevoDoc(), pag = 0, tool = { t: 'bond', o: 1 }, sel = new Set(), hov = null, zoom = 1, vista = 'profe', arrastre = null, tab = 'sel', archivo = null;
 let hist = [], hi = -1, porta = null;
@@ -530,9 +561,9 @@ function grafo(p) {
 }
 const suma = (g, i) => g[i].reduce((s, e) => s + e.b.o, 0);
 function valencia(a, s) { // {h, mal}
-  if (GRUPOS[a.el]) return { h: 0, mal: s > 1 };
+  const gr = grupo(a); if (gr) return { h: 0, mal: s > 1 && !gr.com }; if (a.val !== undefined) { const h = a.val - s - (a.ri ? 0 : a.rad || 0); return { h: a.noH || esH(a.el) ? 0 : Math.max(0, h), mal: h < 0 }; }
   const v = VAL[a.el]; if (!v) return { h: 0, mal: false };
-  const q = a.q || 0, r = a.rad || 0;
+  const q = a.ri ? 0 : a.q || 0, r = a.ri ? 0 : a.rad || 0; // ri: ion radical, conserva sus hidrógenos (CH4 pasa a CH4+•)
   const adj = a.el === 'C' || a.el === 'Si' ? -Math.abs(q) : a.el === 'B' ? -q : esH(a.el) ? -Math.abs(q) : q;
   for (const x of v) if (x + adj - r >= s) return { h: a.noH || esH(a.el) ? 0 : x + adj - r - s, mal: false };
   if (a.el === 'N' && q === 0 && s === 5) return { h: 0, mal: false };
@@ -546,7 +577,7 @@ function componente(p, ids) {
 function aOCL(p, ids, expandir = true) { // página -> molécula OpenChemLib
   const mol = new M(16, 16), mp = {}; ids = [...ids].map(String); let comod = false;
   for (const i of ids) {
-    const a = p.a[i], gr = GRUPOS[a.el]; let k;
+    const a = p.a[i], gr = grupo(a); let k;
     if (gr) {
       if (!gr.smi) { comod = true; k = mol.addAtom(6); }
       else {
@@ -559,33 +590,34 @@ function aOCL(p, ids, expandir = true) { // página -> molécula OpenChemLib
         }
       }
     } else {
-      k = mol.addAtom(numAt(a.el)); if (ISO[a.el]) mol.setAtomMass(k, ISO[a.el]); if (a.q) mol.setAtomCharge(k, a.q);
+      k = mol.addAtom(numAt(a.el)); if (ISO[a.el]) mol.setAtomMass(k, ISO[a.el]); if (a.iso) mol.setAtomMass(k, a.iso); if (a.q) mol.setAtomCharge(k, a.q);
       if (a.rad) mol.setAtomRadical(k, a.rad === 1 ? M.cAtomRadicalStateD : M.cAtomRadicalStateT);
     }
     mol.setAtomX(k, a.x); mol.setAtomY(k, a.y); mp[i] = k;
   }
   for (const b of Object.values(p.b)) if (mp[b.a] !== undefined && mp[b.b] !== undefined) {
-    const k = mol.addBond(mp[b.a], mp[b.b]);
+    const k = mol.addBond(mp[b.a], mp[b.b]); if (b.cq === 'any' || b.cq === 'sd') comod = true;
     if (b.o > 1) mol.setBondOrder(k, b.o); else mol.setBondType(k, b.st === 'up' ? M.cBondTypeUp : b.st === 'down' ? M.cBondTypeDown : M.cBondTypeSingle);
   }
   const g = grafo(p);
-  for (const i of ids) { const a = p.a[i]; if (!GRUPOS[a.el] && VAL[a.el] && !esH(a.el)) { const s = suma(g, i), val = s + valencia(a, s).h; mol.ensureHelperArrays(M.cHelperNeighbours); if (mol.getImplicitHydrogens(mp[i]) !== val - s) mol.setAtomAbnormalValence(mp[i], val); } }
+  for (const i of ids) { const a = p.a[i]; if (!grupo(a) && (VAL[a.el] || a.val !== undefined) && !esH(a.el)) { const s = suma(g, i), val = s + valencia(a, s).h; mol.ensureHelperArrays(M.cHelperNeighbours); if (mol.getImplicitHydrogens(mp[i]) !== val - s) mol.setAtomAbnormalValence(mp[i], val); } }
   return { mol, mp, comod };
 }
 let _pesos = {};
-const peso = el => _pesos[el] ??= (() => { const m = new M(1, 1), k = m.addAtom(numAt(el)); if (ISO[el]) return { D: 2.014102, T: 3.016049 }[el]; m.setAtomAbnormalValence(k, 0); return m.getMolecularFormula().relativeWeight; })();
+const masaIso = (e, n) => { try { const m = new M(1, 1), k = m.addAtom(numAt(e)); m.setAtomMass(k, n); m.setAtomAbnormalValence(k, 0); const w = m.getMolecularFormula().absoluteWeight; return Math.abs(w - n) < .6 ? w : n; } catch { return n; } };
+const peso = el => _pesos[el] ??= (() => { const is = el.match(/^\^\{(\d+)\}(.+)$/); if (is) return masaIso(is[2], +is[1]); const m = new M(1, 1), k = m.addAtom(numAt(el)); if (ISO[el]) return { D: 2.014102, T: 3.016049 }[el]; m.setAtomAbnormalValence(k, 0); return m.getMolecularFormula().relativeWeight; })();
 function formulaDe(p, ids) { // conteo propio, con hidrógenos implícitos
-  const c = {}, g = grafo(p); let q = 0; const s = (e, n) => { if (n) c[e] = (c[e] || 0) + n; };
+  const c = {}, g = grafo(p), dd = new Set([...ids].map(String)); let q = 0; for (const b of Object.values(p.b)) if ((b.cq === 'any' || b.cq === 'sd') && dd.has(String(b.a)) && dd.has(String(b.b))) return null; const s = (e, n) => { if (n) c[e] = (c[e] || 0) + n; };
   for (const i of ids) {
-    const a = p.a[i], gr = GRUPOS[a.el];
+    const a = p.a[i], gr = grupo(a);
     if (gr) {
       if (!gr.smi) return null;
-      for (const [, e, n] of gr.d.matchAll(/([A-Z][a-z]?)(\d*)/g)) s(e, +(n || 1));
+      for (const [, e, n] of (gr.f || gr.d).matchAll(/([A-Z][a-z]?)(\d*)/g)) s(e, +(n || 1));
       continue;
     }
-    s(a.el, 1); s('H', valencia(a, suma(g, i)).h); q += a.q || 0;
+    s(a.iso ? `^{${a.iso}}${a.el}` : a.el, 1); s('H', valencia(a, suma(g, i)).h); q += a.q || 0;
   }
-  const ks = Object.keys(c).sort(); if (c.C) ks.sort((a, b) => (b === 'C') - (a === 'C') || (b === 'H') - (a === 'H') || (a < b ? -1 : 1));
+  const pu = k => k.replace(/^\^\{\d+\}/, ''), ks = Object.keys(c), hayC = ks.some(k => pu(k) === 'C'), or = k => hayC ? (pu(k) === 'C' ? 0 : pu(k) === 'H' ? 1 : 2) : 2; ks.sort((a, b) => or(a) - or(b) || (pu(a) < pu(b) ? -1 : pu(a) > pu(b) ? 1 : a[0] === '^' ? 1 : -1));
   return { txt: ks.map(k => k + (c[k] > 1 ? c[k] : '')).join('') + (q ? '^{' + (Math.abs(q) > 1 ? Math.abs(q) : '') + (q > 0 ? '+' : '-') + '}' : ''), masa: ks.reduce((m, k) => m + peso(k) * c[k], 0) };
 }
 let _nombres = null;
@@ -596,7 +628,7 @@ function nombreDe(mol) {
 function deOCL(mol) { // molécula -> fragmento centrado
   mol.ensureHelperArrays(M.cHelperNeighbours);
   const n = mol.getAllAtoms(), at = [], bo = [];
-  for (let i = 0; i < n; i++) { const a = { x: mol.getAtomX(i), y: mol.getAtomY(i), el: mol.getAtomLabel(i) }; if (a.el === 'H') a.el = { 2: 'D', 3: 'T' }[mol.getAtomMass(i)] || 'H'; else if (!SIM.includes(a.el) && !ISO[a.el]) a.el = 'R'; const q = mol.getAtomCharge(i); if (q) a.q = q; if (mol.getAtomRadical(i)) a.rad = mol.getAtomRadical(i) === M.cAtomRadicalStateD ? 1 : 2; at.push(a); }
+  for (let i = 0; i < n; i++) { const a = { x: mol.getAtomX(i), y: mol.getAtomY(i), el: mol.getAtomLabel(i) }; if (a.el === 'H') a.el = { 2: 'D', 3: 'T' }[mol.getAtomMass(i)] || 'H'; else if (!SIM.includes(a.el) && !ISO[a.el]) a.el = 'R'; const q = mol.getAtomCharge(i); if (!esH(a.el) && a.el !== 'R' && mol.getAtomMass(i)) a.iso = mol.getAtomMass(i); if (q) a.q = q; if (mol.getAtomRadical(i)) a.rad = mol.getAtomRadical(i) === M.cAtomRadicalStateD ? 1 : 2; at.push(a); }
   let L = 0; for (let i = 0; i < mol.getAllBonds(); i++) { const a = mol.getBondAtom(0, i), b = mol.getBondAtom(1, i), t = mol.getBondType(i); L += dist(at[a].x, at[a].y, at[b].x, at[b].y); bo.push({ a, b, o: Math.max(1, mol.getBondOrder(i)), st: t === M.cBondTypeUp ? 'up' : t === M.cBondTypeDown ? 'down' : '' }); }
   const f = bo.length && L ? BL / (L / bo.length) : 1, xs = at.map(a => a.x * f), ys = at.map(a => a.y * f);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
@@ -636,8 +668,8 @@ function anillos(p, g) { // anillo más pequeño de cada enlace
 
 // ===== Dibujo SVG =====
 function etiqueta(p, i, g) { // qué símbolo se escribe en el átomo
-  const a = p.a[i], gr = GRUPOS[a.el], vs = g[i], h = valencia(a, suma(g, i)).h;
-  let ver = a.el !== 'C' || a.ver || !vs.length || D.carbono === 'todo' || (D.carbono === 'term' && vs.length === 1);
+  const a = p.a[i], gr = grupo(a), vs = g[i], h = valencia(a, suma(g, i)).h;
+  let ver = a.el !== 'C' || a.ver || a.iso || !vs.length || D.carbono === 'todo' || (D.carbono === 'term' && vs.length === 1);
   if (a.el === 'C' && a.q && vs.length && !ver) ver = false;
   const dirs = vs.map(e => Math.atan2(p.a[e.n].y - a.y, p.a[e.n].x - a.x));
   const der = dirs.some(t => Math.cos(t) > .35), izq = dirs.some(t => Math.cos(t) < -.35);
@@ -645,14 +677,16 @@ function etiqueta(p, i, g) { // qué símbolo se escribe en el átomo
   const lado = !der ? 'd' : !izq ? 'i' : 'v', sh = h ? 'H' + (h > 1 ? h : '') : '';
   let T, arriba = 0, ex = null;
   const solo = !vs.length && ['O', 'S', 'Se', 'F', 'Cl', 'Br', 'I'].includes(a.el) && !a.q;
-  if (gr) T = lado === 'i' ? { s: gr.i, m: 'end' } : { s: gr.d, m: 'start' };
+  if (gr && (gr.com || gr.cen)) T = { s: gr.d, m: 'mid' };
+  else if (gr) T = lado === 'i' ? { s: gr.i, m: 'end' } : { s: gr.d, m: 'start' };
   else if (solo && h) T = { s: sh + a.el, m: 'end' };
   else if (!h) T = { s: a.el, m: 'mid' };
   else if (lado === 'd') T = { s: a.el + sh, m: 'start' };
   else if (lado === 'i') T = { s: sh + a.el, m: 'end' };
   else { T = { s: a.el, m: 'mid' }; const up = Math.min(...dirs.map(t => Math.abs(t + Math.PI / 2))), dn = Math.min(...dirs.map(t => Math.abs(t - Math.PI / 2))); arriba = up >= dn ? -1 : 1; ex = sh; }
-  const tr = tramos(T.s, true), w = anchoT(tr, 14), w0 = ancho(gr ? (T.m === 'end' ? T.s.replace(/\d+$/, '').slice(-1) : T.s[0]) : a.el, 14);
-  const x0 = T.m === 'mid' ? -w / 2 : T.m === 'start' ? -w0 / 2 : w0 / 2 - w, occ = [...dirs];
+  if (a.iso && !gr) { const pre = `^{${a.iso}}`; if (T.m === 'mid' || T.s.startsWith(a.el)) T.s = pre + T.s; else T.s = T.s.slice(0, T.s.lastIndexOf(a.el)) + pre + a.el; }
+  const tr = tramos(T.s, !gr?.lit), w = anchoT(tr, 14), wi = a.iso && !gr ? ancho(String(a.iso), 9.800) : 0, w0 = ancho(gr ? (T.m === 'end' ? T.s.replace(/\d+$/, '').slice(-1) : T.s[0]) : a.el, 14);
+  const x0 = T.m === 'mid' ? -w / 2 : T.m === 'start' ? -w0 / 2 - wi : w0 / 2 - w, occ = [...dirs];
   if (w - w0 > 3) occ.push(T.m === 'end' ? Math.PI : 0);
   if (ex) occ.push(arriba * Math.PI / 2);
   return { ver, dirs, occ, tr, x0, w, ex, arriba, rect: { x0: x0 - 2, x1: x0 + w + 2, y0: -7.5, y1: 7.5 } };
@@ -693,18 +727,19 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
       if (!lado) s += par(2.3) + par(-2.3); else s += par(0) + par(5 * lado, da > 1 && !ea ? 3.6 : 0, db > 1 && !eb ? 3.6 : 0);
     }
   }
+  for (const i in p.b) { const b = p.b[i], A = p.a[b.a], B = p.a[b.b]; if (!b.cq || !vis(b, 'b' + i) || !vis(A, 'a' + b.a) || !vis(B, 'a' + b.b)) continue; const x = (A.x + B.x) / 2, y = (A.y + B.y) / 2, t = CQ[b.cq], w = ancho(t, 9.500) + 3; s += `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - 5.500).toFixed(1)}" width="${w.toFixed(1)}" height="11" fill="#fff"/><text x="${x.toFixed(1)}" y="${(y + 3.400).toFixed(1)}" font-size="9.500" text-anchor="middle" fill="#4f46e5">${t}</text>`; }
   for (const r of rs) if (r.every(a => vis(p.a[a], 'a' + a))) { const mx = r.reduce((t, k) => t + p.a[k].x, 0) / 6, my = r.reduce((t, k) => t + p.a[k].y, 0) / 6, rr = dist(mx, my, p.a[r[0]].x, p.a[r[0]].y) * .58; s += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${col(p.a[r[0]])}" stroke-width="1.4"/>`; }
   for (const i in p.a) {
     const a = p.a[i], e = E[i], c = col(a); if (!vis(a, 'a' + i)) continue;
-    if (e.ver) { s += svgT(e.tr, a.x + e.x0, a.y + 5, 14, { col: c }); if (e.ex) s += svgT(tramos(e.ex, true), a.x - ancho('H', 14) / 2, a.y + 5 + e.arriba * 14, 14, { col: c }); }
+    const cg = grupo(a)?.com && c === '#000' ? '#4f46e5' : c; if (e.ver) { s += svgT(e.tr, a.x + e.x0, a.y + 5, 14, { col: cg }); if (e.ex) s += svgT(tramos(e.ex, true), a.x - ancho('H', 14) / 2, a.y + 5 + e.arriba * 14, 14, { col: c }); }
     const occ = e.occ, D4 = [-90, 90, 180, 0, -45, -135, 45, 135].map(x => x * Math.PI / 180);
     if (a.q) {
       const t = Math.abs(a.q) > 1 ? Math.abs(a.q) + (a.q > 0 ? '+' : '−') : a.q > 0 ? '+' : '−';
       let x, y; if (e.ver && e.x0 + e.w > 8) { x = a.x + e.x0 + e.w + 1 + ancho(t, 11) / 2; y = a.y - 7; occ.push(-.6); } else { const d = libre(occ, [-45, -135, 45, 135, -90, 0, 90, 180].map(x => x * Math.PI / 180)); const k = e.ver ? 12.5 : 9; x = a.x + Math.cos(d) * k; y = a.y + Math.sin(d) * k; }
       s += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="12" text-anchor="middle" fill="${c}">${t}</text>`;
     }
-    const nota = (t, cc) => { const d = libre(occ, [-90, 90, -45, 45, -135, 135, 0, 180].map(x => x * Math.PI / 180)), k = e.ver ? 17 : 11; s += `<text x="${(a.x + Math.cos(d) * k).toFixed(1)}" y="${(a.y + Math.sin(d) * k + 3.5).toFixed(1)}" font-size="10" text-anchor="middle" fill="${cc}">${t}</text>`; };
-    if (a.n) nota(a.n, a.sol ? '#c22f1c' : '#4f46e5'); if (EZ?.a[i]) nota(EZ.a[i], '#2563eb');
+    const nota = (t, cc) => { const d = libre(occ, [-90, 90, -45, 45, -135, 135, 0, 180].map(x => x * Math.PI / 180)), k = e.ver ? Math.max(17, salida(e.rect, Math.cos(d), Math.sin(d)) + 4 + ancho(t.replace(/&\w+;/g, '_'), 10) / 2 * Math.abs(Math.cos(d))) : 11; s += `<text x="${(a.x + Math.cos(d) * k).toFixed(1)}" y="${(a.y + Math.sin(d) * k + 3.5).toFixed(1)}" font-size="10" text-anchor="middle" fill="${cc}">${t}</text>`; };
+    if (a.h0) nota('H0', '#7c3aed'); const nu = numTxt(a); if (nu) nota(esc(nu), a.sol ? '#c22f1c' : '#4f46e5'); if (EZ?.a[i]) nota(EZ.a[i], '#2563eb');
     const pto = (d, k, o) => `<circle cx="${(a.x + Math.cos(d) * k - Math.sin(d) * o).toFixed(1)}" cy="${(a.y + Math.sin(d) * k + Math.cos(d) * o).toFixed(1)}" r="1.5" fill="${c}"/>`, R0 = e.ver ? 11 : 7;
     for (let k = 0; k < (a.lp || 0); k++) { const d = libre(occ, D4); s += pto(d, R0, 2.6) + pto(d, R0, -2.6); }
     for (let k = 0; k < (a.rad || 0); k++) s += pto(libre(occ, D4), R0, 0);
@@ -778,8 +813,8 @@ function sanear(j) { // reconstruye el archivo solo con campos conocidos
   d.titulo = String(j.titulo || d.titulo).slice(0, 80); d.carbono = ['esq', 'term', 'todo'].includes(j.carbono) ? j.carbono : 'esq'; d.circulo = !!j.circulo; d.horizontal = !!j.horizontal; d.rs = !!j.rs; const col = (o, t) => { if (/^#[0-9a-f]{6}$/i.test(o.c || '')) t.c = o.c; return t; };
   d.pags = j.pags.map(p => {
     const r = { a: {}, b: {}, o: {}, ...(p.n ? { n: String(p.n).slice(0, 30) } : {}) }, id = i => { i = n(i); if (!Number.isInteger(i) || i < 1) throw 0; mx = Math.max(mx, i); return i; };
-    for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el)) throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n', 'g']) if (a[k]) t[k] = n(a[k]); r.a[id(i)] = col(a, t); }
-    for (const [i, b] of Object.entries(p.b || {})) if (r.a[b.a] && r.a[b.b] && b.a !== b.b) { const t = { a: n(b.a), b: n(b.b), o: Math.min(3, Math.max(1, n(b.o))), st: ['up', 'down'].includes(b.st) ? b.st : '' }; if (b.sol) t.sol = 1; r.b[id(i)] = col(b, t); }
+    for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el) && a.el !== 'L' && a.el !== 'Et') throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n', 'g', 'h0', 'no', 'ec', 'iso', 'rn', 'nf', 'ri']) if (a[k]) t[k] = n(a[k]); if (a.val !== undefined) t.val = n(a.val); for (const k of ['np', 'ns', 'nt', 'et', 'lis']) if (a[k]) t[k] = String(a[k]).slice(0, 40); r.a[id(i)] = col(a, t); }
+    for (const [i, b] of Object.entries(p.b || {})) if (r.a[b.a] && r.a[b.b] && b.a !== b.b) { const t = { a: n(b.a), b: n(b.b), o: Math.min(3, Math.max(1, n(b.o))), st: ['up', 'down'].includes(b.st) ? b.st : '' }; if (b.sol) t.sol = 1; if (Object.hasOwn(CQ, b.cq || '')) t.cq = b.cq; r.b[id(i)] = col(b, t); }
     for (const [i, o] of Object.entries(p.o || {})) {
       if (!['text', 'line', 'rect', 'curve', 'arrow', 'fig'].includes(o.t) || (o.t === 'fig' && !Object.hasOwn(FIG, o.k))) continue; const t = { t: o.t }; if (o.g) t.g = n(o.g); if (o.t === 'fig') { for (const k of ['r', 'fx', 'nv']) if (o[k] !== undefined) t[k] = n(o[k]); if (/^#[0-9a-f]{6}$/i.test(o.l || '')) t.l = o.l; }
       for (const k of o.t === 'text' ? ['x', 'y', 'size'] : o.t === 'curve' ? ['x1', 'y1', 'x2', 'y2', 'cx', 'cy'] : ['x1', 'y1', 'x2', 'y2']) t[k] = n(o[k]);
@@ -946,15 +981,16 @@ function arriba(e) {
     const o = tool.o || 1, st = tool.st || '', nel = A.modo === 'el' ? tool.el : 'C', ex = A.modo === 'el' && tool.ver ? { ver: 1 } : {};
     if (A.fin) { const a = k ? i : nuevoAtomo(p, x, y, 'C'), b = A.fin.k || nuevoAtomo(p, A.fin.x, A.fin.y, nel, ex); unirAt(p, a, b, o, st); }
     else if (k?.[0] === 'b') { const b = p.b[i]; if (A.modo === 'el') avisar('Haz clic sobre un átomo (la punta del enlace) para cambiarlo'); else if (st) { if (b.st === st) [b.a, b.b] = [b.b, b.a]; b.st = st; b.o = 1; } else if (o === 1) { if (b.st) b.st = ''; else b.o = b.o % 3 + 1; } else { b.o = b.o === o ? 1 : o; b.st = ''; } }
-    else if (A.modo === 'el') { if (k) { const a = p.a[i]; a.el = tool.el; delete a.ver; delete a.noH; if (ex.ver) a.ver = 1; } else nuevoAtomo(p, x, y, tool.el, ex); }
+    else if (A.modo === 'el') { if (k) { const a = p.a[i]; limpiaAt(a).el = tool.el; if (ex.ver) a.ver = 1; } else nuevoAtomo(p, x, y, tool.el, ex); }
     else if (k) { const t = mejorAngulo(p, i, o), a = p.a[i], u = a.x + BL * Math.cos(t), v = a.y + BL * Math.sin(t), ya = Object.keys(p.a).find(j => j != i && dist(p.a[j].x, p.a[j].y, u, v) < 8); unirAt(p, i, ya || nuevoAtomo(p, u, v), o, st); }
     else { const a = nuevoAtomo(p, x - BL * .433, y + BL / 4); unirAt(p, a, nuevoAtomo(p, x + BL * .433, y - BL / 4), o, st); }
   } else if (A.modo === 'chain') { if (A.pts) { let a = k?.[0] === 'a' ? i : nuevoAtomo(p, x, y); for (const [u, v] of A.pts) { const j = Object.keys(p.a).find(q => q != a && dist(p.a[q].x, p.a[q].y, u, v) < 8) || nuevoAtomo(p, u, v); unirAt(p, a, j); a = j; } } else avisar('Arrastra para dibujar la cadena; verás el número de carbonos'); }
   else if (A.modo === 'ring') ponerAnillo(p, tool.n, tool.ar, x, y, k);
   else if (A.modo === 'rad2') { if (k?.[0] === 'b') avisar('Haz clic sobre un átomo o en un espacio vacío'); else ponerRad(p, tool.smi, x, y, i); }
-  else if (A.modo === 'num') { if (k?.[0] !== 'a') avisar('Haz clic en los átomos en el orden en que quieres numerarlos'); else { const a = p.a[i]; if (a.n) delete a.n; else a.n = Math.max(0, ...[...componente(p, [i])].map(q => p.a[q].n || 0)) + 1; } }
+  else if (A.modo === 'num') { if (k?.[0] !== 'a') avisar('Haz clic en los átomos en el orden en que quieres numerarlos'); else { const a = p.a[i]; if (numTxt(a)) for (const f of ['n', 'np', 'ns', 'nf', 'nt']) delete a[f]; else { a.n = Math.max(NUM.ini - 1, ...[...componente(p, [i])].map(j => p.a[j]).filter(z => z.n && (z.np || '') === NUM.np && (z.ns || '') === NUM.ns && (z.nf || 0) === NUM.nf).map(z => z.n)) + 1; if (NUM.np) a.np = NUM.np; if (NUM.ns) a.ns = NUM.ns; if (NUM.nf) a.nf = NUM.nf; } } }
+  else if (['enl', 'lis', 'etq', 'rn', 'h0', 'qr', 'prop'].includes(A.modo)) { if (clicAt(A, p, k, i)) return todo(); }
   else if (['q', 'lp', 'rad'].includes(A.modo)) {
-    if (k?.[0] !== 'a') avisar('Haz clic sobre un átomo'); else { const a = p.a[i]; if (A.modo === 'q') a.q = Math.max(-4, Math.min(7, (a.q || 0) + tool.d)); else if (A.modo === 'lp') a.lp = ((a.lp || 0) + 1) % 5; else a.rad = ((a.rad || 0) + 1) % 3; for (const f of ['q', 'lp', 'rad']) if (!a[f]) delete a[f]; }
+    if (k?.[0] !== 'a') avisar('Haz clic sobre un átomo'); else { const a = p.a[i]; delete a.ri; if (A.modo === 'q') a.q = Math.max(-4, Math.min(7, (a.q || 0) + tool.d)); else if (A.modo === 'lp') a.lp = ((a.lp || 0) + 1) % 5; else a.rad = ((a.rad || 0) + 1) % 3; for (const f of ['q', 'lp', 'rad']) if (!a[f]) delete a[f]; }
   } else if (['arrow', 'line', 'rect', 'curve'].includes(A.modo)) { const o = A.obj || forma(A.modo, x, y, x + (A.modo === 'curve' ? 60 : A.modo === 'line' ? 160 : A.modo === 'rect' ? 180 : 110), y + (A.modo === 'rect' ? 110 : 0)), n = nid(); p.o[n] = o; usar({ t: 'sel' }); sel = new Set(['o' + n]); verTab('sel'); }
   else if (A.modo === 'text') { todo(); if (k?.[0] === 'o' && p.o[i].t === 'text') return editarTexto(i); return editarTexto(null, { x, y: y - 10, num: tool.num }); }
   hecho();
@@ -1152,6 +1188,9 @@ const IC = {
   fwd: '<path class="l g" d="M2.500 12h12"/><path class="a" d="m14.500 7.500 7 4.500-7 4.500z"/>', eq: '<path class="l g" d="M3 9.500h18l-4.500-4.200"/><path class="k g" d="M21 14.500H3l4.500 4.200"/>', res: '<path class="l g" d="M8.500 12h7"/><path class="a" d="M8.500 7.800 2.500 12l6 4.200zM15.500 7.800l6 4.200-6 4.200z"/>', retro: '<path class="l g" d="M2.500 9.300h11.500M2.500 14.700h11.500"/><path class="a" d="m13.500 5.500 8 6.500-8 6.500z"/>',
   c2: '<path class="k g" d="M4.500 16C5 6 17 4 18.800 14.500M14.800 11.800l4 3.700 2.700-4.500"/><circle class="m" cx="3.800" cy="20" r="1.700"/><circle class="m" cx="8.500" cy="20" r="1.700"/>', c1: '<path class="k g" d="M4.500 16C5 6 17 4 18.800 14.500M14.800 11.800l4 3.700"/><circle class="m" cx="4.500" cy="20" r="1.700"/>',
   mas: '<path class="l g" d="M5 12h14"/><path class="k g" d="M12 5v14"/>', linea: '<path class="k g" d="M3 20h18"/><g transform="translate(-1.500 .5)">' + LAP + '</g>', rect: '<rect class="p" x="3" y="6" width="18" height="12" rx=".8"/><circle class="a" cx="3" cy="6" r="1.700"/><circle class="a" cx="21" cy="18" r="1.700"/>', oval: '<ellipse class="p" cx="12" cy="12" rx="9" ry="6.200"/><circle class="a" cx="3" cy="12" r="1.700"/><circle class="a" cx="21" cy="12" r="1.700"/>',
+  qmr: '<circle class="a bi" cx="9.500" cy="12" r="6.500"/><path class="w g" d="M9.500 9v6M6.500 12h6"/><circle class="m" cx="19.700" cy="12" r="2.200"/>', qnr: '<circle class="m ba" cx="9.500" cy="12" r="6.500"/><path class="w g" d="M6.500 12h6"/><circle class="a" cx="19.700" cy="12" r="2.200"/>',
+  etq: '<path class="p" d="M2.500 6.500h12l7 5.500-7 5.500h-12z"/><circle class="a" cx="17.300" cy="12" r="1.300"/><path class="l g" d="m5.500 15 2.700-6.500 2.700 6.500M6.500 12.800h3.400"/>',
+  propat: '<path class="l g" d="m7.500 17.500 4.500-11 4.500 11M9.200 13.800h5.600"/><circle class="a" cx="19.500" cy="5" r="2.300"/><circle class="m" cx="4.500" cy="5" r="2.300"/><circle class="m" cx="19.500" cy="19" r="2.300"/>',
   qm: '<circle class="a bi" cx="12" cy="12" r="8"/><path class="w g" d="M12 8.200v7.600M8.200 12h7.600"/>', qn: '<circle class="m ba" cx="12" cy="12" r="8"/><path class="w g" d="M8.200 12h7.600"/>', lp: '<circle class="m" cx="7.500" cy="12" r="3"/><circle class="m" cx="16.500" cy="12" r="3"/>', rad: '<circle class="a" cx="12" cy="12" r="3.300"/>',
   r4: '<rect class="p" x="4.500" y="4.500" width="15" height="15" rx=".5"/>', r3: '<path class="p" d="M12 4.500 21 20H3z"/>', r6a: POL(6, 12, 12, 9.500, 'p') + '<path class="k" d="M12 5.800 17.400 8.900M17.400 15.100 12 18.200M6.600 15.100V8.900"/>', r6: POL(6, 12, 12.500, 9, 'p'), r5: POL(5, 12, 13.200, 9.500, 'p'), r7: POL(7, 12, 12.800, 9.200, 'p'), r8: POL(8, 12, 12.500, 9.200, 'p', Math.PI / 8)
 };
@@ -1208,9 +1247,9 @@ const MENUS = [
   ['Archivo', [['nuevo', 'Nuevo'], ['abrir', 'Abrir…', 'Ctrl+O'], ['guardar', 'Guardar', 'Ctrl+S'], ['guardarcomo', 'Guardar una copia…', 'Ctrl+Mayús+S'], 0, ['png', 'Exportar como imagen PNG'], ['svg', 'Exportar como imagen SVG'], ['mol', 'Exportar molécula MOL (ChemSketch)', '', sinAt], ['abrir', 'Importar molécula MOL…'], 0, ['horizontal', 'Hoja horizontal', '', null, () => D.horizontal], ['imprimir', 'Imprimir o guardar en PDF…', 'Ctrl+P']]],
   ['Edición', [['deshacer', 'Deshacer', 'Ctrl+Z', () => hi <= 0], ['rehacer', 'Rehacer', 'Ctrl+Y', () => hi >= hist.length - 1], 0, ['cortar', 'Cortar', 'Ctrl+X', sinSel], ['copiar', 'Copiar', 'Ctrl+C', sinSel], ['pegar', 'Pegar', 'Ctrl+V', () => !porta], ['duplicar', 'Duplicar', 'Ctrl+D', sinSel], ['eliminar', 'Eliminar', 'Supr', sinSel], ['todosel', 'Seleccionar todo', 'Ctrl+A'], 0, ['copiarimg', 'Copiar como imagen (para Word)']]],
   ['Hojas', [['hnueva', 'Agregar hoja'], ['hdup', 'Duplicar hoja'], ['hren', 'Cambiar nombre…'], ['hquitar', 'Quitar hoja', '', () => D.pags.length < 2], 0, ['hizq', 'Mover antes', '', () => !pag], ['hder', 'Mover después', '', () => pag >= D.pags.length - 1], 0, ['hant', 'Hoja anterior', 'Re Pág', () => !pag], ['hsig', 'Hoja siguiente', 'Av Pág', () => pag >= D.pags.length - 1], 0, ['encabezado', 'Poner encabezado de práctica'], ['enunciado', 'Agregar enunciado numerado…']]],
-  ['Herramientas', [['propiedades', 'Propiedades de la estructura…', 'Alt+P', sinAt], ['ordenar', 'Ordenar estructura', 'F9', () => atomosSel().length < 2], ['hs', 'Mostrar o quitar hidrógenos', '', sinAt], 0, ['girai', 'Girar 30° a la izquierda', '', sinGir], ['girad', 'Girar 30° a la derecha', '', sinGir], ['voltx', 'Voltear en horizontal', '', sinGir], ['volty', 'Voltear en vertical', '', sinGir], ['agrandar', 'Agrandar', '', sinSel], ['reducir', 'Reducir', '', sinSel], 0, ['agrupar', 'Agrupar', 'Ctrl+G', () => sel.size < 2], ['desagrupar', 'Desagrupar', '', () => ![...sel].some(k => item(P(), k)?.g)], 0, ['numerar', 'Numerar átomos con clic'], ['sinnum', 'Quitar la numeración', '', sinAt], ['rs', 'Mostrar R/S y E/Z', '', null, () => D.rs], 0, ['alizq', 'Alinear a la izquierda', '', () => unidades().length < 2], ['almed', 'Alinear al centro de la fila', '', () => unidades().length < 2], ['aldist', 'Repartir en la fila', '', () => unidades().length < 3]]],
+  ['Herramientas', [['propiedades', 'Propiedades de la estructura…', 'Alt+P', sinAt], ['ordenar', 'Ordenar estructura', 'F9', () => atomosSel().length < 2], ['hs', 'Mostrar o quitar hidrógenos', '', sinAt], 0, ['girai', 'Girar 30° a la izquierda', '', sinGir], ['girad', 'Girar 30° a la derecha', '', sinGir], ['voltx', 'Voltear en horizontal', '', sinGir], ['volty', 'Voltear en vertical', '', sinGir], ['agrandar', 'Agrandar', '', sinSel], ['reducir', 'Reducir', '', sinSel], 0, ['agrupar', 'Agrupar', 'Ctrl+G', () => sel.size < 2], ['desagrupar', 'Desagrupar', '', () => ![...sel].some(k => item(P(), k)?.g)], 0, ['numerar', 'Numerar átomos…'], ['sinnum', 'Quitar la numeración', '', sinAt], ['rs', 'Mostrar R/S y E/Z', '', null, () => D.rs], 0, ['alizq', 'Alinear a la izquierda', '', () => unidades().length < 2], ['almed', 'Alinear al centro de la fila', '', () => unidades().length < 2], ['aldist', 'Repartir en la fila', '', () => unidades().length < 3]]],
   ['Plantillas', [['vermol', 'Ventana de plantillas…', 'F8'], ['guardarplan', 'Guardar lo elegido como plantilla…', '', sinSel], 0, ['radicales', 'Tabla de radicales…', 'F6'], ['periodica', 'Tabla periódica…', 'F7'], 0, ['verejer', 'Generar ejercicios'], 0, ['ani7', 'Anillo de 7: cicloheptano'], ['ani8', 'Anillo de 8: ciclooctano'], ['grupos', 'Grupos en fórmula corta…']]],
-  ['Opciones', [['alumno', 'Versión del alumno (sin respuestas)', '', null, () => vista === 'alumno'], 0, ['oreglas', 'Reglas en milímetros', '', null, () => U.reglas], ['omargen', 'Guías de margen', '', null, () => U.margen], ['ogrid', 'Cuadrícula de 5 mm', 'Ctrl+Mayús+G', null, () => U.grid], ['oiman', 'Ajustar a la cuadrícula', 'Ctrl+Q', null, () => U.iman], ['opanel', 'Panel de la derecha', 'F4', null, () => U.panel], 0, ['cesq', 'Carbonos: solo líneas', '', null, () => D.carbono === 'esq'], ['cterm', 'Carbonos: CH₃ en las puntas', '', null, () => D.carbono === 'term'], ['ctodo', 'Carbonos: todos escritos', '', null, () => D.carbono === 'todo'], ['ocirc', 'Benceno con círculo', '', null, () => D.circulo], 0, ['guardaresp', 'Guardar mi espacio de trabajo'], ['volveresp', 'Volver a mi espacio guardado', '', () => !localStorage.getItem('quimalia-espacio')], ['restablecer', 'Espacio de trabajo inicial']]],
+  ['Opciones', [['alumno', 'Versión del alumno (sin respuestas)', '', null, () => vista === 'alumno'], 0, ['oreglas', 'Reglas en milímetros', '', null, () => U.reglas], ['omargen', 'Guías de margen', '', null, () => U.margen], ['ogrid', 'Cuadrícula de 5 mm', 'Ctrl+Mayús+G', null, () => U.grid], ['oiman', 'Ajustar a la cuadrícula', 'Ctrl+Q', null, () => U.iman], ['opanel', 'Panel de la derecha', 'F4', null, () => U.panel], 0, ['cesq', 'Carbonos: solo líneas', '', null, () => D.carbono === 'esq'], ['cterm', 'Carbonos: CH₃ en las puntas', '', null, () => D.carbono === 'term'], ['ctodo', 'Carbonos: todos escritos', '', null, () => D.carbono === 'todo'], ['ocirc', 'Benceno con círculo', '', null, () => D.circulo], 0, ['botonesat', 'Botones de la barra de átomos…'], ['guardaresp', 'Guardar mi espacio de trabajo'], ['volveresp', 'Volver a mi espacio guardado', '', () => !localStorage.getItem('quimalia-espacio')], ['restablecer', 'Espacio de trabajo inicial']]],
   ['Complementos', [['pubchem', 'Buscar en PubChem (internet)', '', sinAt], ['propiedades', 'Calcular LogP y propiedades…', '', sinAt], ['rs', 'Mostrar R/S y E/Z', '', null, () => D.rs], 0, ['ketcher', 'Abrir Ketcher']]],
   ['Ayuda', [['guia', 'Primeros pasos'], ['atajos', 'Atajos del teclado'], 0, ['acerca', 'Acerca de Quimalia']]]
 ];
@@ -1258,10 +1297,10 @@ function estereo(p) {
   } catch { } return r;
 }
 function propiedades() {
-  const p = P(), at = [...componente(p, atomosSel())], f = formulaDe(p, at); if (!f) return mensaje('No se puede calcular', 'La estructura tiene grupos R, X o Ar.');
+  const p = P(), at = [...componente(p, atomosSel())], f = formulaDe(p, at); if (!f) return mensaje('No se puede calcular', 'La estructura tiene R, X, Ar, A, Q, listas o etiquetas propias.');
   const { mol } = aOCL(p, at), nom = nombreDe(mol), smi = mol.toIsomericSmiles(), mf = mol.getMolecularFormula(), n = v => v.toFixed(2).replace('.', ','), cuenta = {}, e = estereo(p); let logP = null, pr = null; try { pr = new OCL.MoleculeProperties(mol); logP = pr.logP; } catch { }
   for (const [, el, c] of f.txt.replace(/\^\{.*$/, '').matchAll(/([A-Z][a-z]?)(\d*)/g)) cuenta[el] = +(c || 1);
-  const q = Object.entries(e.a).filter(([i]) => at.includes(i)).map(([i, v]) => (p.a[i].n ? p.a[i].n : '') + v), fila = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`;
+  const q = Object.entries(e.a).filter(([i]) => at.includes(i)).map(([i, v]) => numTxt(p.a[i]) + v), fila = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`;
   dialogo(`<h2>Propiedades de la estructura</h2><dl>${nom ? fila('Nombre', esc(nom)) : ''}${fila('Fórmula molecular', tramos(f.txt, true).map(t => t.m ? `<su${t.m > 0 ? 'p' : 'b'}>${esc(t.s)}</su${t.m > 0 ? 'p' : 'b'}>` : esc(t.s)).join(''))}${fila('Masa molar', kg(f.masa) + ' g/mol')}${fila('Masa monoisotópica', mf.absoluteWeight.toFixed(4).replace('.', ',') + ' u')}${fila('Composición', Object.entries(cuenta).map(([el, c]) => `${el} ${n(peso(el) * c / f.masa * 100)} %`).join('<br>'))}${q.length ? fila('Centros quirales', q.join(', ')) : ''}${pr ? fila('Donadores de puente de H', pr.donorCount) + fila('Aceptores de puente de H', pr.acceptorCount) + fila('LogP estimado', n(logP)) : ''}${fila('SMILES', esc(smi))}</dl><p class="nota">El LogP es una estimación por cálculo, no un dato medido.</p><div class="pie"><button id="pp1">Copiar datos</button><button id="pp0" class="pri">Cerrar</button></div>`);
   $('#pp0').onclick = () => dlg.close(); $('#pp1').onclick = async () => { const t = [...dlg.querySelectorAll('dt')].map(d => d.textContent + ': ' + d.nextElementSibling.innerText.replace(/\n/g, '; ')).join('\n'); try { await navigator.clipboard.writeText(t); $('#pp1').textContent = 'Copiado'; } catch { $('#pp1').textContent = 'No se pudo copiar'; } };
 }
@@ -1298,13 +1337,13 @@ const cmdEspacio = {
   hren() { dialogo(`<h2>Nombre de la hoja</h2><input id="hn" maxlength="30" aria-label="Nombre de la hoja" value="${esc(P().n || 'Hoja ' + (pag + 1))}"><div class="pie"><button id="hn0">Cancelar</button><button id="hn1" class="pri">Aceptar</button></div>`); const e = $('#hn'), ok = () => { const v = e.value.trim(); if (v && v !== 'Hoja ' + (pag + 1)) P().n = v; else delete P().n; dlg.close(); hecho(); }; e.select(); $('#hn0').onclick = () => dlg.close(); $('#hn1').onclick = ok; e.onkeydown = q => { if (q.key === 'Enter') ok(); }; },
   hizq() { if (!pag) return; const [x] = D.pags.splice(pag, 1); D.pags.splice(--pag, 0, x); hecho(); }, hder() { if (pag >= D.pags.length - 1) return; const [x] = D.pags.splice(pag, 1); D.pags.splice(++pag, 0, x); hecho(); }, hant() { irHoja(pag - 1); }, hsig() { irHoja(pag + 1); },
   vhoja() { zoom = Math.max(.2, Math.min(($('#stage').clientHeight - 24) / H(), ($('#stage').clientWidth - 24) / W())); todo(); }, vancho() { ajustar(); todo(); },
-  propiedades, agrandar() { escalar(1.15); }, reducir() { escalar(1 / 1.15); }, numerar() { usar({ t: 'num' }); todo(); }, sinnum() { for (const i of componente(P(), atomosSel())) delete P().a[i].n; hecho(); }, aminos() { tablaRadicales('Ala'); }, rs() { D.rs = !D.rs; hecho(); if (D.rs) avisar('Se muestran R/S y E/Z. En la versión Alumno no aparecen'); },
+  propiedades, agrandar() { escalar(1.15); }, reducir() { escalar(1 / 1.15); }, numerar() { pideNumeros(); }, botonesat() { botonesAt(); }, tabla() { tablaPeriodica(); }, sinnum() { for (const i of componente(P(), atomosSel())) for (const k of ['n', 'np', 'ns', 'nf', 'nt']) delete P().a[i][k]; hecho(); }, aminos() { tablaRadicales('Ala'); }, rs() { D.rs = !D.rs; hecho(); if (D.rs) avisar('Se muestran R/S y E/Z. En la versión Alumno no aparecen'); },
   alizq() { const u = unidades(), m = Math.min(...u.map(q => q.c[0])); u.forEach(q => llevar(q, m - q.c[0], 0)); hecho(); }, almed() { const u = unidades(), y = u.map(q => (q.c[1] + q.c[3]) / 2), m = y.reduce((a, b) => a + b) / y.length; u.forEach((q, i) => llevar(q, 0, m - y[i])); hecho(); },
   aldist() { const u = unidades().sort((a, b) => a.c[0] - b.c[0]), an = u.reduce((s, q) => s + q.c[2] - q.c[0], 0), ini = u[0].c[0], fin = Math.max(...u.map(q => q.c[2])), g = (fin - ini - an) / (u.length - 1); let x = ini; for (const q of u) { llevar(q, x - q.c[0], 0); x += q.c[2] - q.c[0] + g; } hecho(); },
-  pubchem() { const r = aOCL(P(), [...componente(P(), atomosSel())]); if (r.comod) return mensaje('No se puede buscar', 'La estructura tiene grupos R, X o Ar.'); window.open('https://pubchem.ncbi.nlm.nih.gov/#query=' + encodeURIComponent(r.mol.toIsomericSmiles()), '_blank', 'noopener'); },
+  pubchem() { const r = aOCL(P(), [...componente(P(), atomosSel())]); if (r.comod) return mensaje('No se puede buscar', 'La estructura tiene R, X, Ar, A, Q, listas o etiquetas propias.'); window.open('https://pubchem.ncbi.nlm.nih.gov/#query=' + encodeURIComponent(r.mol.toIsomericSmiles()), '_blank', 'noopener'); },
   alumno() { vista = vista === 'alumno' ? 'profe' : 'alumno'; sel.clear(); todo(); }, ani7() { usar({ t: 'ring', n: 7 }); todo(); }, ani8() { usar({ t: 'ring', n: 8 }); todo(); }, tablagrupos() { cmd.grupos(); },
   grupos() { const g = ['Grupos', 'Anillos grandes'].map(n => TOOLS.findIndex(t => t[0] === n)); dialogo(`<h2>Más grupos y anillos</h2><p class="nota">Elige uno y haz clic en la hoja o sobre un átomo.</p><div class="radb" id="mg">${g.map(a => TOOLS[a][1].map((_, b) => boton(a, b)).join('')).join('')}</div><div class="pie"><button id="g0">Cancelar</button></div>`); $('#g0').onclick = () => dlg.close(); $('#mg').onclick = () => dlg.close(); },
-  vermol() { PL.ver ? cerrarPL() : abrirPL(); }, guardarplan() { guardarPlan(); }, agrupar() { const g = nid(); for (const k of sel) if (k[0] !== 'b') item(P(), k).g = g; hecho(); avisar('Agrupado: se mueve todo junto'); }, desagrupar() { for (const k of sel) if (k[0] !== 'b') delete item(P(), k).g; hecho(); avisar('Desagrupado'); }, guardaresp() { guardaEspacio(); }, volveresp() { const g = leeEspacio(); if (!g) return; Object.assign(U, g.u); vistaU(); ponPL(g.p); acomodarPL(); if (PL.ver) pintaPL(); ajustar(); todo(); avisar('Tu espacio de trabajo guardado'); }, restablecer() { Object.assign(U, { reglas: 1, margen: 1, grid: 0, iman: 0, panel: 0, dib: 0 }); vistaU(); PL.modo = 'flota'; tamPL(1); acomodarPL(); ajustar(); todo(); avisar('Espacio de trabajo como al inicio'); }, verejer() { conPanel('ejer'); }, radicales() { tablaRadicales(); }, periodica() { tablaPeriodica(); },
+  vermol() { PL.ver ? cerrarPL() : abrirPL(); }, guardarplan() { guardarPlan(); }, agrupar() { const g = nid(); for (const k of sel) if (k[0] !== 'b') item(P(), k).g = g; hecho(); avisar('Agrupado: se mueve todo junto'); }, desagrupar() { for (const k of sel) if (k[0] !== 'b') delete item(P(), k).g; hecho(); avisar('Desagrupado'); }, guardaresp() { guardaEspacio(); }, volveresp() { const g = leeEspacio(); if (!g) return; Object.assign(U, g.u); vistaU(); ponPL(g.p); AT.oc = []; AT.ex = []; leeAT(g.at); barraAt(); acomodarPL(); if (PL.ver) pintaPL(); ajustar(); todo(); avisar('Tu espacio de trabajo guardado'); }, restablecer() { Object.assign(U, { reglas: 1, margen: 1, grid: 0, iman: 0, panel: 0, dib: 0 }); vistaU(); AT.oc = []; AT.ex = []; barraAt(); PL.modo = 'flota'; tamPL(1); acomodarPL(); ajustar(); todo(); avisar('Espacio de trabajo como al inicio'); }, verejer() { conPanel('ejer'); }, radicales() { tablaRadicales(); }, periodica() { tablaPeriodica(); },
   oreglas() { cambiaU('reglas', 1); }, omargen() { cambiaU('margen'); }, ogrid() { cambiaU('grid'); }, oiman() { cambiaU('iman'); if (U.iman && !U.grid) cambiaU('grid'); }, opanel() { cambiaU('panel', 1); }, cesq() { D.carbono = 'esq'; hecho(); }, cterm() { D.carbono = 'term'; hecho(); }, ctodo() { D.carbono = 'todo'; hecho(); }, ocirc() { D.circulo = !D.circulo; hecho(); },
   guia() { dialogo('<h2>Primeros pasos</h2><ol style="padding-left:20px;display:grid;gap:8px"><li><b>Dibuja:</b> elige un enlace arriba o un anillo a la derecha y haz clic en la hoja.</li><li><b>Cambia un átomo:</b> elige N, O o Cl a la izquierda y haz clic sobre la punta de un enlace.</li><li><b>Mueve:</b> con la flecha de Seleccionar, haz clic en la molécula y arrástrala. Otro clic elige un solo átomo.</li><li><b>Arma la práctica:</b> en Plantillas abre «Generar ejercicios», elige el tipo y el tema; las respuestas salen en rojo.</li><li><b>Entrega:</b> en Opciones activa «Versión del alumno» para ocultar las respuestas, e imprime.</li></ol><div class="pie"><button class="pri" id="g0">Empezar</button></div>'); $('#g0').onclick = () => dlg.close(); },
   atajos() { dialogo(`<h2>Atajos del teclado</h2><div class="atajos">${[['Esc', 'Seleccionar'], ['C N O S P F H I B L', 'Cambian el átomo bajo el puntero (B: Br, L: Cl)'], ['1 2 3', 'Enlace simple, doble o triple bajo el puntero'], ['+ −', 'Carga del átomo bajo el puntero'], ['Flechas', 'Mueven lo seleccionado (con Mayús, más)'], ['Supr', 'Eliminar'], ['Ctrl+Z / Ctrl+Y', 'Deshacer / rehacer'], ['Ctrl+D', 'Duplicar'], ['Ctrl+rueda', 'Acercar o alejar'], ['F4', 'Mostrar u ocultar el panel'], ['F6 / F7 / F8', 'Radicales / tabla periódica / moléculas'], ['F9', 'Ordenar estructura'], ['Alt+P', 'Propiedades'], ['Re Pág / Av Pág', 'Cambiar de hoja']].map(([a, b]) => `<kbd>${a}</kbd><span>${b}</span>`).join('')}</div><div class="pie"><button class="pri" id="g0">Cerrar</button></div>`); $('#g0').onclick = () => dlg.close(); }
@@ -1416,7 +1455,7 @@ function tablaPeriodica(modo) {
   const modoV = () => { const pr = T.modo === 'prop'; $('#tpi').textContent = 'Guardar tabla como imagen'; dlg.classList.toggle('prop', pr); dlg.querySelectorAll('[data-tpo]').forEach(b => { b.classList.toggle('on', b.dataset.tpo === T.modo); b.setAttribute('aria-pressed', b.dataset.tpo === T.modo); }); dlg.querySelectorAll('[data-prop]').forEach(b => { b.classList.toggle('on', b.dataset.prop === T.prop); b.setAttribute('aria-pressed', b.dataset.prop === T.prop); }); $('#tpcl').hidden = pr; fijo = null; $('#tpfl').className = 'tpfl' + (PROP[T.prop][3][1] < 0 ? ' baja' : ''); $('#tpfl').innerHTML = pr ? `<span>${nota(T.prop, 1)}</span>` : ''; bs.forEach(b => { const s = b.querySelector('small'); if (s) s.textContent = pr ? valProp(EL[b.dataset.el]) ?? '' : ''; }); pinta(); marca(); };
   const pinta = () => { const [, cl, q] = ESQ[T.esq], t = sinT(bus.value.trim()); bs.forEach(b => { const e = EL[b.dataset.el]; b.style.background = e ? colEl(e) : '#fff'; b.classList.toggle('ap', t ? !halla(t).includes(b.dataset.el) : fijo != null && (!e || q(e) !== fijo)); }); $('#tpn').innerHTML = cl.map(([n, c], i) => `<button data-cl="${i}" aria-pressed="${fijo === i}"><i style="background:${c}"></i>${n}</button>`).join(''); if (T.modo === 'prop') $('#tpn').innerHTML = `<div class="tpfh${PROP[T.prop][3][0] < 0 ? ' izq' : ''}"><span>${nota(T.prop, 0)}</span></div><p class="tpes">Menor <i></i> Mayor<span>Casilla blanca: sin dato</span></p>`; };
   const halla = t => { if (/^\d+$/.test(t)) return SIM[t - 1] ? [SIM[t - 1]] : []; const ex = [...SIM, 'D', 'T'].filter(s => s.toLowerCase() === t), n = [...SIM, 'D', 'T'].filter(s => { const x = sinT(nomEl(s)); return x.startsWith(t) || (s === 'W' && 'tungsteno'.startsWith(t)); }); return [...new Set([...ex, ...n])]; };
-  const usarEl = () => { const el = T.el; dlg.close(); usar({ t: 'el', el }); todo(); };
+  const usarEl = () => { const el = T.el; dlg.close(); agregaEl(el); usar({ t: 'el', el }); todo(); };
   bs.forEach(b => { b.onclick = () => { T.el = b.dataset.el; marca(true); }; b.ondblclick = usarEl; b.onmouseenter = () => ver(b.dataset.el); });
   m.onmouseleave = () => ver(T.el);
   m.onkeydown = ev => { const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[ev.key]; if (ev.key === 'Enter' && ev.target.dataset.el) { ev.preventDefault(); T.el = ev.target.dataset.el; return usarEl(); } if (!d) return; ev.preventDefault(); const p = b => [parseInt(b.style.gridRowStart), parseInt(b.style.gridColumnStart)]; let [f, c] = p(bs.find(b => b.dataset.el === T.el)); for (let k = 0; k < 18; k++) { f += d[0]; c += d[1]; const b = bs.find(x => { const q = p(x); return q[0] === f && q[1] === c; }); if (b) { T.el = b.dataset.el; return marca(true); } } };
@@ -1472,7 +1511,7 @@ const PL = { modo: 'flota', ver: 0, x: null, y: null, w: 1180, h: 624, tema: 0, 
 const leeEspacio = () => { try { const g = JSON.parse(localStorage.getItem('quimalia-espacio')); return g?.u && g.p ? g : null; } catch { return null; } };
 function ponPL(g) { if (['flota', 'der', 'izq'].includes(g.modo)) PL.modo = g.modo; for (const k of ['x', 'y', 'w', 'h']) if (Number.isFinite(g[k]) || g[k] === null) PL[k] = g[k]; if (['no', 'si', 'resp'].includes(g.nom)) PL.nom = g.nom; PL.ver = g.ver && innerWidth > 860 ? 1 : 0; }
 { const g = leeEspacio(); if (g) ponPL(g.p); } // solo se recuerda lo que la persona guardó
-function guardaEspacio() { const { modo, ver, x, y, w, h, nom } = PL; try { localStorage.setItem('quimalia-espacio', JSON.stringify({ u: U, p: { modo, ver, x, y, w, h, nom } })); avisar('Espacio de trabajo guardado: así se abrirá la próxima vez'); } catch { avisar('No se pudo guardar el espacio de trabajo'); } }
+function guardaEspacio() { const { modo, ver, x, y, w, h, nom } = PL; try { localStorage.setItem('quimalia-espacio', JSON.stringify({ u: U, p: { modo, ver, x, y, w, h, nom }, at: AT })); avisar('Espacio de trabajo guardado: así se abrirá la próxima vez'); } catch { avisar('No se pudo guardar el espacio de trabajo'); } }
 const ANF = 320, plv = document.createElement('section'); let plItems = [];
 const tamPL = grande => { if (grande) { PL.w = 1180; PL.h = 624; PL.x = PL.y = null; } else { PL.w = 340; PL.h = 560; } };
 function acomodarPL() { // coloca la ventana según el modo; en el celular ocupa la pantalla
@@ -1545,6 +1584,89 @@ function montarPL() {
   addEventListener('resize', acomodarPL); acomodarPL(); if (PL.ver) pintaPL();
 }
 
+// ===== Barra de átomos: comodines, tipos de enlace, etiquetas, propiedades y numeración =====
+const ELBASE = ['C', 'H', 'N', 'O', 'F', 'Na', 'Si', 'P', 'S', 'Cl', 'K', 'Br'], ELMAS = ['I', 'B', 'Al', 'Mg', 'Ca', 'D'];
+const ATX = [['A', 'Átomo cualquiera'], ['Cq', 'Tipo de enlace'], ['T', 'Texto'], ['etq', 'Etiqueta del átomo'], ['q', 'Carga y radicales'], ['lp', 'Par de electrones'], ['prop', 'Propiedades del átomo'], ['num', 'Numerar átomos']];
+const AT = { oc: [], ex: [] }, FL = {}; // botones ocultos, elementos agregados y última opción usada de cada grupo
+const FLY = { A: 'Átomo cualquiera', Cq: 'Enlace cualquiera', q: 'Electrones y carga', etq: 'Etiquetas' };
+const leeAT = g => { if (!g) return; if (Array.isArray(g.ex)) AT.ex = g.ex.filter(e => SIM.includes(e) || ISO[e]).slice(0, 30); if (Array.isArray(g.oc)) AT.oc = g.oc.map(String).slice(0, 60); };
+const secN = n => TOOLS.findIndex(t => t[0] === n), elsBarra = () => [...ELBASE, ...ELMAS, ...AT.ex], ESCONDE = ['K', 'Na', 'Si', 'Br', 'F', 'P', 'Cl', 'S', 'H', 'O', 'N'];
+const etqs = () => { try { const g = JSON.parse(localStorage.getItem('quimalia-etiquetas') || '[]'); return Array.isArray(g) ? g.filter(x => typeof x === 'string').slice(0, 60) : []; } catch { return []; } };
+let elVis = [], elMas = [];
+function agregaEl(e) { if (elsBarra().includes(e) || !(SIM.includes(e) || ISO[e])) return; AT.ex.push(e); barraAt(); }
+function barraAt() {
+  const nav = $('#atomos'), cel = innerWidth <= 860, S = TOOLS[secN('Átomos')][1], ve = k => !AT.oc.includes(k); S.length = 0; for (const e of elsBarra()) S.push([{ t: 'el', el: e }, e, 'Átomo de ' + (nomEl(e) || e).toLowerCase()]);
+  const conv = (k, i = FL[k] || 0) => ve(k) ? `<span class="conv" data-fly="${k}">${boton(secN(FLY[k]), i)}<i></i></span>` : '';
+  elVis = ELBASE.filter(ve); const extras = [...ELMAS, ...AT.ex].filter(e => AT.oc.includes('+' + e)); elVis.push(...extras);
+  if (!cel) { const fijos = 2 + ATX.filter(x => ve(x[0])).length, caben = Math.max(4, Math.floor((nav.clientHeight - 46) / 21.500) - fijos + 1); for (const e of [...extras].reverse().concat(ESCONDE)) if (elVis.length > caben) elVis = elVis.filter(x => x !== e); }
+  elMas = elsBarra().filter(e => !elVis.includes(e));
+  const el = e => boton(secN('Átomos'), elsBarra().indexOf(e));
+  nav.innerHTML = secc('Tabla') + '<hr>' + conv('A') + conv('Cq') + elVis.map(el).join('') + `<button data-fly="mas" class="mas" title="Más átomos y botones" aria-label="Más átomos y botones">${svgM('<path d="m6 6 6 5 6-5M6 13l6 5 6-5"/>', 17)}</button><hr>` + (ve('T') ? boton(secN('Texto'), 0) : '') + conv('etq') + conv('q') + (ve('lp') ? boton(secN('Par libre'), 0) : '') + (ve('prop') ? boton(secN('Propiedades del átomo'), 0) : '') + (ve('num') ? acciones(['numerar']) : '');
+  nav.querySelectorAll('[title^="Átomo de"]').forEach(b => { b.classList.add('at'); if ('CHNO'.includes(b.textContent)) b.classList.add('prin'); }); marcaAt();
+}
+function marcaAt() { $('#atomos .mas')?.classList.toggle('on', tool.t === 'el' && elMas.includes(tool.el)); }
+function cierraFly() { const v = $('#volante'); if (v) v.hidden = true; }
+function abreFly(k, de) {
+  const v = $('#volante'), r = de.getBoundingClientRect(); v.className = k === 'mas' ? 'gmas' : 'g' + k; v.dataset.k = k;
+  v.innerHTML = k === 'mas' ? `<div class="gels">${elMas.map(e => boton(secN('Átomos'), elsBarra().indexOf(e))).join('')}</div><button class="txt" data-cmd="tabla">Buscar en la tabla periódica</button><button class="txt" data-cmd="botonesat">Elegir qué botones se ven</button>` : TOOLS[secN(FLY[k])][1].map(([, , t], i) => boton(secN(FLY[k]), i).replace('</button>', `<em>${esc(t.split(':')[0])}</em></button>`)).join('');
+  v.hidden = false; $$('#volante [data-t]').forEach(b => { const [i, j] = b.dataset.t.split(',').map(Number); b.classList.toggle('on', JSON.stringify(TOOLS[i][1][j][0]) === JSON.stringify(tool)); });
+  const w = v.offsetWidth, h = v.offsetHeight; if (innerWidth <= 860) { v.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left)) + 'px'; v.style.top = Math.max(6, r.top - h - 6) + 'px'; } else { v.style.left = r.right + 5 + 'px'; v.style.top = Math.max(6, Math.min(innerHeight - h - 6, r.top - 5)) + 'px'; }
+}
+function montarAt() {
+  const v = document.createElement('div'); v.id = 'volante'; v.hidden = true; document.body.append(v); try { leeAT(JSON.parse(localStorage.getItem('quimalia-espacio'))?.at); } catch { } barraAt();
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('#volante,[data-fly]')) cierraFly(); });
+  document.addEventListener('click', e => { // corre después del manejador general, que ya eligió la herramienta
+    const f = e.target.closest('#atomos [data-fly]'); if (f) { const k = f.dataset.fly, ab = !v.hidden && v.dataset.k === k; return ab ? cierraFly() : abreFly(k, f); }
+    if (!e.target.closest('#volante button')) return; const t = e.target.closest('[data-t]'); if (t && FLY[v.dataset.k]) { FL[v.dataset.k] = +t.dataset.t.split(',')[1]; barraAt(); } cierraFly(); todo();
+  });
+  addEventListener('resize', barraAt); addEventListener('keydown', e => { if (e.key === 'Escape') cierraFly(); });
+}
+function botonesAt() {
+  const f = (k, n, on) => `<label class="chk"><input type="checkbox" value="${esc(k)}"${on ? ' checked' : ''}>${n}</label>`, nm = e => `<b>${e}</b> ${esc(nomEl(e) || '')}`;
+  dialogo(`<h2>Botones de la barra de átomos</h2><h3>Átomos</h3><div class="ebot">${ELBASE.map(e => f(e, nm(e), !AT.oc.includes(e))).join('')}${[...ELMAS, ...AT.ex].map(e => f('+' + e, nm(e), AT.oc.includes('+' + e))).join('')}</div><h3>Herramientas</h3><div class="ebot">${ATX.map(([k, n]) => f(k, n, !AT.oc.includes(k))).join('')}</div><p class="nota">Lo que ocultes sigue en «Más átomos». Para que se quede así, usa Opciones, «Guardar mi espacio de trabajo».</p><div class="pie"><button id="bi">Como al inicio</button><button id="bn">Cancelar</button><button id="bs" class="pri">Aceptar</button></div>`, 'ancho2');
+  $('#bn').onclick = () => dlg.close(); $('#bi').onclick = () => { AT.oc = []; AT.ex = []; dlg.close(); barraAt(); todo(); }; $('#bs').onclick = () => { AT.oc = [...dlg.querySelectorAll('.ebot input')].filter(c => c.value[0] === '+' ? c.checked : !c.checked).map(c => c.value); dlg.close(); barraAt(); todo(); };
+}
+// --- acciones al hacer clic en la hoja ---
+const limpiaAt = a => { for (const k of ['ver', 'noH', 'h0', 'lis', 'no', 'et', 'ec', 'iso', 'val', 'rn', 'ri']) delete a[k]; return a; };
+function clicAt(A, p, k, i) { // devuelve true si ya terminó (abre un diálogo)
+  const at = k?.[0] === 'a' ? p.a[i] : null, m = A.modo;
+  if (m === 'enl') { if (k?.[0] !== 'b') return avisar('Haz clic en un enlace'), false; const b = p.b[i]; if (b.cq === tool.k) delete b.cq; else { b.cq = tool.k; b.st = ''; } return false; }
+  if (m === 'lis') { if (k?.[0] === 'b') return avisar('Haz clic en un átomo o en un espacio vacío'), false; setTimeout(pideLista, 0, i, A.x, A.y, tool.no); return true; }
+  if (m === 'etq') { if (k?.[0] === 'b') return avisar('Haz clic en un átomo o en un espacio vacío'), false; setTimeout(pideEtiqueta, 0, i, A.x, A.y); return true; }
+  if (m === 'rn') { if (k?.[0] === 'b') return avisar('Haz clic en un átomo o en un espacio vacío'), false; const n = Math.max(0, ...Object.values(p.a).map(a => a.rn || 0)) + 1, a = at || p.a[nuevoAtomo(p, A.x, A.y, 'R')]; limpiaAt(a).el = 'R'; for (const f of ['q', 'lp', 'rad']) delete a[f]; a.rn = n; return false; }
+  if (!at) return avisar('Haz clic sobre un átomo'), false;
+  if (m === 'h0') { if (grupo(at)) avisar('Solo sirve en átomos'); else if (at.h0) delete at.h0; else at.h0 = 1; return false; }
+  if (m === 'qr') { if (at.q === tool.d && at.rad === 1) { delete at.q; delete at.rad; delete at.ri; } else { at.q = tool.d; at.rad = 1; at.ri = 1; } return false; }
+  if (m === 'prop') { if (tool.v) { ponProps(at, tool.v); return false; } if (grupo(at)) return avisar('Este símbolo no tiene propiedades de átomo'), false; setTimeout(pideProps, 0, i); return true; }
+}
+function pideLista(i, x, y, no) {
+  const a = i ? P().a[i] : null; dialogo(`<h2>${no ? 'Átomo que NO es ninguno de estos' : 'Átomo que puede ser cualquiera de estos'}</h2><label class="campo"><span>Símbolos separados por comas</span><input id="li" value="${esc(a?.el === 'L' ? a.lis : '')}" placeholder="N, O, S" autocomplete="off"></label><p class="aviso" id="le" hidden></p><div class="pie"><button id="ln">Cancelar</button><button id="ls" class="pri">Aceptar</button></div>`);
+  const t = $('#li'); t.focus(); $('#ln').onclick = () => dlg.close(); const ok = () => { const s = t.value.split(/[\s,;]+/).filter(Boolean).map(z => z[0].toUpperCase() + z.slice(1).toLowerCase()), mal = s.filter(z => !SIM.includes(z) || z === 'H'); if (!s.length || mal.length) { $('#le').hidden = false; $('#le').textContent = s.length ? (mal.includes('H') ? 'El hidrógeno no se puede usar aquí.' : `${mal.join(', ')} no es un símbolo de elemento.`) : 'Escribe al menos un símbolo.'; return; } dlg.close(); const q = a || P().a[nuevoAtomo(P(), x, y, 'L')]; limpiaAt(q).el = 'L'; for (const f of ['q', 'lp', 'rad']) delete q[f]; q.lis = [...new Set(s)].join(','); if (no) q.no = 1; hecho(); }; $('#ls').onclick = ok; t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } };
+}
+function pideEtiqueta(i, x, y) {
+  const a = i ? P().a[i] : null, base = Object.keys(GRUPOS).filter(g => GRUPOS[g].smi), ini = a ? (a.el === 'Et' ? a.et : GRUPOS[a.el]?.smi ? a.el : '') : '';
+  dialogo(`<h2>Etiqueta del átomo</h2><input id="ei" value="${esc(ini)}" placeholder="Ejemplo: OTs, (CH2)3Ph" aria-label="Etiqueta" autocomplete="off" maxlength="40"><div class="esim">${['α', 'β', 'γ', 'Δ', '′', '·', '^{+}', '^{-}'].map(c => `<button type="button" data-ins="${c}">${c.replace(/[\^{}]/g, '').replace('-', '−')}</button>`).join('')}</div><div id="ep" class="plvis"></div><div id="el" role="listbox" aria-label="Etiquetas conocidas"></div><label class="chk"><input type="checkbox" id="ef"${a?.el === 'Et' && !a.ec ? '' : ' checked'}>Escribir los números como subíndices</label><p class="nota">Las de la lista cuentan en la fórmula y la masa. Las que inventes solo se escriben.</p><div class="pie"><button id="eg">Guardar en la lista</button><button id="en">Cancelar</button><button id="es" class="pri">Poner</button></div>`, 'etq');
+  const t = $('#ei'), pinta = () => { const q = t.value.trim().toLowerCase(), mias = etqs(); $('#el').innerHTML = [...mias.map(s => [s, 1]), ...base.map(s => [s, 0])].filter(([s]) => !q || s.toLowerCase().includes(q)).map(([s, m]) => `<button type="button" data-e="${esc(s)}"${m ? ' class="mia"' : ''}>${tramos(s, true).map(u => u.m ? `<su${u.m > 0 ? 'p' : 'b'}>${esc(u.s)}</su${u.m > 0 ? 'p' : 'b'}>` : esc(u.s)).join('')}</button>`).join('') || '<span class="nota">No está en la lista; igual la puedes poner.</span>'; const tr = tramos(t.value.trim() || ' ', $('#ef').checked), w = anchoT(tr, 20) + 20; $('#ep').innerHTML = `<svg viewBox="0 0 ${Math.max(60, w)} 34">${svgT(tr, Math.max(60, w) / 2, 23, 20, { anchor: 'middle' })}</svg>`; $('#eg').disabled = !t.value.trim() || mias.includes(t.value.trim()) || base.includes(t.value.trim()); };
+  const ok = () => { const s = t.value.trim(); if (!s) return; dlg.close(); const q = a || P().a[nuevoAtomo(P(), x, y, 'Et')]; limpiaAt(q); for (const f of ['q', 'lp', 'rad']) delete q[f]; if (base.includes(s) && $('#ef').checked) q.el = s; else { q.el = 'Et'; q.et = s; if ($('#ef').checked) q.ec = 1; } hecho(); };
+  t.oninput = pinta; $('#ef').onchange = pinta; $('#en').onclick = () => dlg.close(); $('#es').onclick = ok; t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } };
+  $('#el').onclick = e => { const b = e.target.closest('[data-e]'); if (b) { t.value = b.dataset.e; pinta(); t.focus(); } }; $('#el').ondblclick = e => { if (e.target.closest('[data-e]')) ok(); }; dlg.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { t.setRangeText(b.dataset.ins, t.selectionStart, t.selectionEnd, 'end'); t.focus(); pinta(); });
+  $('#eg').onclick = () => { try { localStorage.setItem('quimalia-etiquetas', JSON.stringify([t.value.trim(), ...etqs()].slice(0, 60))); } catch { } pinta(); }; pinta(); t.focus(); t.select();
+}
+function ponProps(a, v) {
+  if (grupo(a)) return avisar('Este símbolo no tiene propiedades de átomo'); const s = (k, x) => { if (x === undefined || x === null || x === '') delete a[k]; else a[k] = x; };
+  s('val', v.val); s('q', v.q || undefined); if (v.iso === undefined || !v.el || v.el === a.el) s('iso', ISO[a.el] ? undefined : v.iso); s('nt', v.nt); if (v.nt === undefined) for (const k of ['n', 'np', 'ns', 'nf']) delete a[k];
+}
+function pideProps(i) {
+  const a = P().a[i], e = EL[a.el], op = (l, x) => l.map(([k, n]) => `<option value="${k}"${String(x ?? '') === String(k) ? ' selected' : ''}>${n}</option>`).join(''), isos = e ? [...new Set([...e.iso.map(q => q[0]), ...({ H: [2, 3], C: [11, 14], N: [13], O: [15], F: [18], P: [32], S: [35], I: [131], Co: [60], U: [235, 238] }[a.el] || []), ...(a.iso ? [a.iso] : [])])].sort((x, y) => x - y) : [];
+  dialogo(`<h2>Propiedades del átomo: ${esc((nomEl(a.el) || a.el).toLowerCase())}</h2><div class="dos"><label class="campo"><span>Valencia</span><select id="pv1">${op([['', 'Automática'], ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(n => [n, n])], a.val)}</select></label><label class="campo"><span>Carga</span><select id="pq">${op([4, 3, 2, 1, 0, -1, -2, -3, -4].map(n => [n || '', n ? (n > 0 ? '+' : '−') + Math.abs(n) : 'Sin carga']), a.q)}</select></label><label class="campo"><span>Isótopo</span><select id="pi"${ISO[a.el] ? ' disabled' : ''}>${op([['', 'Natural'], ...isos.map(n => [n, `${a.el}-${n}`])], a.iso)}</select></label><label class="campo"><span>Número o marca</span><input id="pm" maxlength="8" value="${esc(numTxt(a))}" placeholder="1, C2, α"></label></div><label class="chk"><input type="checkbox" id="pr">Aplicar lo mismo a otros átomos con un clic</label><div class="pie"><button id="pn0">Cancelar</button><button id="pn1" class="pri">Aceptar</button></div>`);
+  $('#pn0').onclick = () => dlg.close(); $('#pn1').onclick = () => { const v = q => $(q).value, n = q => v(q) === '' ? undefined : +v(q), m = v('#pm').trim(), r = { val: n('#pv1'), q: n('#pq'), iso: n('#pi'), nt: m || undefined, el: a.el }, rep = $('#pr').checked; dlg.close(); if (m === numTxt(a) && !a.nt) { const g = { n: a.n, np: a.np, ns: a.ns, nf: a.nf }; ponProps(a, { ...r, nt: undefined }); for (const k in g) if (g[k] !== undefined) a[k] = g[k]; } else ponProps(a, r); if (rep) { usar({ t: 'prop', v: r }); avisar('Haz clic en los átomos que quieras cambiar igual'); } hecho(); };
+}
+function pideNumeros() {
+  dialogo(`<h2>Numerar átomos</h2><div class="tres"><label class="campo"><span>Texto antes</span><input id="na" maxlength="4" value="${esc(NUM.np)}" placeholder="C"></label><label class="campo"><span>Número</span><select id="nf">${FNUM.map((f, i) => `<option value="${i}"${i === NUM.nf ? ' selected' : ''}>${[1, 2, 3].map(f).join(', ')}…</option>`).join('')}</select></label><label class="campo"><span>Texto después</span><input id="nd" maxlength="4" value="${esc(NUM.ns)}" placeholder="′"></label></div><label class="campo"><span>Empezar en</span><input id="ne" type="number" min="1" max="999" value="${NUM.ini}"></label><p class="nota" id="nv"></p><div class="pie"><button id="nn">Cancelar</button><button id="ny" class="pri">Aceptar</button></div>`);
+  const lee = () => ({ np: $('#na').value.trim(), ns: $('#nd').value.trim(), nf: +$('#nf').value, ini: Math.max(1, Math.min(999, Math.round(+$('#ne').value) || 1)) }), pinta = () => { const v = lee(); $('#nv').textContent = 'Quedará así: ' + [0, 1, 2].map(k => v.np + FNUM[v.nf](v.ini + k) + v.ns).join(', ') + '. Haz clic en los átomos en orden; otro clic quita el número.'; };
+  dlg.oninput = pinta; pinta(); const ok = () => { Object.assign(NUM, lee()); dlg.oninput = null; dlg.close(); usar({ t: 'num' }); todo(); }; $('#nn').onclick = () => { dlg.oninput = null; dlg.close(); }; $('#ny').onclick = ok; dlg.querySelectorAll('input').forEach(t => t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }); $('#ny').focus();
+}
+
 const kg = m => (Math.round(m * 100 + 1e-6) / 100).toFixed(2).replace('.', ',');
 // ===== Diálogos =====
 const dlg = $('#dlg');
@@ -1578,7 +1700,12 @@ const TOOLS = [
   ['Benzoílo', [[{ t: 'rad2', smi: RADL.find(r => r.txt === 'COPh').smi, nom: 'benzoílo' }, 'COPh', 'Radical benzoílo']]],
   ['Nitro', [[{ t: 'el', el: 'NO2' }, 'NO<sub>2</sub>', 'Grupo NO2']]],
   ['Grupos', [[{ t: 'el', el: 'C', ver: 1 }, 'CH<sub>3</sub>', 'Carbono con sus hidrógenos escritos'], ...['OCH3', 'CONH2', 'CN', 'SO3H', 'C2H5', 'C6H5', 'R', 'X'].map(e => [{ t: 'el', el: e }, e.replace(/\d/g, '<sub>$&</sub>'), 'Grupo ' + e])]],
-  ['Electrones y carga', [[{ t: 'q', d: 1 }, svgI('qm'), 'Carga positiva'], [{ t: 'q', d: -1 }, svgI('qn'), 'Carga negativa'], [{ t: 'lp' }, svgI('lp'), 'Par de electrones libres'], [{ t: 'rad' }, svgI('rad'), 'Electrón desapareado (radical)']]],
+  ['Electrones y carga', [[{ t: 'q', d: 1 }, svgI('qm'), 'Carga positiva'], [{ t: 'q', d: -1 }, svgI('qn'), 'Carga negativa'], [{ t: 'rad' }, svgI('rad'), 'Electrón desapareado (radical)'], [{ t: 'qr', d: 1 }, svgI('qmr'), 'Ion radical positivo'], [{ t: 'qr', d: -1 }, svgI('qnr'), 'Ion radical negativo']]],
+  ['Par libre', [[{ t: 'lp' }, svgI('lp'), 'Par de electrones libres']]],
+  ['Átomo cualquiera', [[{ t: 'el', el: 'A' }, 'A', 'Cualquier átomo'], [{ t: 'el', el: 'Q' }, 'Q', 'Cualquier átomo menos C e H'], [{ t: 'h0' }, 'H0', 'Átomo sin hidrógenos'], [{ t: 'lis' }, 'L', 'Uno de una lista'], [{ t: 'lis', no: 1 }, 'NL', 'Ninguno de una lista']]],
+  ['Enlace cualquiera', [[{ t: 'enl', k: 'any' }, 'Cq', 'Cualquier enlace'], [{ t: 'enl', k: 'ar' }, 'Ar', 'Enlace aromático'], [{ t: 'enl', k: 'sd' }, 'S/D', 'Enlace simple o doble'], [{ t: 'enl', k: 'rn' }, 'An', 'Enlace de anillo'], [{ t: 'enl', k: 'ch' }, 'Cd', 'Enlace de cadena']]],
+  ['Etiquetas', [[{ t: 'etq' }, svgI('etq'), 'Etiqueta del átomo'], [{ t: 'rn' }, 'R¹', 'Radical numerado']]],
+  ['Propiedades del átomo', [[{ t: 'prop' }, svgI('propat'), 'Propiedades del átomo']]],
   ['Reacciones', [[{ t: 'arrow', k: 'fwd' }, svgI('fwd'), 'Flecha de reacción'], [{ t: 'arrow', k: 'eq' }, svgI('eq'), 'Equilibrio'], [{ t: 'arrow', k: 'res' }, svgI('res'), 'Resonancia'], [{ t: 'arrow', k: 'retro' }, svgI('retro'), 'Retrosíntesis'], [{ t: 'curve' }, svgI('c2'), 'Movimiento de un par de electrones'], [{ t: 'curve', k: 'half' }, svgI('c1'), 'Movimiento de un electrón'], ['mas', svgI('mas'), 'Signo más']]],
   ['Texto', [[{ t: 'text' }, '<b class="tt">T</b>', 'Texto o fórmula'], [{ t: 'text', num: 1 }, '1.', 'Enunciado numerado']]],
   ['Hoja', [[{ t: 'line' }, svgI('linea'), 'Línea para responder'], [{ t: 'rect' }, svgI('rect'), 'Recuadro para responder'], [{ t: 'rect', k: 'oval' }, svgI('oval'), 'Óvalo para resaltar']]]
@@ -1586,13 +1713,11 @@ const TOOLS = [
 const boton = (a, b) => { const [, i, t] = TOOLS[a][1][b]; return `<button data-t="${a},${b}" title="${esc(t)}" aria-label="${esc(t)}">${i.startsWith('<svg') ? i : `<span>${i}</span>`}</button>`; };
 const secc = n => { const a = TOOLS.findIndex(t => t[0] === n); return TOOLS[a][1].map((_, b) => boton(a, b)).join(''); };
 $('#barra2').innerHTML = secc('Editar') + '<i></i><span class="me">' + secc('Enlaces') + '</span><span class="md">' + secc('Hoja') + '</span><i></i>' + secc('Reacciones') + '<i></i><span class="me">' + acciones(['ordenar', 'hs', 0, 'girai', 'girad', 'voltx', 'volty', 0, 'agrandar', 'reducir', 0, 'aminos']) + '</span><span class="md">' + acciones(['agrandar', 'reducir', 0, 'alizq', 'almed', 'aldist', 0, 'encabezado', 'enunciado']) + '</span>';
-$('#atomos').innerHTML = secc('Tabla') + '<hr>' + secc('Átomos') + '<hr>' + boton(TOOLS.findIndex(t => t[0] === 'Texto'), 0) + secc('Electrones y carga') + acciones(['numerar']);
 $('#grupos').innerHTML = acciones(['vermol', 0, 'radicales']).replace('<i></i>', '<hr>') + ['Aldehído', 'Anillos', 'Radicales', 'Ácido', 'Benzoílo', 'Nitro'].map(secc).join('') + '<hr>' + acciones(['tablagrupos']);
-$('#atomos').querySelectorAll('[title^="Átomo"]').forEach(b => b.classList.add('at')); $('#atomos').querySelectorAll('.at').forEach(b => { if ('CHNO'.includes(b.textContent)) b.classList.add('prin'); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const [i, j] = b.dataset.t.split(',').map(Number), t = TOOLS[i][1][j][0]; if (t === 'tabla') tablaPeriodica(); else if (t === 'mas') { const c = unir(claves(P()).filter(k => sel.has(k)).map(k => caja(P(), k, 9))), n = nid(); P().o[n] = { t: 'text', s: '+', size: 22, x: c ? Math.min(c[2] + 20, W() - 60) : W() / 2, y: c ? (c[1] + c[3]) / 2 - 15 : 120 }; usar({ t: 'sel' }); sel = new Set(['o' + n]); hecho(); } else { usar(t); todo(); } });
-montarEspacio();
+montarEspacio(); montarAt();
 function usar(t) { tool = t; if (t.t !== 'sel') sel.clear(); hov = null; }
-function ayuda() { let d = ''; for (const [, l] of TOOLS) for (const [t, , n] of l) if (JSON.stringify(t) === JSON.stringify(tool)) d = n; if (tool.t === 'el' && !d) d = 'Átomo de ' + (nomEl(tool.el) || tool.el) + ': haz clic en la hoja'; if (tool.t === 'num') d = 'Haz clic en los átomos en orden: 1, 2, 3… Otro clic quita el número.'; if (tool.t === 'rad2') d = `Radical ${tool.nom}: haz clic en un átomo para unirlo`; $('#estado').classList.remove('toast'); const at = atomosSel(), f = at.length ? formulaDe(P(), at) : null; $('#estado').textContent = f ? `${at.length} átomos · ${f.txt.replace(/[\^{}]/g, '')} · ${kg(f.masa)} g/mol` : tool.t === 'sel' ? 'Clic: toda la molécula. Segundo clic: un solo átomo o enlace. Doble clic: editar texto.' : d; totalHoja(at.length); }
+function ayuda() { let d = ''; for (const [, l] of TOOLS) for (const [t, , n] of l) if (JSON.stringify(t) === JSON.stringify(tool)) d = n; if (tool.t === 'prop') d = 'Haz clic en un átomo para cambiar su valencia, carga, isótopo o número'; if (tool.t === 'el' && !d) d = 'Átomo de ' + (nomEl(tool.el) || tool.el) + ': haz clic en la hoja'; if (tool.t === 'num') d = 'Haz clic en los átomos en orden: 1, 2, 3… Otro clic quita el número.'; if (tool.t === 'rad2') d = `Radical ${tool.nom}: haz clic en un átomo para unirlo`; $('#estado').classList.remove('toast'); const at = atomosSel(), f = at.length ? formulaDe(P(), at) : null; $('#estado').textContent = f ? `${at.length} ${at.length > 1 ? 'átomos' : 'átomo'} · ${f.txt.replace(/[\^{}]/g, '')} · ${kg(f.masa)} g/mol` : tool.t === 'sel' ? 'Clic: toda la molécula. Segundo clic: un solo átomo o enlace. Doble clic: editar texto.' : d; totalHoja(at.length); }
 
 // ===== Panel =====
 function panelSel() {
@@ -1608,7 +1733,7 @@ function panelSel() {
       const g = grafo(p), mal = at.filter(i => valencia(p.a[i], suma(g, i)).mal);
       h += `<h3>${at.length === 1 && !ent ? 'Átomo' : ent ? (comps.length > 1 ? comps.length + ' moléculas' : 'Molécula') : 'Fragmento'}</h3>`;
       if (mal.length) h += `<p class="aviso">Revisa los átomos marcados con un círculo punteado: ${[...new Set(mal.map(i => p.a[i].el))].join(', ')} tiene más enlaces de los que permite su carga.</p>`;
-      h += f ? `<dl>${nom ? `<dt>Nombre</dt><dd id="nom">${esc(nom)}</dd>` : ''}<dt>Fórmula</dt><dd id="fml">${tramos(f.txt, true).map(t => t.m ? `<su${t.m > 0 ? 'p' : 'b'}>${esc(t.s)}</su${t.m > 0 ? 'p' : 'b'}>` : esc(t.s)).join('')}</dd><dt>Masa molar</dt><dd id="msa">${kg(f.masa)} g/mol</dd>${smi ? `<dt>SMILES</dt><dd id="smi">${esc(smi)}</dd>` : ''}</dl>` : `<p class="nota">Con R, X o Ar no se puede calcular la fórmula.</p>`;
+      h += f ? `<dl>${nom ? `<dt>Nombre</dt><dd id="nom">${esc(nom)}</dd>` : ''}<dt>Fórmula</dt><dd id="fml">${tramos(f.txt, true).map(t => t.m ? `<su${t.m > 0 ? 'p' : 'b'}>${esc(t.s)}</su${t.m > 0 ? 'p' : 'b'}>` : esc(t.s)).join('')}</dd><dt>Masa molar</dt><dd id="msa">${kg(f.masa)} g/mol</dd>${smi ? `<dt>SMILES</dt><dd id="smi">${esc(smi)}</dd>` : ''}</dl>` : `<p class="nota">Con R, X, A, Q, listas o etiquetas propias no se puede calcular la fórmula.</p>`;
       if (ent && f && !nom && comps.length === 1) h += `<p class="nota">Su nombre no está en el banco de moléculas; escríbelo con la herramienta Texto.</p>`;
       if (at.length === 1) { const a = p.a[at[0]]; h += `<label class="chk"><input type="checkbox" id="pn"${a.noH ? ' checked' : ''}>Sin hidrógenos automáticos</label>${a.el === 'C' ? `<label class="chk"><input type="checkbox" id="pv"${a.ver ? ' checked' : ''}>Escribir el carbono</label>` : ''}`; }
       if (at.length > 1) h += `<button class="kbtn" data-cmd="ketsel">Editar en Ketcher</button><button class="ancho" data-cmd="propiedades" style="margin-bottom:8px">Más propiedades</button><div class="dos"><button data-cmd="ordenar" title="Corrige ángulos y distancias">Ordenar dibujo</button><button data-cmd="hs">${at.some(i => p.a[i].el === 'H') ? 'Quitar los H' : 'Mostrar los H'}</button><button data-cmd="voltx">Voltear ↔</button><button data-cmd="volty">Voltear ↕</button><button data-cmd="girai">Girar 30° izq.</button><button data-cmd="girad">Girar 30° der.</button></div>`;
@@ -1658,7 +1783,7 @@ const cmd = {
   nuevo() { const f = () => { archivo = null; cargar(nuevoDoc()); usar({ t: 'bond', o: 1 }); todo(); }; if (D.pags.every(p => !claves(p).length)) return f(); dialogo('<h2>¿Empezar una hoja nueva?</h2><p>Lo que no hayas guardado en un archivo se quitará de la pantalla. Puedes recuperarlo con Deshacer.</p><div class="pie"><button id="n0">Cancelar</button><button id="n1" class="pri">Empezar</button></div>'); $('#n0').onclick = () => dlg.close(); $('#n1').onclick = () => { dlg.close(); f(); }; },
   abrir() { $('#file').value = ''; $('#file').click(); }, guardar, deshacer() { irA(hi - 1); }, rehacer() { irA(hi + 1); }, copiarimg: copiarImagen,
   async png() { bajar(await png(), nomArch('.png')); }, svg() { bajar(new Blob([svgFuera().svg], { type: 'image/svg+xml' }), nomArch('.svg')); },
-  mol() { const at = atomosSel(); if (!at.length) return mensaje('Selecciona una molécula', 'Con la herramienta Seleccionar, haz clic en la molécula que quieres exportar.'); const r = aOCL(P(), at); if (r.comod) return mensaje('No se puede exportar', 'Las moléculas con R, X o Ar no se pueden guardar como MOL.'); if (at.some(i => GRUPOS[P().a[i].el])) r.mol.inventCoordinates(); bajar(new Blob([r.mol.toMolfile()], { type: 'chemical/x-mdl-molfile' }), nomArch('.mol')); },
+  mol() { const at = atomosSel(); if (!at.length) return mensaje('Selecciona una molécula', 'Con la herramienta Seleccionar, haz clic en la molécula que quieres exportar.'); const r = aOCL(P(), at); if (r.comod) return mensaje('No se puede exportar', 'Las moléculas con R, X, A, Q, listas o etiquetas propias no se pueden guardar como MOL.'); if (at.some(i => GRUPOS[P().a[i].el])) r.mol.inventCoordinates(); bajar(new Blob([r.mol.toMolfile()], { type: 'chemical/x-mdl-molfile' }), nomArch('.mol')); },
   imprimir() { prepararImpresion(); window.print(); }, zmas() { zoom = Math.min(4, zoom * 1.2); todo(); }, zmenos() { zoom = Math.max(.3, zoom / 1.2); todo(); }, zfit() { ajustar(); todo(); },
   smiles() { const s = $('#ps').value.trim(); if (!s) return; try { const f = deSmiles(s); if (!f.at.length) throw 0; insertar(f); } catch { avisar('Ese código SMILES no es válido'); } },
   ordenar() { ordenar(P(), atomosSel()); hecho(); }, hs: mostrarH, voltx() { voltear(true); }, volty() { voltear(false); }, girai() { cmd.gira(-1); }, girad() { cmd.gira(1); }, gira(s) { const t = s * Math.PI / 6, c = Math.cos(t), n = Math.sin(t); transformar((x, y) => [x * c - y * n, x * n + y * c], s * 30); hecho(); },
@@ -1695,7 +1820,7 @@ window.addEventListener('message', e => {
 });
 Object.assign(cmd, cmdEspacio, {
   ketcher() { abrirKetcher('', null); }, ketno() { $('#ket').hidden = true; }, ketsi() { marco.contentWindow.postMessage({ dame: 1 }, '*'); },
-  ketsel() { const p = P(), at = [...componente(p, atomosSel())], r = aOCL(p, at); if (r.comod) return mensaje('No se puede abrir en Ketcher', 'Quita antes los grupos R, X o Ar.'); if (at.some(i => GRUPOS[p.a[i].el])) r.mol.inventCoordinates(); abrirKetcher(r.mol.toMolfile(), at); if (at.some(i => p.a[i].lp)) avisar('Los pares de electrones se vuelven a poner en la hoja'); },
+  ketsel() { const p = P(), at = [...componente(p, atomosSel())], r = aOCL(p, at); if (r.comod) return mensaje('No se puede abrir en Ketcher', 'Quita antes R, X, Ar, A, Q, las listas y las etiquetas propias.'); if (at.some(i => GRUPOS[p.a[i].el])) r.mol.inventCoordinates(); abrirKetcher(r.mol.toMolfile(), at); if (at.some(i => p.a[i].lp)) avisar('Los pares de electrones se vuelven a poner en la hoja'); },
   acerca() { dialogo(`<img src="${LOGO}" alt="Quimalia" style="width:min(340px,100%)"><p>Editor de estructuras químicas y hojas de ejercicios. Funciona sin internet y tus hojas se quedan en tu computadora.</p><p>Desarrollado por</p><img src="${$('.credito img').src}" alt="Nyxel Studio" style="height:64px"><p class="nota" style="margin-top:16px">Incluye software libre: Ketcher, de EPAM Systems (licencia Apache 2.0), OpenChemLib JS (licencia BSD de 3 cláusulas) y los datos de los elementos de mendeleev (licencia MIT). Letra Inter (licencia SIL OFL 1.1).</p><details class="nota"><summary>Ver licencias</summary><pre style="white-space:pre-wrap;max-height:240px;overflow:auto;font-size:11px">${esc(LICENCIAS)}</pre></details><div class="pie"><button class="pri" id="ac0">Cerrar</button></div>`); $('#ac0').onclick = () => dlg.close(); }
 });
 document.addEventListener('click', e => {
@@ -1727,10 +1852,10 @@ function todo() {
   pintar(); panelSel(); $$('[data-tab]').forEach(b => { const o = b.dataset.tab === tab; b.classList.toggle('on', o); b.setAttribute('aria-selected', o); $('#t-' + b.dataset.tab).hidden = !o; });
   $$('[data-t]').forEach(b => { const [i, j] = b.dataset.t.split(',').map(Number), o = JSON.stringify(TOOLS[i][1][j][0]) === JSON.stringify(tool); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
   $$('[data-vista]').forEach(b => { b.classList.toggle('on', b.dataset.vista === vista); b.setAttribute('aria-pressed', b.dataset.vista === vista); });
-  botones(); reglas(); acomodarPL();
+  botones(); reglas(); acomodarPL(); marcaAt();
   $('#paginas').innerHTML = `<button data-cmd="hant" title="Hoja anterior (Re Pág)" aria-label="Hoja anterior"${pag ? '' : ' disabled'}>◀</button><button data-cmd="hren" title="Cambiar nombre de la hoja">${P().n ? esc(P().n) + ' · ' : 'Hoja '}${pag + 1}/${D.pags.length}</button><button data-cmd="hsig" title="Hoja siguiente (Av Pág)" aria-label="Hoja siguiente"${pag < D.pags.length - 1 ? '' : ' disabled'}>▶</button><button data-cmd="hnueva" title="Agregar hoja" aria-label="Agregar hoja">+</button>`; $('#farch').textContent = archivo?.name || nomArch('.quim'); $('#fmod').textContent = (hist[hi] === sGuard ? 'Sin cambios' : 'Modificado') + (vista === 'alumno' ? ' · Versión del alumno' : ''); $$('[data-pest]').forEach(b => b.classList.toggle('on', b.dataset.pest === (U.panel && tab !== 'sel' ? tab : 'sel'))); ayuda();
 }
 try { const g = localStorage.getItem('quimitrazo'); if (g) D = sanear(JSON.parse(g)); } catch { }
 $('#titulo').value = D.titulo; montarPL(); ajustar(); sGuard = D.pags.some(p => claves(p).length) ? '' : JSON.stringify(D); hecho(); window.addEventListener('resize', () => { if (innerWidth < 860) ajustar(); todo(); });
-window.__ed = { FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U };
+window.__ed = { FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U };
 </script></body></html>
