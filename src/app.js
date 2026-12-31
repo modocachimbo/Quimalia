@@ -355,7 +355,7 @@ function sanear(j) { // reconstruye el archivo solo con campos conocidos
   }; d.pags = j.pags.map(hojaS); const inf = sanInf(j.inf, hojaS); if (inf) d.inf = inf;
   if (!d.pags.length) d.pags = nuevoDoc().pags; for (const q of d.pags) for (const z of [...Object.values(q.a), ...Object.values(q.o)]) mx = Math.max(mx, z.g || 0); d.sig = mx + 1; return d;
 }
-function cargar(d) { D = d; sGuard = JSON.stringify(D); pag = 0; sel.clear(); hov = null; $('#titulo').value = D.titulo; hecho(); }
+function cargar(d) { D = d; pend = null; verPend(); sGuard = JSON.stringify(D); pag = 0; sel.clear(); hov = null; $('#titulo').value = D.titulo; hecho(); }
 const nomArch = ext => (D.titulo.replace(/[\\/:*?"<>|]/g, '').trim() || 'hoja') + ext;
 function bajar(blob, nom) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 async function guardar() {
