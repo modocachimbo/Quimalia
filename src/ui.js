@@ -48,7 +48,6 @@ const TOOLS = [
   ['Enlace al frente', [[{ t: 'alf' }, svgI('alf'), 'Enlace al frente: clic en un enlace que se cruza con otro']]],
   ['Mapa', [[{ t: 'map' }, svgI('map'), 'Seguir átomos en la reacción: clic en el reactivo y luego en el producto']]],
   ['Posición por enlace', [[{ t: 'pos', k: 'h' }, svgI('posh'), 'Poner horizontal: clic en el enlace'], [{ t: 'pos', k: 'v' }, svgI('posv'), 'Poner vertical: clic en el enlace'], [{ t: 'pos', k: 'f' }, svgI('posf'), 'Voltear sobre un enlace: clic en el enlace']]],
-  ['Otros anillos', OTROSAN()],
   ['Agregados', []],
   ['Tijeras', [[{ t: 'tij' }, svgI('tij'), 'Cortar un enlace y ver la masa de cada parte']]],
   ['Texto', [[{ t: 'text' }, '<b class="tt">T</b>', 'Texto o fórmula'], [{ t: 'text', num: 1 }, '1.', 'Enunciado numerado']]],

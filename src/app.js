@@ -518,7 +518,7 @@ function arriba(e) {
   const A = arrastre; if (!A) return; arrastre = null; const p = P(), { x, y, k } = A, i = k?.slice(1);
   if (A.modo === 'caja') sel = new Set(conGrupo(sel));
   if (A.modo === 'mover') { if (!A.movido && A.yaSel && !e.shiftKey && (k[0] !== 'o' || item(p, k)?.g) && sel.size > 1) { sel = new Set([k]); } else if (A.movido && A.at.length) fusionar(p, A.at); }
-  else if (A.modo === 'el' && esGr() && !A.fin) { const t = ponerHerr(p, x, y, k); if (t) avisar(t); }
+  else if (A.modo === 'el' && esGr() && !A.fin) { const t = ponerHerr(p, x, y, k); if (t) avisar(t); else cuentaGr(); }
   else if (A.modo === 'bond' || A.modo === 'el') {
     const o = tool.o || 1, st = tool.st || '', nel = A.modo === 'el' ? tool.el : 'C', ex = A.modo === 'el' && tool.ver ? { ver: 1 } : {};
     if (A.fin) { const a = k ? i : nuevoAtomo(p, x, y, 'C'), b = A.fin.k || nace(p, a, A.fin.x, A.fin.y, nel, ex); unirAt(p, a, b, o, st); }
@@ -528,7 +528,7 @@ function arriba(e) {
     else { const a = nuevoAtomo(p, x - BL * .433, y + BL / 4); unirAt(p, a, nuevoAtomo(p, x + BL * .433, y - BL / 4), o, st); }
   } else if (A.modo === 'cont') clicCont(A, p, e);
   else if (A.modo === 'chain') { if (A.pts) { let a = k?.[0] === 'a' ? i : nuevoAtomo(p, x, y); for (const [n, [u, v]] of A.pts.entries()) { const j = Object.keys(p.a).find(q => q != a && dist(p.a[q].x, p.a[q].y, u, v) < 8) || nace(p, a, u, v, n === A.pts.length - 1 ? elAct : 'C'); unirAt(p, a, j); a = j; } } else avisar('Arrastra para dibujar la cadena; verás el número de carbonos'); }
-  else if (['ring', 'rad2', 'sis'].includes(A.modo)) { const t = ponerHerr(p, x, y, k); if (t) avisar(t); }
+  else if (['ring', 'rad2', 'sis'].includes(A.modo)) { const t = ponerHerr(p, x, y, k); if (t) avisar(t); else cuentaGr(); }
   else if (A.modo === 'num') { if (k?.[0] !== 'a') avisar('Haz clic en los átomos en el orden en que quieres numerarlos'); else { const a = p.a[i]; if (numTxt(a)) for (const f of ['n', 'np', 'ns', 'nf', 'nt']) delete a[f]; else { a.n = Math.max(NUM.ini - 1, ...[...componente(p, [i])].map(j => p.a[j]).filter(z => z.n && (z.np || '') === NUM.np && (z.ns || '') === NUM.ns && (z.nf || 0) === NUM.nf).map(z => z.n)) + 1; if (NUM.np) a.np = NUM.np; if (NUM.ns) a.ns = NUM.ns; if (NUM.nf) a.nf = NUM.nf; } } }
   else if (['enl', 'lis', 'etq', 'rn', 'h0', 'qr', 'prop'].includes(A.modo)) { if (clicAt(A, p, k, i)) return todo(); }
   else if (POST.includes(A.modo)) { if (clicEst(A, p, k, i)) return todo(); }
