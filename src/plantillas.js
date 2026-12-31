@@ -31,7 +31,7 @@ function abrirPL() { PL.ver = 1; acomodarPL(); if (PL.modo !== 'flota') ajustar(
 function cerrarPL() { PL.ver = 0; acomodarPL(); if (PL.modo !== 'flota') ajustar(); todo(); }
 function fijarPL(m) { PL.modo = m; if (m === 'flota' && PL.w > 620) tamPL(0); acomodarPL(); ajustar(); todo(); }
 const cajaFrag = q => unir(claves(q).map(k => caja(q, k, 9))) || [0, 0, 10, 10];
-function vistaFrag(q, alto = 0) { const c = cajaFrag(q), m = 14, w = c[2] - c[0] + 2 * m, h = c[3] - c[1] + 2 * m; return `<svg viewBox="${c[0] - m} ${c[1] - m} ${w} ${h}"${alto ? ` style="max-width:${Math.round(w * 1.3)}px;max-height:${Math.min(alto, Math.round(h * 1.3))}px"` : ''}>${dibujar(q, { ver: 'profe' })}</svg>`; }
+function vistaFrag(q, alto = 0) { const c = cajaFrag(q), m = 14, w = c[2] - c[0] + 2 * m, h = c[3] - c[1] + 2 * m; return `<svg viewBox="${c[0] - m} ${c[1] - m} ${w} ${h}"${alto ? ` style="max-width:${Math.round(w * 1.3)}px;max-height:${Math.min(alto, Math.round(h * 1.3))}px"` : ''}>${sinEst(() => dibujar(q, { ver: 'profe' }))}</svg>`; }
 const MUESTRA = ['#60a5fa', '#f472b6', '#facc15', '#4ade80'], fragDe = (t, i, mostrar) => t.k ? fragFig(t.k, mostrar ? (MUESTRA[i % 4]) : PL.liq, mostrar ? .45 : PL.nv) : t.frag();
 function pintaPL() {
   const q = norm($('#plq').value.trim()); plItems = q ? TEMAS.flatMap(t => t[2]().filter(x => norm(x.n).includes(q) || norm(t[0]).includes(q))) : TEMAS[PL.tema][2](); if (q) plItems = plItems.filter((x, i) => plItems.findIndex(y => y.n === x.n) === i).slice(0, 60);

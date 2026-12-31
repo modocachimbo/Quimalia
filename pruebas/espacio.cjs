@@ -5,7 +5,7 @@ const html = process.env.QUIMALIA || (fs.existsSync(path.join(__dirname, '../pro
   const br = await chromium.launch({ executablePath: '/usr/bin/google-chrome' }), errs = []; let mal = 0;
   const p = await br.newPage({ viewport: { width: 1366, height: 768 } }); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   const ok = (n, a, b = true) => { const s = JSON.stringify(a) === JSON.stringify(b); if (!s) mal++; console.log(s ? 'ok ' : 'MAL', n, s ? '' : JSON.stringify(a) + ' esperado ' + JSON.stringify(b)); };
-  await p.goto('file://' + html); await p.waitForFunction(() => window.__ed);
+  await p.goto('file://' + html); await p.waitForFunction(() => window.__ed); await p.click('#esx');
   const clic = async (x, y) => { const b = await p.locator('#hoja svg').boundingBox(), z = await p.evaluate(() => __ed.zoom ?? +(document.querySelector('#hoja svg').getBoundingClientRect().width / 793.7)); await p.mouse.click(b.x + x * z, b.y + y * z); };
   const menu = async (i, c) => { await p.click(`[data-m1="${i}"]`); await p.click(`#menus .pop [data-cmd=${c}]`); };
   const tool = t => p.click(`[data-t][title^="${t}"]`);

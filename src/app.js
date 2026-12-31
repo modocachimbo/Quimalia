@@ -1,5 +1,5 @@
 // ===== Datos y utilidades =====
-const M = OCL.Molecule, BL = 32, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const M = OCL.Molecule, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SIM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
 const ISO = { D: 2, T: 3 }, numAt = e => ISO[e] ? 1 : SIM.indexOf(e) + 1, esH = e => e === 'H' || !!ISO[e]; // deuterio y tritio
@@ -34,7 +34,19 @@ const grupo = a => a.el === 'L' ? { d: `${a.no ? 'no' : ''}[${a.lis || ''}]`, co
 const rom = n => { let s = ''; for (const [v, r] of [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { s += r; n -= v; } return s; }, letra = (n, L) => { let s = ''; for (; n > 0; n = Math.floor((n - 1) / L.length)) s = L[(n - 1) % L.length] + s; return s; }, ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const FNUM = [n => String(n), rom, n => rom(n).toLowerCase(), n => letra(n, ABC), n => letra(n, ABC.toLowerCase()), n => letra(n, 'αβγδεζηθικλμνξοπρστυφχψω')], NUM = { np: '', ns: '', nf: 0, ini: 1 };
 const numTxt = a => a.nt ?? (a.n ? (a.np || '') + (FNUM[a.nf || 0] || String)(a.n) + (a.ns || '') : ''), CQ = { any: 'Cq', ar: 'Ar', sd: 'S/D', rn: 'An', ch: 'Cd' };
-const nuevoDoc = () => ({ v: 1, titulo: 'Hoja sin título', carbono: 'esq', circulo: false, horizontal: false, sig: 1, pags: [{ a: {}, b: {}, o: {} }] });
+// Estilo de las moléculas: carbonos, benceno, letra, tamaño, grosor, largo del enlace (en px) y color por elemento
+const LETRAS = [['Arial', 'Arial, Helvetica, sans-serif'], ['Calibri', 'Calibri, Carlito, sans-serif'], ['Cambria', 'Cambria, Caladea, serif'], ['Times New Roman', "'Times New Roman', Times, serif"], ['Verdana', 'Verdana, sans-serif'], ['Georgia', 'Georgia, serif']];
+const EST0 = { ca: 'esq', ci: 0, f: 0, b: 0, t: 14, w: 1.5, l: 32, co: 0 }, CEL = { O: '#d61f1f', N: '#2447d8', S: '#a86b00', P: '#c2570c', F: '#12853b', Cl: '#12853b', Br: '#8c3b12', I: '#7020a0' };
+const entre = (v, a, b, d) => (v = Number(v), Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d), sanEst = e => ({ ca: ['esq', 'term', 'todo'].includes(e?.ca) ? e.ca : 'esq', ci: e?.ci ? 1 : 0, f: Math.round(entre(e?.f, 0, LETRAS.length - 1, 0)), b: e?.b ? 1 : 0, t: entre(e?.t, 10, 30, 14), w: entre(e?.w, .6, 4, 1.5), l: entre(e?.l, 24, 54, 32), co: e?.co ? 1 : 0 });
+const prefEst = () => { try { const e = JSON.parse(localStorage.getItem('quimalia-estilo')); return e?.t ? sanEst(e) : null; } catch { return null; } };
+const estDoc = e => { const { ca, ci, ...r } = e; return Object.keys(r).every(k => r[k] === EST0[k]) ? undefined : r; }; // lo que se guarda en la hoja; nada si es el inicial
+const cadEst = s => [s.ca, s.f, s.b, s.t, s.w, s.co].join('|'), _cad = {}, deCad = c => _cad[c] ??= (([ca, f, b, t, w, co]) => sanEst({ ca, f, b: +b, t, w, co: +co }))(String(c).split('|')); // estilo propio de una molécula, escrito en sus átomos
+const estHoja = () => ({ ...EST0, ...D.est, ca: D.carbono, ci: D.circulo ? 1 : 0 });
+function estilosDe(p) { // átomo -> estilo; manda el de su molécula y, si no tiene, el de la hoja
+  const h = estHoja(), m = {}; for (const i in p.a) if (p.a[i].es && !m[i]) { const s = deCad(p.a[i].es); for (const j of componente(p, [i])) m[j] ??= s; } return i => m[i] || h;
+}
+const kLet = a => Math.max(1, (a?.es ? deCad(a.es).t : D.est?.t || 14) / 14), sinEst = f => { const e = D.est; D.est = undefined; try { return f(); } finally { D.est = e; } };
+let BL = 32; const nuevoDoc = (e = prefEst()) => ({ v: 1, titulo: 'Hoja sin título', carbono: e?.ca || 'esq', circulo: !!e?.ci, est: e ? estDoc(e) : undefined, horizontal: false, sig: 1, pags: [{ a: {}, b: {}, o: {} }] });
 let D = nuevoDoc(), pag = 0, tool = { t: 'el', el: 'C' }, sel = new Set(), hov = null, zoom = 1, vista = 'profe', arrastre = null, tab = 'sel', archivo = null;
 let hist = [], hi = -1, porta = null;
 let dd = null; // dibujando dentro del documento: { p: hoja }
@@ -42,7 +54,7 @@ const P = () => dd && D.inf ? (D.inf.cap[dd.p] ||= { a: {}, b: {}, o: {} }) : D.
 const nid = () => D.sig++;
 const dist = (x, y, u, v) => Math.hypot(x - u, y - v);
 const mtx = document.createElement('canvas').getContext('2d');
-const ancho = (s, sz, b) => { mtx.font = (b ? 'bold ' : '') + sz + 'px Arial, Helvetica, sans-serif'; return mtx.measureText(s).width; };
+let LET = LETRAS[0][1]; const ancho = (s, sz, b) => { mtx.font = (b ? 'bold ' : '') + sz + 'px ' + LET; return mtx.measureText(s).width; };
 
 // ===== Texto con subíndices =====
 function tramos(s, chem) {
@@ -60,10 +72,10 @@ function tramos(s, chem) {
   return r;
 }
 const anchoT = (tr, sz, b) => tr.reduce((w, t) => w + ancho(t.s, t.m ? sz * .7 : sz, b), 0);
-function svgT(tr, x, y, sz, { b, anchor = 'start', col } = {}) {
+function svgT(tr, x, y, sz, { b, anchor = 'start', col, fam } = {}) {
   let dy = 0, out = '';
   for (const t of tr) { const obj = t.m === -1 ? sz * .24 : t.m === 1 ? -sz * .38 : 0; out += `<tspan dy="${(obj - dy).toFixed(2)}"${t.m ? ` font-size="${(sz * .7).toFixed(1)}"` : ''}>${esc(t.s)}</tspan>`; dy = obj; }
-  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${sz}" text-anchor="${anchor}" fill="${col || '#000'}"${b ? ' font-weight="bold"' : ''} xml:space="preserve">${out}</text>`;
+  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${sz}" text-anchor="${anchor}" fill="${col || '#000'}"${b ? ' font-weight="bold"' : ''}${fam ? ` font-family="${fam}"` : ''} xml:space="preserve">${out}</text>`;
 }
 function numeros() { // numeración automática de los enunciados
   const m = new Map(); let n = 0;
@@ -198,9 +210,10 @@ function anillos(p, g) { // anillo más pequeño de cada enlace
 }
 
 // ===== Dibujo SVG =====
-function etiqueta(p, i, g) { // qué símbolo se escribe en el átomo
+function etiqueta(p, i, g, S) { LET = LETRAS[S.f][1]; try { return etiqueta0(p, i, g, S); } finally { LET = LETRAS[0][1]; } }
+function etiqueta0(p, i, g, { ca, t: tz, b: bo }) { // qué símbolo se escribe en el átomo
   const a = p.a[i], gr = grupo(a), vs = g[i], h = valencia(a, suma(g, i)).h;
-  let ver = a.el !== 'C' || a.ver || a.iso || !vs.length || (vs.length === 2 && vs.every(e => e.b.o === 2)) || D.carbono === 'todo' || (D.carbono === 'term' && vs.length === 1);
+  let ver = a.el !== 'C' || a.ver || a.iso || !vs.length || (vs.length === 2 && vs.every(e => e.b.o === 2)) || ca === 'todo' || (ca === 'term' && vs.length === 1);
   if (a.el === 'C' && a.q && vs.length && !ver) ver = false;
   const dirs = vs.map(e => Math.atan2(p.a[e.n].y - a.y, p.a[e.n].x - a.x));
   const der = dirs.some(t => Math.cos(t) > .35), izq = dirs.some(t => Math.cos(t) < -.35);
@@ -216,11 +229,11 @@ function etiqueta(p, i, g) { // qué símbolo se escribe en el átomo
   else if (lado === 'i') T = { s: sh + a.el, m: 'end' };
   else { T = { s: a.el, m: 'mid' }; const up = Math.min(...dirs.map(t => Math.abs(t + Math.PI / 2))), dn = Math.min(...dirs.map(t => Math.abs(t - Math.PI / 2))); arriba = up >= dn ? -1 : 1; ex = sh; }
   if (a.iso && !gr) { const pre = `^{${a.iso}}`; if (T.m === 'mid' || T.s.startsWith(a.el)) T.s = pre + T.s; else T.s = T.s.slice(0, T.s.lastIndexOf(a.el)) + pre + a.el; }
-  const tr = tramos(T.s, !gr?.lit), w = anchoT(tr, 14), wi = a.iso && !gr ? ancho(String(a.iso), 9.800) : 0, w0 = ancho(gr ? (T.m === 'end' ? T.s.replace(/\d+$/, '').slice(-1) : T.s[0]) : a.el, 14);
+  const tr = tramos(T.s, !gr?.lit), w = anchoT(tr, tz, bo), wi = a.iso && !gr ? ancho(String(a.iso), tz * .7, bo) : 0, w0 = ancho(gr ? (T.m === 'end' ? T.s.replace(/\d+$/, '').slice(-1) : T.s[0]) : a.el, tz, bo);
   const x0 = T.m === 'mid' ? -w / 2 : T.m === 'start' ? -w0 / 2 - wi : w0 / 2 - w, occ = [...dirs];
   if (w - w0 > 3) occ.push(T.m === 'end' ? Math.PI : 0);
   if (ex) occ.push(arriba * Math.PI / 2);
-  return { ver, dirs, occ, tr, x0, w, ex, arriba, rect: { x0: x0 - 2, x1: x0 + w + 2, y0: -7.5, y1: 7.5 } };
+  return { ver, dirs, occ, tr, x0, w, ex, arriba, rect: { x0: x0 - 2, x1: x0 + w + 2, y0: -7.5 * tz / 14, y1: 7.5 * tz / 14 } };
 }
 const salida = (r, ux, uy) => { if (!r) return 0; const tx = ux > 0 ? r.x1 / ux : ux < 0 ? r.x0 / ux : 1e9, ty = uy > 0 ? r.y1 / uy : uy < 0 ? r.y0 / uy : 1e9; return Math.min(tx, ty); };
 const difA = (a, b) => { const d = Math.abs(a - b) % (2 * Math.PI); return d > Math.PI ? 2 * Math.PI - d : d; };
@@ -228,9 +241,9 @@ function libre(occ, pref) { let m = pref[0], v = -1; for (const t of pref) { con
 const ln = (x1, y1, x2, y2, c = '#000', w = 1.5, x = '') => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
 function punta(x, y, t, c, medio) { const l = 9, k = .42, p1 = [x - l * Math.cos(t - k), y - l * Math.sin(t - k)], p2 = [x - l * Math.cos(t + k), y - l * Math.sin(t + k)], q = [x - 6 * Math.cos(t), y - 6 * Math.sin(t)]; return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${p1.map(n => n.toFixed(1)).join(' ')}L${q.map(n => n.toFixed(1)).join(' ')}${medio ? '' : 'L' + p2.map(n => n.toFixed(1)).join(' ')}Z" fill="${c}" stroke="${c}" stroke-width=".6"/>`; }
 function dibujar(p, { ver = vista, solo = null } = {}) {
-  const g = grafo(p), R = anillos(p, g), num = numeros(); let s = '';
+  const g = grafo(p), R = anillos(p, g), num = numeros(), SM = estilosDe(p); let s = '';
   const vis = (it, k) => (ver !== 'alumno' || !it.sol) && (!solo || solo.has(k)), col = it => it.sol ? '#c22f1c' : it.c || '#000', EZ = (D.rs || D.ez) && ver !== 'alumno' ? letrasRS(p) : null;
-  const E = {}; for (const i in p.a) E[i] = etiqueta(p, i, g);
+  const E = {}; for (const i in p.a) E[i] = etiqueta(p, i, g, SM(i));
   let arom = new Set(), rs = [];
   const cis = Object.values(p.b).some(b => b.ci); if (D.circulo || cis) { // ci: 1 con círculo, 2 con dobles; sin marca, sigue a la hoja
     const un = new Map(); for (const i in R) if (R[i]?.length === 6) un.set([...R[i]].sort((a, b) => a - b).join(), R[i]);
@@ -241,42 +254,42 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
   const des = dibDes(p, vis, col); s += des.s;
   for (const i of ordenB(p)) {
     const b = p.b[i], A = p.a[b.a], B = p.a[b.b]; if (!vis(b, 'b' + i) || !vis(A, 'a' + b.a) || !vis(B, 'a' + b.b)) continue;
-    const L = dist(A.x, A.y, B.x, B.y) || 1, ux = (B.x - A.x) / L, uy = (B.y - A.y) / L, ea = Math.min(L * .45, salida(E[b.a].rect, ux, uy)), eb = Math.min(L * .45, salida(E[b.b].rect, -ux, -uy));
+    const w = SM(b.a).w, hw = 2.5 + w, d5 = Math.max(5, w * 1.6 + 2.2), d2 = Math.max(2.3, w * .8 + 1.1), d3 = Math.max(3.8, w * 1.3 + 1.8), L = dist(A.x, A.y, B.x, B.y) || 1, ux = (B.x - A.x) / L, uy = (B.y - A.y) / L, ea = Math.min(L * .45, salida(E[b.a].rect, ux, uy)), eb = Math.min(L * .45, salida(E[b.b].rect, -ux, -uy));
     const x1 = A.x + ux * ea, y1 = A.y + uy * ea, x2 = B.x - ux * eb, y2 = B.y - uy * eb, nx = -uy, ny = ux, c = b.sol || A.sol || B.sol ? '#c22f1c' : b.c || '#000';
     if (EZ?.b[i]) s += `<text x="${((A.x + B.x) / 2 + nx * 13).toFixed(1)}" y="${((A.y + B.y) / 2 + ny * 13 + 4).toFixed(1)}" font-size="11" font-style="italic" text-anchor="middle" fill="#2563eb">${EZ.b[i]}</text>`;
-    const par = (d, e1 = 0, e2 = 0) => ln(x1 + nx * d + ux * e1, y1 + ny * d + uy * e1, x2 + nx * d - ux * e2, y2 + ny * d - uy * e2, c);
+    const par = (d, e1 = 0, e2 = 0) => ln(x1 + nx * d + ux * e1, y1 + ny * d + uy * e1, x2 + nx * d - ux * e2, y2 + ny * d - uy * e2, c, w);
     s += halo(p, b); const pvc = b.pv && centroPV(p, b, R);
-    if (pvc) { const l = dist(pvc[0], pvc[1], B.x, B.y) || 1, u = (B.x - pvc[0]) / l, v = (B.y - pvc[1]) / l, e = salida(E[b.b].rect, -u, -v); s += ln(pvc[0] + u * 13, pvc[1] + v * 13, B.x - u * e, B.y - v * e, c); }
+    if (pvc) { const l = dist(pvc[0], pvc[1], B.x, B.y) || 1, u = (B.x - pvc[0]) / l, v = (B.y - pvc[1]) / l, e = salida(E[b.b].rect, -u, -v); s += ln(pvc[0] + u * 13, pvc[1] + v * 13, B.x - u * e, B.y - v * e, c, w); }
     else if (b.o === 1 || des.en.has(i) || arom.has([b.a, b.b].sort((x, y) => x - y).join())) {
-      if (b.st === 'ond') s += ondula(x1, y1, x2, y2, c); else if (b.st === 'part') s += ln(x1, y1, x2, y2, c, 1.5, 'stroke-dasharray="3 3.6"'); else if (b.st === 'coord') s += ln(x1, y1, x2 - ux * 5, y2 - uy * 5, c, 1.4) + punta(x2, y2, Math.atan2(uy, ux), c); else
-      if (b.st === 'up') s += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${(x2 + nx * 4).toFixed(1)} ${(y2 + ny * 4).toFixed(1)}L${(x2 - nx * 4).toFixed(1)} ${(y2 - ny * 4).toFixed(1)}Z" fill="${c}"/>`;
-      else if (b.st === 'down') { const l = dist(x1, y1, x2, y2), n = Math.max(4, Math.round(l / 3.6)); for (let k = 0; k <= n; k++) { const f = k / n, w = .6 + 3.6 * f; s += ln(x1 + (x2 - x1) * f + nx * w, y1 + (y2 - y1) * f + ny * w, x1 + (x2 - x1) * f - nx * w, y1 + (y2 - y1) * f - ny * w, c, 1.2); } }
+      if (b.st === 'ond') s += ondula(x1, y1, x2, y2, c, w); else if (b.st === 'part') s += ln(x1, y1, x2, y2, c, w, 'stroke-dasharray="3 3.6"'); else if (b.st === 'coord') s += ln(x1, y1, x2 - ux * 5, y2 - uy * 5, c, +(w * .933).toFixed(2)) + punta(x2, y2, Math.atan2(uy, ux), c); else
+      if (b.st === 'up') s += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${(x2 + nx * hw).toFixed(1)} ${(y2 + ny * hw).toFixed(1)}L${(x2 - nx * hw).toFixed(1)} ${(y2 - ny * hw).toFixed(1)}Z" fill="${c}"/>`;
+      else if (b.st === 'down') { const l = dist(x1, y1, x2, y2), n = Math.max(4, Math.round(l / 3.6)); for (let k = 0; k <= n; k++) { const f = k / n, v = (.6 + 3.6 * f) * hw / 4; s += ln(x1 + (x2 - x1) * f + nx * v, y1 + (y2 - y1) * f + ny * v, x1 + (x2 - x1) * f - nx * v, y1 + (y2 - y1) * f - ny * v, c, +(w * .8).toFixed(2)); } }
       else s += par(0);
-    } else if (b.o === 3) s += par(0) + par(3.8, ea ? 0 : 2, eb ? 0 : 2) + par(-3.8, ea ? 0 : 2, eb ? 0 : 2);
-    else if (b.st === 'cruz') s += ln(x1 + nx * 2.8, y1 + ny * 2.8, x2 - nx * 2.8, y2 - ny * 2.8, c) + ln(x1 - nx * 2.8, y1 - ny * 2.8, x2 + nx * 2.8, y2 + ny * 2.8, c);
+    } else if (b.o === 3) s += par(0) + par(d3, ea ? 0 : 2, eb ? 0 : 2) + par(-d3, ea ? 0 : 2, eb ? 0 : 2);
+    else if (b.st === 'cruz') s += ln(x1 + nx * 2.8, y1 + ny * 2.8, x2 - nx * 2.8, y2 - ny * 2.8, c, w) + ln(x1 - nx * 2.8, y1 - ny * 2.8, x2 + nx * 2.8, y2 + ny * 2.8, c, w);
     else {
       const da = g[b.a].length, db = g[b.b].length, r = R[i]; let lado = 0;
       if (r) { const mx = r.reduce((t, k) => t + p.a[k].x, 0) / r.length, my = r.reduce((t, k) => t + p.a[k].y, 0) / r.length; lado = Math.sign((mx - A.x) * nx + (my - A.y) * ny) || 1; }
       else if (!(da === 1 && db === 1) && !((da === 1 && (db > 2 || A.el !== 'C')) || (db === 1 && (da > 2 || B.el !== 'C'))) && !(E[b.a].ver && E[b.b].ver)) {
         let v = 0; for (const [q, o] of [[b.a, b.b], [b.b, b.a]]) for (const e of g[q]) if (e.n != o) v += Math.sign(Math.round((p.a[e.n].x - p.a[q].x) * nx + (p.a[e.n].y - p.a[q].y) * ny)); lado = Math.sign(v) || 1;
       }
-      if (!lado) s += par(2.3) + par(-2.3); else s += par(0) + par(5 * lado, da > 1 && !ea ? 3.6 : 0, db > 1 && !eb ? 3.6 : 0);
+      if (!lado) s += par(d2) + par(-d2); else s += par(0) + par(d5 * lado, da > 1 && !ea ? 3.6 : 0, db > 1 && !eb ? 3.6 : 0);
     }
   }
   for (const i in p.b) { const b = p.b[i], A = p.a[b.a], B = p.a[b.b]; if (!b.cq || !vis(b, 'b' + i) || !vis(A, 'a' + b.a) || !vis(B, 'a' + b.b)) continue; const x = (A.x + B.x) / 2, y = (A.y + B.y) / 2, t = CQ[b.cq], w = ancho(t, 9.500) + 3; s += `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - 5.500).toFixed(1)}" width="${w.toFixed(1)}" height="11" fill="#fff"/><text x="${x.toFixed(1)}" y="${(y + 3.400).toFixed(1)}" font-size="9.500" text-anchor="middle" fill="#4f46e5">${t}</text>`; }
-  for (const r of rs) if (r.every(a => vis(p.a[a], 'a' + a))) { const mx = r.reduce((t, k) => t + p.a[k].x, 0) / 6, my = r.reduce((t, k) => t + p.a[k].y, 0) / 6, rr = dist(mx, my, p.a[r[0]].x, p.a[r[0]].y) * .58; s += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${col(p.a[r[0]])}" stroke-width="1.4"/>`; }
+  for (const r of rs) if (r.every(a => vis(p.a[a], 'a' + a))) { const mx = r.reduce((t, k) => t + p.a[k].x, 0) / 6, my = r.reduce((t, k) => t + p.a[k].y, 0) / 6, rr = dist(mx, my, p.a[r[0]].x, p.a[r[0]].y) * .58; s += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${col(p.a[r[0]])}" stroke-width="${+(SM(r[0]).w * .933).toFixed(2)}"/>`; }
   for (const i in p.a) {
-    const a = p.a[i], e = E[i], c = col(a); if (!vis(a, 'a' + i)) continue;
-    const cg = grupo(a)?.com && c === '#000' ? '#4f46e5' : c; if (e.ver) { s += svgT(e.tr, a.x + e.x0, a.y + 5, 14, { col: cg }); if (e.ex) s += svgT(tramos(e.ex, true), a.x - ancho('H', 14) / 2, a.y + 5 + e.arriba * 14, 14, { col: c }); }
+    const a = p.a[i], e = E[i], S = SM(i), K = S.t / 14, op = { b: S.b, fam: S.f ? LETRAS[S.f][1] : '' }, c = S.co && !a.sol && !a.c ? colorEl(a) : col(a); if (!vis(a, 'a' + i)) continue;
+    const cg = grupo(a)?.com && c === '#000' ? '#4f46e5' : c; if (e.ver) { s += svgT(e.tr, a.x + e.x0, a.y + 5 * K, S.t, { ...op, col: cg }); if (e.ex) s += svgT(tramos(e.ex, true), a.x - ancho('H', S.t) / 2, a.y + 5 * K + e.arriba * S.t, S.t, { ...op, col: c }); }
     const occ = e.occ, D4 = [-90, 90, 180, 0, -45, -135, 45, 135].map(x => x * Math.PI / 180);
     if (a.q && !des.at.has(i)) {
       const t = Math.abs(a.q) > 1 ? Math.abs(a.q) + (a.q > 0 ? '+' : '−') : a.q > 0 ? '+' : '−';
-      let x, y; if (e.ver && e.x0 + e.w > 8) { x = a.x + e.x0 + e.w + 1 + ancho(t, 11) / 2; y = a.y - 7; occ.push(-.6); } else { const d = libre(occ, [-45, -135, 45, 135, -90, 0, 90, 180].map(x => x * Math.PI / 180)); const k = e.ver ? 12.5 : 9; x = a.x + Math.cos(d) * k; y = a.y + Math.sin(d) * k; }
-      s += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="12" text-anchor="middle" fill="${c}">${t}</text>`;
+      let x, y; if (e.ver && e.x0 + e.w > 8) { x = a.x + e.x0 + e.w + 1 + ancho(t, 11 * K) / 2; y = a.y - 7 * K; occ.push(-.6); } else { const d = libre(occ, [-45, -135, 45, 135, -90, 0, 90, 180].map(x => x * Math.PI / 180)); const k = e.ver ? 12.5 * K : 9; x = a.x + Math.cos(d) * k; y = a.y + Math.sin(d) * k; }
+      s += `<text x="${x.toFixed(1)}" y="${(y + 4 * K).toFixed(1)}" font-size="${+(12 * K).toFixed(1)}" text-anchor="middle" fill="${c}">${t}</text>`;
     }
-    const nota = (t, cc) => { const d = libre(occ, [-90, 90, -45, 45, -135, 135, 0, 180].map(x => x * Math.PI / 180)), k = e.ver ? Math.max(17, salida(e.rect, Math.cos(d), Math.sin(d)) + 4 + ancho(t.replace(/&\w+;/g, '_'), 10) / 2 * Math.abs(Math.cos(d))) : 11; s += `<text x="${(a.x + Math.cos(d) * k).toFixed(1)}" y="${(a.y + Math.sin(d) * k + 3.5).toFixed(1)}" font-size="10" text-anchor="middle" fill="${cc}">${t}</text>`; };
+    const nota = (t, cc) => { const d = libre(occ, [-90, 90, -45, 45, -135, 135, 0, 180].map(x => x * Math.PI / 180)), k = e.ver ? Math.max(17 * K, salida(e.rect, Math.cos(d), Math.sin(d)) + 4 + ancho(t.replace(/&\w+;/g, '_'), 10) / 2 * Math.abs(Math.cos(d))) : 11; s += `<text x="${(a.x + Math.cos(d) * k).toFixed(1)}" y="${(a.y + Math.sin(d) * k + 3.5).toFixed(1)}" font-size="10" text-anchor="middle" fill="${cc}">${t}</text>`; };
     if (a.h0) nota('H0', '#7c3aed'); const nu = numTxt(a); if (nu) nota(esc(nu), a.sol ? '#c22f1c' : '#4f46e5'); if (a.mp) nota(':' + a.mp, '#0b7a5c'); if (EZ?.a[i]) nota(EZ.a[i], '#2563eb');
-    const pto = (d, k, o) => `<circle cx="${(a.x + Math.cos(d) * k - Math.sin(d) * o).toFixed(1)}" cy="${(a.y + Math.sin(d) * k + Math.cos(d) * o).toFixed(1)}" r="1.5" fill="${c}"/>`, R0 = e.ver ? 11 : 7;
+    const pto = (d, k, o) => `<circle cx="${(a.x + Math.cos(d) * k - Math.sin(d) * o).toFixed(1)}" cy="${(a.y + Math.sin(d) * k + Math.cos(d) * o).toFixed(1)}" r="1.5" fill="${c}"/>`, R0 = e.ver ? 11 * K : 7;
     for (let k = 0; k < (a.lp || 0); k++) { const d = libre(occ, D4); s += pto(d, R0, 2.6) + pto(d, R0, -2.6); }
     for (let k = 0; k < (des.at.has(i) ? 0 : a.rad || 0); k++) s += pto(libre(occ, D4), R0, 0);
   }
@@ -301,9 +314,10 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
 function dibFig(o, c) { // figura de figuras.js en su lugar, con giro y espejo
   const f = FIG[o.k], e = (o.x2 - o.x1) / f.w; return `<g transform="translate(${((o.x1 + o.x2) / 2).toFixed(2)} ${((o.y1 + o.y2) / 2).toFixed(2)}) rotate(${o.r || 0}) scale(${(o.fx ? -e : e).toFixed(4)} ${e.toFixed(4)}) translate(${-f.w / 2} ${-f.h / 2})">${dibujaFig(o.k, { c, liq: o.l, niv: o.nv ?? .45 })}</g>`;
 }
+const colorEl = a => { const gr = grupo(a); return gr ? (gr.com ? '#000' : CEL[(String(gr.d).match(/Cl|Br|[A-Z][a-z]?/g) || []).find(e => CEL[e])] || '#000') : CEL[a.el] || '#000'; }; // un grupo escrito toma el color de su primer heteroátomo
 function caja(p, k, num) {
   const i = k.slice(1);
-  if (k[0] === 'a') { const a = p.a[i]; return [a.x - 9, a.y - 9, a.x + 9, a.y + 9]; }
+  if (k[0] === 'a') { const a = p.a[i], r = 9 * kLet(a); return [a.x - r, a.y - r, a.x + r, a.y + r]; }
   if (k[0] === 'b') { const b = p.b[i], A = p.a[b.a], B = p.a[b.b]; return [Math.min(A.x, B.x), Math.min(A.y, B.y), Math.max(A.x, B.x), Math.max(A.y, B.y)]; }
   const o = p.o[i]; if (o.t === 'text') { const m = maqueta(o, num); return [o.x - 3, o.y, o.x + m.w + 3, o.y + m.h + 2]; }
   if (o.t === 'fig') { const t = (o.r || 0) * Math.PI / 180, w = Math.abs(o.x2 - o.x1) / 2, h = Math.abs(o.y2 - o.y1) / 2, u = w * Math.abs(Math.cos(t)) + h * Math.abs(Math.sin(t)), v = w * Math.abs(Math.sin(t)) + h * Math.abs(Math.cos(t)), x = (o.x1 + o.x2) / 2, y = (o.y1 + o.y2) / 2; return [x - u, y - v, x + u, y + v]; }
@@ -345,11 +359,11 @@ function hecho() { const s = JSON.stringify(D); if (s !== hist[hi]) { hist = his
 function irA(n) { if (n < 0 || n >= hist.length) return; hi = n; D = JSON.parse(hist[hi]); pag = Math.min(pag, D.pags.length - 1); sel.clear(); hov = null; guardarLocal(); $('#titulo').value = D.titulo; todo(); }
 function sanear(j) { // reconstruye el archivo solo con campos conocidos
   if (!j || !Array.isArray(j.pags)) throw 0;
-  const n = v => { v = Number(v); if (!Number.isFinite(v)) throw 0; return v; }, d = nuevoDoc(); let mx = 0;
+  const n = v => { v = Number(v); if (!Number.isFinite(v)) throw 0; return v; }, d = nuevoDoc(null); let mx = 0; if (j.est) d.est = estDoc(sanEst(j.est));
   d.titulo = String(j.titulo || d.titulo).slice(0, 80); d.carbono = ['esq', 'term', 'todo'].includes(j.carbono) ? j.carbono : 'esq'; d.circulo = !!j.circulo; d.horizontal = !!j.horizontal; d.rs = !!j.rs; d.ez = !!(j.ez ?? j.rs); const col = (o, t) => { if (/^#[0-9a-f]{6}$/i.test(o.c || '')) t.c = o.c; return t; };
   const hojaS = p => {
     const r = { a: {}, b: {}, o: {}, ...(p.n ? { n: String(p.n).slice(0, 30) } : {}) }, id = i => { i = n(i); if (!Number.isInteger(i) || i < 1) throw 0; mx = Math.max(mx, i); return i; };
-    for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el) && a.el !== 'L' && a.el !== 'Et') throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n', 'g', 'h0', 'no', 'ec', 'iso', 'rn', 'nf', 'ri', 'z', 'mp']) if (a[k]) t[k] = n(a[k]); if (a.val !== undefined) t.val = n(a.val); for (const k of ['np', 'ns', 'nt', 'et', 'lis']) if (a[k]) t[k] = String(a[k]).slice(0, 40); r.a[id(i)] = col(a, t); }
+    for (const [i, a] of Object.entries(p.a || {})) { if (!SIM.includes(a.el) && !Object.hasOwn(ISO, a.el) && !Object.hasOwn(GRUPOS, a.el) && a.el !== 'L' && a.el !== 'Et') throw 0; const t = { x: n(a.x), y: n(a.y), el: a.el === 'Ar' && Object.values(p.b || {}).some(b => b.a == i || b.b == i) ? 'Arilo' : a.el }; for (const k of ['q', 'lp', 'rad', 'noH', 'ver', 'sol', 'n', 'g', 'h0', 'no', 'ec', 'iso', 'rn', 'nf', 'ri', 'z', 'mp']) if (a[k]) t[k] = n(a[k]); if (a.val !== undefined) t.val = n(a.val); if (a.es) t.es = cadEst(sanEst(deCad(a.es))); for (const k of ['np', 'ns', 'nt', 'et', 'lis']) if (a[k]) t[k] = String(a[k]).slice(0, 40); r.a[id(i)] = col(a, t); }
     for (const [i, b] of Object.entries(p.b || {})) if (r.a[b.a] && r.a[b.b] && b.a !== b.b) { const t = { a: n(b.a), b: n(b.b), o: Math.min(3, Math.max(1, n(b.o))), st: ['up', 'down', 'ond', 'coord', 'part', 'cruz'].includes(b.st) ? b.st : '' }; if (b.sol) t.sol = 1; if (b.pv) t.pv = 1; for (const k of ['fr', 'de']) if (b[k]) t[k] = n(b[k]); if (b.ci === 1 || b.ci === 2) t.ci = b.ci; if (Object.hasOwn(CQ, b.cq || '')) t.cq = b.cq; r.b[id(i)] = col(b, t); }
     for (const [i, o] of Object.entries(p.o || {})) {
       if (!(['text', 'curve', 'arrow', 'fig'].includes(o.t) || NUEVAS.includes(o.t)) || (o.t === 'fig' && !Object.hasOwn(FIG, o.k))) continue; const t = { t: o.t }; if (o.g) t.g = n(o.g); if (o.t === 'fig') { for (const k of ['r', 'fx', 'nv']) if (o[k] !== undefined) t[k] = n(o[k]); if (/^#[0-9a-f]{6}$/i.test(o.l || '')) t.l = o.l; }
@@ -384,7 +398,7 @@ let sGuard = '', _av, avT = -1e9; function avisar(t) { avT = performance.now(); 
 // ===== Exportar =====
 function svgFuera() {
   const p = P(), num = numeros(); let ks = [...sel].filter(k => k[0] !== 'b' || true), s = null, c = [0, 0, W(), H()];
-  if (ks.length) { s = new Set(ks); for (const i in p.b) if (s.has('a' + p.b[i].a) && s.has('a' + p.b[i].b)) s.add('b' + i); for (const k of [...s]) if (k[0] === 'b') { s.add('a' + p.b[k.slice(1)].a); s.add('a' + p.b[k.slice(1)].b); } c = unir([...s].map(k => { const q = caja(p, k, num.get(item(p, k))); return k[0] === 'a' ? [q[0] - 32, q[1] - 10, q[2] + 32, q[3] + 10] : q; })); c = [c[0] - 4, c[1] - 4, c[2] + 4, c[3] + 4]; }
+  if (ks.length) { s = new Set(ks); for (const i in p.b) if (s.has('a' + p.b[i].a) && s.has('a' + p.b[i].b)) s.add('b' + i); for (const k of [...s]) if (k[0] === 'b') { s.add('a' + p.b[k.slice(1)].a); s.add('a' + p.b[k.slice(1)].b); } c = unir([...s].map(k => { const q = caja(p, k, num.get(item(p, k))); const e = k[0] === 'a' && kLet(item(p, k)); return e ? [q[0] - 32 * e, q[1] - 10 * e, q[2] + 32 * e, q[3] + 10 * e] : q; })); c = [c[0] - 4, c[1] - 4, c[2] + 4, c[3] + 4]; }
   const w = c[2] - c[0], h = c[3] - c[1];
   return { w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${c[0]} ${c[1]} ${w} ${h}" width="${w}" height="${h}"><rect x="${c[0]}" y="${c[1]}" width="${w}" height="${h}" fill="#fff"/>${dibujar(p, { solo: s })}</svg>` };
 }
