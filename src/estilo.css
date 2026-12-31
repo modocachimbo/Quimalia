@@ -301,3 +301,5 @@ body.inf.ddib #barra2 :is(.me,.md) *{order:2}
 .ebot .chk input{flex:none}
 .alqg .alt{font-style:normal;font-size:12px;line-height:1.200;color:var(--sua)}.alqg .ion.sinest small{display:none}.alqg .ion{height:164px!important}#alql .gen{margin:0 0 8px}
 .alqg .sp>span{display:block;overflow-wrap:break-word}
+.alqg [data-t] .ii,.alqg [data-t]>svg{width:72px!important;height:72px!important;margin:auto}.alqg .let{font:400 34px Arial,sans-serif!important;color:#4338ca;margin:auto!important}.alq .bc+.bc{margin-left:0}.alq .chips+.bc[hidden]~.bc{margin-left:0}
+.alq .io button{padding:0 8px;font-size:12.500px}
