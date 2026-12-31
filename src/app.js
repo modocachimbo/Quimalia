@@ -92,7 +92,7 @@ function grafo(p) {
 }
 const suma = (g, i) => g[i].reduce((s, e) => s + (SUELTO(e.b.st) ? 0 : e.b.o), 0);
 function valencia(a, s) { // {h, mal}
-  const gr = grupo(a); if (gr) return { h: 0, mal: s > 1 && !gr.com }; if (a.val !== undefined) { const h = a.val - s - (a.ri ? 0 : a.rad || 0); return { h: a.noH || esH(a.el) ? 0 : Math.max(0, h), mal: h < 0 }; }
+  const gr = grupo(a); if (gr) return { h: 0, mal: s > (gr.o || 1) && !gr.com }; if (a.val !== undefined) { const h = a.val - s - (a.ri ? 0 : a.rad || 0); return { h: a.noH || esH(a.el) ? 0 : Math.max(0, h), mal: h < 0 }; }
   const v = VAL[a.el]; if (!v) return { h: 0, mal: false };
   const q = a.ri ? 0 : a.q || 0, r = a.ri ? 0 : a.rad || 0; // ri: ion radical, conserva sus hidrógenos (CH4 pasa a CH4+•)
   const adj = a.el === 'C' || a.el === 'Si' ? -Math.abs(q) : a.el === 'B' ? -q : esH(a.el) ? -Math.abs(q) : q;
@@ -143,7 +143,7 @@ function formulaDe(p, ids) { // conteo propio, con hidrógenos implícitos
     const a = p.a[i], gr = grupo(a);
     if (gr) {
       if (!gr.smi) return null;
-      for (const [, e, n] of (gr.f || gr.d).matchAll(/([A-Z][a-z]?)(\d*)/g)) s(e, +(n || 1));
+      for (const [, e, n] of (gr.f || gr.d).matchAll(/([A-Z][a-z]?)(\d*)/g)) s(e, +(n || 1)); q += gr.q || 0;
       continue;
     }
     s(a.iso ? `^{${a.iso}}${a.el}` : a.el, 1); s('H', valencia(a, suma(g, i)).h); q += a.q || 0;
