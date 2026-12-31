@@ -299,3 +299,5 @@ body.inf.ddib #barra2 :is(.me,.md) *{order:2}
 .alq .bc{margin-left:auto}
 .eb{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0;line-height:1.250}.eb b{white-space:nowrap}.eb small{font-size:13px;color:inherit;overflow-wrap:anywhere}#dlg .ebot .chk{align-items:center;min-height:36px}
 .ebot .chk input{flex:none}
+.alqg .alt{font-style:normal;font-size:12px;line-height:1.200;color:var(--sua)}.alqg .ion.sinest small{display:none}.alqg .ion{height:164px!important}#alql .gen{margin:0 0 8px}
+.alqg .sp>span{display:block;overflow-wrap:break-word}
