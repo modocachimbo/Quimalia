@@ -2505,5 +2505,10 @@ function todo() {
 }
 try { const g = localStorage.getItem('quimitrazo'); if (g) D = sanear(JSON.parse(g)); } catch { }
 $('#titulo').value = D.titulo; montarPL(); ajustar(); sGuard = D.pags.some(p => claves(p).length) ? '' : JSON.stringify(D); hecho(); window.addEventListener('resize', () => { if (innerWidth < 860) ajustar(); todo(); });
+// Puente para el programa de Windows (ver docs/word.md): saca lo elegido como objeto editable y lo vuelve a abrir
+window.quimalia = {
+  sacar() { const q = tomaQ(); if (!claves(q).length) return null; const { svg, w, h } = svgFuera(); return { app: 'quimalia', v: 1, w, h, svg, doc: { ...nuevoDoc(), carbono: D.carbono, circulo: D.circulo, sig: D.sig, pags: [q] } }; },
+  abrir(j) { if (j?.app !== 'quimalia' || !j.doc) throw new Error('No es un objeto de Quimalia'); const d = sanear(j.doc); U.dib = 0; vistaU(); archivo = null; cargar(d); }
+};
 window.__ed = { get trazo() { return trazo; }, contorno,  FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U, textoCita, formatoRef, get pagsI() { return pagsI; }, revisa };
 </script></body></html>
