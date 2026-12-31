@@ -218,7 +218,8 @@ function etiqueta0(p, i, g, { ca, t: tz, b: bo }) { // qué símbolo se escribe 
   const dirs = vs.map(e => Math.atan2(p.a[e.n].y - a.y, p.a[e.n].x - a.x));
   const der = dirs.some(t => Math.cos(t) > .35), izq = dirs.some(t => Math.cos(t) < -.35);
   if (!ver) return { ver, dirs, occ: [...dirs], rect: null };
-  const lado = !der ? 'd' : !izq ? 'i' : 'v', sh = h ? 'H' + (h > 1 ? h : '') : '';
+  const pega = u => dirs.some(t => difA(t, u) < .4), corr = h && der && izq && (a.el === 'C' || ca === 'todo'); // en la cadena, CH₂ de corrido; arriba o abajo solo si un enlace horizontal lo taparía
+  const lado = !der ? 'd' : !izq ? 'i' : corr && !pega(0) ? 'd' : corr && !pega(Math.PI) ? 'i' : 'v', sh = h ? 'H' + (h > 1 ? h : '') : '';
   let T, arriba = 0, ex = null;
   const solo = !vs.length && ['O', 'S', 'Se', 'F', 'Cl', 'Br', 'I'].includes(a.el) && !a.q;
   if (gr && (gr.com || gr.cen)) T = { s: gr.d, m: 'mid' };
@@ -233,7 +234,7 @@ function etiqueta0(p, i, g, { ca, t: tz, b: bo }) { // qué símbolo se escribe 
   const x0 = T.m === 'mid' ? -w / 2 : T.m === 'start' ? -w0 / 2 - wi : w0 / 2 - w, occ = [...dirs];
   if (w - w0 > 3) occ.push(T.m === 'end' ? Math.PI : 0);
   if (ex) occ.push(arriba * Math.PI / 2);
-  return { ver, dirs, occ, tr, x0, w, ex, arriba, rect: { x0: x0 - 2, x1: x0 + w + 2, y0: -7.5 * tz / 14, y1: 7.5 * tz / 14 } };
+  return { ver, dirs, occ, tr, x0, w, ex, arriba, rect: { x0: x0 - 2, x1: x0 + w + 2, y0: -7.5 * tz / 14, y1: (corr && h > 1 && !ex ? 10.5 : 7.5) * tz / 14 } };
 }
 const salida = (r, ux, uy) => { if (!r) return 0; const tx = ux > 0 ? r.x1 / ux : ux < 0 ? r.x0 / ux : 1e9, ty = uy > 0 ? r.y1 / uy : uy < 0 ? r.y0 / uy : 1e9; return Math.min(tx, ty); };
 const difA = (a, b) => { const d = Math.abs(a - b) % (2 * Math.PI); return d > Math.PI ? 2 * Math.PI - d : d; };
@@ -254,7 +255,7 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
   const des = dibDes(p, vis, col); s += des.s;
   for (const i of ordenB(p)) {
     const b = p.b[i], A = p.a[b.a], B = p.a[b.b]; if (!vis(b, 'b' + i) || !vis(A, 'a' + b.a) || !vis(B, 'a' + b.b)) continue;
-    const w = SM(b.a).w, hw = 2.5 + w, d5 = Math.max(5, w * 1.6 + 2.2), d2 = Math.max(2.3, w * .8 + 1.1), d3 = Math.max(3.8, w * 1.3 + 1.8), L = dist(A.x, A.y, B.x, B.y) || 1, ux = (B.x - A.x) / L, uy = (B.y - A.y) / L, ea = Math.min(L * .45, salida(E[b.a].rect, ux, uy)), eb = Math.min(L * .45, salida(E[b.b].rect, -ux, -uy));
+    const w = SM(b.a).w, hw = 2.5 + w, d5 = Math.max(5, w * 1.6 + 2.2), d2 = Math.max(2.3, w * .8 + 1.1), d3 = Math.max(3.8, w * 1.3 + 1.8), L = dist(A.x, A.y, B.x, B.y) || 1, ux = (B.x - A.x) / L, uy = (B.y - A.y) / L, e1 = salida(E[b.a].rect, ux, uy), e2 = salida(E[b.b].rect, -ux, -uy), eq = Math.min(1, L * .8 / (e1 + e2 || 1)), ea = e1 * eq, eb = e2 * eq;
     const x1 = A.x + ux * ea, y1 = A.y + uy * ea, x2 = B.x - ux * eb, y2 = B.y - uy * eb, nx = -uy, ny = ux, c = b.sol || A.sol || B.sol ? '#c22f1c' : b.c || '#000';
     if (EZ?.b[i]) s += `<text x="${((A.x + B.x) / 2 + nx * 13).toFixed(1)}" y="${((A.y + B.y) / 2 + ny * 13 + 4).toFixed(1)}" font-size="11" font-style="italic" text-anchor="middle" fill="#2563eb">${EZ.b[i]}</text>`;
     const par = (d, e1 = 0, e2 = 0) => ln(x1 + nx * d + ux * e1, y1 + ny * d + uy * e1, x2 + nx * d - ux * e2, y2 + ny * d - uy * e2, c, w);
@@ -347,7 +348,7 @@ function pintar() {
   if (sel.size === 1) { const o = item(p, [...sel][0]); if (o?.t) ui += pintaManijas(o); }
   const gi = giro(); if (gi) ui += ln(gi.x, gi.y + 5, gi.x, gi.y + 18, '#4f46e5', 1) + `<circle cx="${gi.x}" cy="${gi.y}" r="6" fill="#fff" stroke="#4f46e5" stroke-width="1.6"/><title>Girar</title>`;
   if (hov && !arrastre && item(p, hov)) { const it = item(p, hov); if (hov[0] === 'a') ui += `<circle cx="${it.x}" cy="${it.y}" r="11" fill="none" stroke="#4f46e5" stroke-width="1.5"/>`; else if (hov[0] === 'b') { const A = p.a[it.a], B = p.a[it.b]; ui += ln(A.x, A.y, B.x, B.y, '#4f46e5', 11, 'opacity=".22"'); } else if (!sel.has(hov)) { const c = caja(p, hov, 9); ui += `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" fill="none" stroke="#4f46e5" opacity=".5"/>`; } }
-  ui += pintaG() + pintaCont() + pintaFan() + pintaPend(); if (arrastre?.previa) ui += arrastre.previa; ui += previaTrazo();
+  ui += pintaG() + pintaCont() + pintaFan() + pintaPend() + pintaVerc(p); if (arrastre?.previa) ui += arrastre.previa; ui += previaTrazo();
   const vacia = !claves(p).length && !arrastre && !trazo && !dd ? `<g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" fill="#526078"><text x="${W() / 2}" y="${H() * .3}" font-size="20" font-weight="600">Hoja en blanco</text><text x="${W() / 2}" y="${H() * .3 + 28}" font-size="15">Haz clic aquí para empezar, o elige un anillo a la derecha,</text><text x="${W() / 2}" y="${H() * .3 + 50}" font-size="15">o genera una práctica completa en Plantillas, Generar ejercicios.</text></g>` : '';
   $('#hoja').innerHTML = `<svg id="lienzo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W()} ${H()}" width="${W() * z}" height="${H() * z}" style="cursor:${tool.t === 'sel' ? 'default' : 'crosshair'}">${dd ? '' : guias()}${pre}${dibujar(p)}${ui}${vacia}</svg>`;
 }
@@ -509,6 +510,7 @@ function moverP(e) {
     for (const i in p.b) if (sel.has('a' + p.b[i].a) && sel.has('a' + p.b[i].b)) sel.add('b' + i);
     for (const i in p.o) if (visible(p.o[i])) { const q = caja(p, 'o' + i, 9); if (lz ? en((q[0] + q[2]) / 2, (q[1] + q[3]) / 2) : q[0] < c && q[2] > a && q[1] < d && q[3] > b && (!['rect', 'corch', 'poli', 'tabla'].includes(p.o[i].t) || (q[0] > a && q[2] < c && q[1] > b && q[3] < d))) sel.add('o' + i); }
     A.previa = lz ? `<path d="M${lz.map(q => f1(q[0]) + ' ' + f1(q[1])).join('L')}Z" fill="#4f46e514" stroke="#4f46e5" stroke-dasharray="4 3"/>` : `<rect x="${a}" y="${b}" width="${c - a}" height="${d - b}" fill="#4f46e514" stroke="#4f46e5" stroke-dasharray="4 3"/>`;
+  } else if (A.modo === 'verc') { const c = A.caja = [Math.min(x, A.x), Math.min(y, A.y), Math.max(x, A.x), Math.max(y, A.y)]; A.previa = `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" fill="#4f46e514" stroke="#4f46e5" stroke-dasharray="4 3"/>`;
   } else if (A.modo === 'del') { const k = tocar(x, y); if (k) borrar(p, [k]); }
   else if (['bond', 'el', 'cont'].includes(A.modo)) {
     const o = A.k?.[0] === 'a' ? p.a[A.k.slice(1)] : A, k = tocar(x, y, true); if (A.k?.[0] === 'b') { pintar(); return; }
@@ -540,7 +542,7 @@ function arriba(e) {
     else if (A.modo === 'el') { if (k && esEl(tool) && p.a[i].el === tool.el && !['ver', 'noH', 'h0', 'iso', 'val', 'ri'].some(q => p.a[i][q])) brota(p, i, tool.el); else if (k) { const a = p.a[i]; limpiaAt(a).el = tool.el; if (ex.ver) a.ver = 1; } else nuevoAtomo(p, x, y, tool.el, ex); }
     else if (k) brota(p, i, 'C', o, st);
     else { const a = nuevoAtomo(p, x - BL * .433, y + BL / 4); unirAt(p, a, nuevoAtomo(p, x + BL * .433, y - BL / 4), o, st); }
-  } else if (A.modo === 'verc') { if (!clicVerc(p, k)) return pintar(); } else if (A.modo === 'cont') clicCont(A, p, e);
+  } else if (A.modo === 'verc') { if (!clicVerc(p, A)) return pintar(); } else if (A.modo === 'cont') clicCont(A, p, e);
   else if (A.modo === 'chain') { if (A.pts) { let a = k?.[0] === 'a' ? i : nuevoAtomo(p, x, y); for (const [n, [u, v]] of A.pts.entries()) { const j = Object.keys(p.a).find(q => q != a && dist(p.a[q].x, p.a[q].y, u, v) < 8) || nace(p, a, u, v, n === A.pts.length - 1 ? elAct : 'C'); unirAt(p, a, j); a = j; } } else avisar('Arrastra para dibujar la cadena; verás el número de carbonos'); }
   else if (['ring', 'rad2', 'sis'].includes(A.modo)) { const t = ponerHerr(p, x, y, k); if (t) avisar(t); else cuentaGr(); }
   else if (A.modo === 'num') { if (k?.[0] !== 'a') avisar('Haz clic en los átomos en el orden en que quieres numerarlos'); else { const a = p.a[i]; if (numTxt(a)) for (const f of ['n', 'np', 'ns', 'nf', 'nt']) delete a[f]; else { a.n = Math.max(NUM.ini - 1, ...[...componente(p, [i])].map(j => p.a[j]).filter(z => z.n && (z.np || '') === NUM.np && (z.ns || '') === NUM.ns && (z.nf || 0) === NUM.nf).map(z => z.n)) + 1; if (NUM.np) a.np = NUM.np; if (NUM.ns) a.ns = NUM.ns; if (NUM.nf) a.nf = NUM.nf; } } }
