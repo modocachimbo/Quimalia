@@ -18,12 +18,12 @@ function barraAt() {
   nav.innerHTML = secc('Tabla') + '<hr>' + conv('A') + conv('Cq') + elVis.map(el).join('') + `<button data-fly="mas" class="mas" title="Más átomos y botones" aria-label="Más átomos y botones">${svgM('<path d="m6 6 6 5 6-5M6 13l6 5 6-5"/>', 17)}</button><hr>` + (ve('T') ? boton(secN('Texto'), 0) : '') + conv('etq') + conv('q') + (ve('lp') ? boton(secN('Par libre'), 0) : '') + (ve('prop') ? boton(secN('Propiedades del átomo'), 0) : '') + (ve('num') ? acciones(['numerar']) : '');
   nav.querySelectorAll('[title^="Átomo de"]').forEach(b => { b.classList.add('at'); if ('CHNO'.includes(b.textContent)) b.classList.add('prin'); }); marcaAt();
 }
-function marcaAt() { $('#atomos .mas')?.classList.toggle('on', tool.t === 'el' && elMas.includes(tool.el)); }
+function marcaAt() { $('#atomos .mas')?.classList.toggle('on', (tool.t === 'el' && elMas.includes(tool.el)) || (MODOS.includes(tool.t) && elMas.includes(elAct))); }
 function cierraFly() { const v = $('#volante'); if (v) v.hidden = true; }
 function abreFly(k, de) {
   const v = $('#volante'), r = de.getBoundingClientRect(); v.className = k === 'mas' ? 'gmas' : 'g' + k; v.dataset.k = k;
   v.innerHTML = k === 'mas' ? `<div class="gels">${elMas.map(e => boton(secN('Átomos'), elsBarra().indexOf(e))).join('')}</div><button class="txt" data-cmd="tabla">Buscar en la tabla periódica</button><button class="txt" data-cmd="botonesat">Elegir qué botones se ven</button>` : TOOLS[secN(FLY[k])][1].map(([, , t], i) => boton(secN(FLY[k]), i).replace('</button>', `<em>${esc(t.split(':')[0])}</em></button>`)).join('');
-  v.hidden = false; $$('#volante [data-t]').forEach(b => { const [i, j] = b.dataset.t.split(',').map(Number); b.classList.toggle('on', JSON.stringify(TOOLS[i][1][j][0]) === JSON.stringify(tool)); });
+  v.hidden = false; $$('#volante [data-t]').forEach(b => { const [i, j] = b.dataset.t.split(',').map(Number); b.classList.toggle('on', elegido(TOOLS[i][1][j][0])); });
   const w = v.offsetWidth, h = v.offsetHeight; if (innerWidth <= 860) { v.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left)) + 'px'; v.style.top = Math.max(6, r.top - h - 6) + 'px'; } else { v.style.left = r.right + 5 + 'px'; v.style.top = Math.max(6, Math.min(innerHeight - h - 6, r.top - 5)) + 'px'; }
 }
 function montarAt() {
