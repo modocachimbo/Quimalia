@@ -48,14 +48,15 @@ function dibDes(p, vis, col) {
 const curvasD = (Q, ce) => Q.length < 3 ? 'M' + Q.map(xy).join('L') : 'M' + xy(Q[0]) + curvas(Q, ce).map(c => 'C' + xy(c[1]) + ' ' + xy(c[2]) + ' ' + xy(c[3])).join('');
 
 // --- vista previa de anillos, radicales y grupos antes del clic ---
-const conFan = () => ['ring', 'rad2'].includes(tool.t) || (tool.t === 'el' && !!GRUPOS[tool.el]);
+const conFan = () => ['ring', 'rad2', 'sis'].includes(tool.t) || esGr();
 function pintaFan() {
-  if (!fanU || arrastre || !conFan()) return ''; const p = P(), k = tocar(...fanU, true), q = { a: {}, b: {}, o: {} }, s0 = D.sig, c0 = colAct; if (k?.[0] === 'b' && tool.t !== 'ring') return '';
+  if (!fanU || arrastre || !conFan()) return ''; const p = P(), k = tocar(...fanU, true), q = { a: {}, b: {}, o: {} }, s0 = D.sig, c0 = colAct;
   for (const i in p.a) q.a[i] = { ...p.a[i] }; for (const i in p.b) q.b[i] = { ...p.b[i] }; const solo = new Set();
   try {
-    colAct = '#4f46e5'; if (tool.t === 'ring') ponerAnillo(q, tool.n, tool.ar, ...fanU, k); else if (tool.t === 'rad2') ponerRad(q, tool.smi, ...fanU, k?.slice(1)); else if (k) { const a = q.a[k.slice(1)]; a.el = tool.el; a.c = colAct; delete a.sol; solo.add(k); } else nuevoAtomo(q, ...fanU, tool.el);
-    for (const i in q.a) if (!p.a[i]) solo.add('a' + i); const otros = new Set(); for (const i in q.b) { const b = q.b[i]; if (!p.b[i] || b.o !== p.b[i].o) { b.c = colAct; delete b.sol; solo.add('b' + i); for (const j of [b.a, b.b]) if (p.a[j] && !solo.has('a' + j)) otros.add(j); } }
-    let r = {}; if (otros.size) { for (const j of otros) { solo.add('a' + j); q.a[j] = { ...q.a[j], c: '#4f46e500' }; for (const f of ['n', 'nt', 'mp', 'lp', 'rad', 'h0']) delete q.a[j][f]; } } return `<g opacity=".55" pointer-events="none" id="fan">${dibujar(q, { ver: 'profe', solo })}</g>`;
+    colAct = '#4f46e5'; if (ponerHerr(q, ...fanU, k)) return ''; const otros = new Set();
+    for (const i in q.a) if (!p.a[i] || q.a[i].el !== p.a[i].el) solo.add('a' + i); for (const i in q.b) { const b = q.b[i]; if (!p.b[i] || b.o !== p.b[i].o) { b.c = colAct; delete b.sol; solo.add('b' + i); for (const j of [b.a, b.b]) if (p.a[j] && !solo.has('a' + j)) otros.add(j); } }
+    for (const j of otros) { solo.add('a' + j); q.a[j] = { ...q.a[j], c: '#4f46e500' }; for (const f of ['n', 'nt', 'mp', 'lp', 'rad', 'h0', 'q', 'sol']) delete q.a[j][f]; }
+    return `<g opacity=".55" pointer-events="none" id="fan">${dibujar(q, { ver: 'profe', solo })}</g>`;
   } finally { D.sig = s0; colAct = c0; }
 }
 const pintaPend = () => pendA && P().a[pendA] && ['map', 'des'].includes(tool.t) ? `<circle cx="${P().a[pendA].x}" cy="${P().a[pendA].y}" r="11" fill="#c6283922" stroke="#c62839" stroke-width="1.500"/>` : '';
@@ -238,4 +239,4 @@ const sinMol = () => enInf() ? !dd || !Object.keys(P().a).length : !Object.keys(
 // --- barra ---
 Object.assign(FLY, { enl2: 'Otros enlaces', fle: 'Flechas', ele: 'Flechas de electrones' });
 const convB = k => `<span class="conv" data-fly="${k}">${boton(secN(FLY[k]), FL[k] || 0)}<i></i></span>`;
-const barraEst = () => secc('Editar') + acciones(['lazo']) + secc('Borrar') + '<i></i>' + secc('Formas de dibujar') + '<i></i>' + secc('Enlaces') + convB('enl2') + secc('Configuración') + secc('Deslocalizado') + secc('Enlace al frente') + '<i></i>' + convB('fle') + convB('ele') + secc('Más') + acciones(['condic', 'tabreac']) + secc('Mapa') + acciones(['polim']) + '<i></i>' + secc('Posición por enlace') + acciones(['girai', 'girad', 'voltx', 'volty']) + '<i></i>' + acciones(['ordenar', 'hs', 'taut']) + secc('Tijeras') + acciones(['ver3d', 'aminos']);
+const barraEst = () => secc('Editar') + acciones(['lazo']) + secc('Borrar') + '<i></i>' + secc('Formas de dibujar') + '<i></i>' + secc('Enlaces') + convB('enl2') + secc('Configuración') + secc('Deslocalizado') + secc('Enlace al frente') + '<i></i>' + convB('fle') + convB('ele') + secc('Más') + acciones(['condic', 'tabreac']) + secc('Mapa') + acciones(['polim']) + '<i></i>' + secc('Posición por enlace') + acciones(['girai', 'girad', 'voltx', 'volty']) + '<i></i>' + acciones(['instante', 'ordenar', 'hs', 'taut']) + secc('Tijeras') + acciones(['ver3d', 'aminos']);

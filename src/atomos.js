@@ -1,9 +1,9 @@
 // ===== Barra de átomos: comodines, tipos de enlace, etiquetas, propiedades y numeración =====
 const ELBASE = ['C', 'H', 'N', 'O', 'F', 'Na', 'Si', 'P', 'S', 'Cl', 'K', 'Br'], ELMAS = ['I', 'B', 'Al', 'Mg', 'Ca', 'D'];
 const ATX = [['A', 'Átomo cualquiera'], ['Cq', 'Tipo de enlace'], ['T', 'Texto'], ['etq', 'Etiqueta del átomo'], ['q', 'Carga y radicales'], ['lp', 'Par de electrones'], ['prop', 'Propiedades del átomo'], ['num', 'Numerar átomos']];
-const AT = { oc: [], ex: [] }, FL = {}; // botones ocultos, elementos agregados y última opción usada de cada grupo
+const AT = { oc: [], ex: [], gr: [], go: [] }, FL = {}; // botones ocultos, elementos agregados y última opción usada de cada grupo
 const FLY = { A: 'Átomo cualquiera', Cq: 'Enlace cualquiera', q: 'Electrones y carga', etq: 'Etiquetas' };
-const leeAT = g => { if (!g) return; if (Array.isArray(g.ex)) AT.ex = g.ex.filter(e => SIM.includes(e) || ISO[e]).slice(0, 30); if (Array.isArray(g.oc)) AT.oc = g.oc.map(String).slice(0, 60); };
+const leeAT = g => { if (!g) return; if (Array.isArray(g.ex)) AT.ex = g.ex.filter(e => SIM.includes(e) || ISO[e]).slice(0, 30); if (Array.isArray(g.oc)) AT.oc = g.oc.map(String).slice(0, 60); for (const k of ['gr', 'go']) if (Array.isArray(g[k])) AT[k] = g[k].map(String).slice(0, 20); };
 const secN = n => TOOLS.findIndex(t => t[0] === n), elsBarra = () => [...ELBASE, ...ELMAS, ...AT.ex], ESCONDE = ['K', 'Na', 'Si', 'Br', 'F', 'P', 'Cl', 'S', 'H', 'O', 'N'];
 const etqs = () => { try { const g = JSON.parse(localStorage.getItem('quimalia-etiquetas') || '[]'); return Array.isArray(g) ? g.filter(x => typeof x === 'string').slice(0, 60) : []; } catch { return []; } };
 let elVis = [], elMas = [];
@@ -22,16 +22,16 @@ function marcaAt() { $('#atomos .mas')?.classList.toggle('on', (tool.t === 'el' 
 function cierraFly() { const v = $('#volante'); if (v) v.hidden = true; }
 function abreFly(k, de) {
   const v = $('#volante'), r = de.getBoundingClientRect(); v.className = k === 'mas' ? 'gmas' : 'g' + k; v.dataset.k = k;
-  v.innerHTML = k === 'mas' ? `<div class="gels">${elMas.map(e => boton(secN('Átomos'), elsBarra().indexOf(e))).join('')}</div><button class="txt" data-cmd="tabla">Buscar en la tabla periódica</button><button class="txt" data-cmd="botonesat">Elegir qué botones se ven</button>` : TOOLS[secN(FLY[k])][1].map(([, , t], i) => boton(secN(FLY[k]), i).replace('</button>', `<em>${esc(t.split(':')[0])}</em></button>`)).join('');
+  v.innerHTML = k === 'masg' ? flyGr() : k === 'mas' ? `<div class="gels">${elMas.map(e => boton(secN('Átomos'), elsBarra().indexOf(e))).join('')}</div><button class="txt" data-cmd="tabla">Buscar en la tabla periódica</button><button class="txt" data-cmd="botonesat">Elegir qué botones se ven</button>` : TOOLS[secN(FLY[k])][1].map(([, , t], i) => boton(secN(FLY[k]), i).replace('</button>', `<em>${esc(t.split(':')[0])}</em></button>`)).join('');
   v.hidden = false; $$('#volante [data-t]').forEach(b => { const [i, j] = b.dataset.t.split(',').map(Number); b.classList.toggle('on', elegido(TOOLS[i][1][j][0])); });
-  const w = v.offsetWidth, h = v.offsetHeight; if (innerWidth <= 860) { v.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left)) + 'px'; v.style.top = Math.max(6, r.top - h - 6) + 'px'; } else if (de.closest('.barra')) { v.style.left = Math.min(innerWidth - w - 6, r.left) + 'px'; v.style.top = r.bottom + 5 + 'px'; } else { v.style.left = r.right + 5 + 'px'; v.style.top = Math.max(6, Math.min(innerHeight - h - 6, r.top - 5)) + 'px'; }
+  const w = v.offsetWidth, h = v.offsetHeight; if (innerWidth <= 860) { v.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left)) + 'px'; v.style.top = Math.max(6, r.top - h - 6) + 'px'; } else if (de.closest('#grupos')) { v.style.left = r.left - w - 5 + 'px'; v.style.top = Math.max(6, Math.min(innerHeight - h - 6, r.top - 5)) + 'px'; } else if (de.closest('.barra')) { v.style.left = Math.min(innerWidth - w - 6, r.left) + 'px'; v.style.top = r.bottom + 5 + 'px'; } else { v.style.left = r.right + 5 + 'px'; v.style.top = Math.max(6, Math.min(innerHeight - h - 6, r.top - 5)) + 'px'; }
 }
 function montarAt() {
   const v = document.createElement('div'); v.id = 'volante'; v.hidden = true; document.body.append(v); try { leeAT(JSON.parse(localStorage.getItem('quimalia-espacio'))?.at); } catch { } barraAt();
   document.addEventListener('pointerdown', e => { if (!e.target.closest('#volante,[data-fly]')) cierraFly(); });
   document.addEventListener('click', e => { // corre después del manejador general, que ya eligió la herramienta
     const f = e.target.closest('.tira [data-fly],.barra .me [data-fly]'); if (f) { const k = f.dataset.fly, ab = !v.hidden && v.dataset.k === k; return ab ? cierraFly() : abreFly(k, f); }
-    if (!e.target.closest('#volante button')) return; const t = e.target.closest('[data-t]'); if (t && FLY[v.dataset.k]) { FL[v.dataset.k] = +t.dataset.t.split(',')[1]; barraAt(); barraDib(); $('#barra2 .me').innerHTML = barraEst(); } cierraFly(); todo();
+    if (!e.target.closest('#volante button')) return; const t = e.target.closest('[data-t]'); if (t && FLY[v.dataset.k]) { FL[v.dataset.k] = +t.dataset.t.split(',')[1]; barraAt(); barraDib(); barraGr(); $('#barra2 .me').innerHTML = barraEst(); } cierraFly(); todo();
   });
   addEventListener('resize', barraAt); addEventListener('keydown', e => { if (e.key === 'Escape') cierraFly(); });
 }

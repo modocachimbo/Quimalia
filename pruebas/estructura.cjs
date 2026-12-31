@@ -20,7 +20,7 @@ q=await pon('C[C@H](N)C(=O)O');const s0=await smi(q);await tool('Poner horizonta
 // al frente
 await ev(()=>{const e=__ed,p=e.P();for(const [x,y] of [[200,200],[260,260],[260,200],[200,260]])p.a[e.D.sig++]={x,y,el:'C'};const k=Object.keys(p.a);p.b[e.D.sig++]={a:+k[0],b:+k[1],o:1,st:''};p.b[e.D.sig++]={a:+k[2],b:+k[3],o:1,st:''};e.todo()});await tool('Enlace al frente');await clic(215,215);ok('corta el de atrás',await ev(()=>document.querySelectorAll('#lienzo path[stroke="#fff"]').length),1);await limpio();
 // tijeras
-q=await pon('CCO');await tool('Cortar un enlace');await clic(...await med(0));ok('dos partes',await ev(()=>[...document.querySelectorAll('.tarj b')].map(b=>b.textContent).sort()),['CH3','CH3O']);await foto('e-tij');await p.click('#tj1');ok('las escribe',await ev(()=>Object.values(__ed.P().o).map(o=>o.s).sort()),['CH3 = 15,04','CH3O = 31,03']);await limpio();
+q=await pon('CCO');await tool('Cortar un enlace');await clic(...await med(0));await p.waitForSelector('.tarj b');ok('dos partes',await ev(()=>[...document.querySelectorAll('.tarj b')].map(b=>b.textContent).sort()),['CH3','CH3O']);await foto('e-tij');await p.click('#tj1');ok('las escribe',await ev(()=>Object.values(__ed.P().o).map(o=>o.s).sort()),['CH3 = 15,04','CH3O = 31,03']);await limpio();
 // polímero
 q=await pon('CCCC');await ev(q=>{__ed.sel.clear();__ed.sel.add('a'+q[1]);__ed.sel.add('a'+q[2]);__ed.todo()},q);await p.click('#barra2 [data-cmd=polim]');ok('corchetes con n',await ev(()=>Object.values(__ed.P().o).map(o=>[o.t,o.bot])),[['corch','n']]);await foto('e-pol');await limpio();
 // mapa, condiciones y cálculos

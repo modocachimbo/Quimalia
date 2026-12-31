@@ -418,12 +418,12 @@ function borrar(p, ks) {
   for (const k of ks) { if (k[0] === 'a') for (const i in p.b) if (p.b[i].a == k.slice(1) || p.b[i].b == k.slice(1)) delete p.b[i]; delete p[k[0]][k.slice(1)]; }
   hov = null;
 }
-function ponerAnillo(p, n, arom, x, y, k) {
+function ponerAnillo(p, n, arom, x, y, k, inv) { // inv: al otro lado del enlace
   const R = BL / (2 * Math.sin(Math.PI / n)); let pts = [], cx = x, cy = y, t0 = n === 4 ? -Math.PI / 4 : n % 2 || n === 6 ? -Math.PI / 2 : -Math.PI / 2 + Math.PI / n;
   if (k?.[0] === 'a') { const a = p.a[k.slice(1)], t = grafo(p)[k.slice(1)].length === 1 ? Math.atan2(a.y - p.a[grafo(p)[k.slice(1)][0].n].y, a.x - p.a[grafo(p)[k.slice(1)][0].n].x) : mejorAngulo(p, k.slice(1)); cx = a.x + R * Math.cos(t); cy = a.y + R * Math.sin(t); t0 = t + Math.PI; for (let j = 0; j < n; j++) pts.push([cx + R * Math.cos(t0 + j * 2 * Math.PI / n), cy + R * Math.sin(t0 + j * 2 * Math.PI / n)]); }
   else if (k?.[0] === 'b') {
     const b = p.b[k.slice(1)], A = p.a[b.a], B = p.a[b.b], L = dist(A.x, A.y, B.x, B.y), ap = L / (2 * Math.tan(Math.PI / n)), R2 = L / (2 * Math.sin(Math.PI / n)), nx = -(B.y - A.y) / L, ny = (B.x - A.x) / L, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
-    const den = s => Object.entries(p.a).filter(([i, q]) => i != b.a && i != b.b && dist(q.x, q.y, mx + s * nx * ap, my + s * ny * ap) < R2 * 1.15).length, d1 = den(1), d2 = den(-1), s = d1 < d2 ? 1 : d2 < d1 ? -1 : Math.sign((x - mx) * nx + (y - my) * ny) || 1;
+    const den = s => Object.entries(p.a).filter(([i, q]) => i != b.a && i != b.b && dist(q.x, q.y, mx + s * nx * ap, my + s * ny * ap) < R2 * 1.15).length, d1 = den(1), d2 = den(-1), s = (d1 < d2 ? 1 : d2 < d1 ? -1 : Math.sign((x - mx) * nx + (y - my) * ny) || 1) * (inv ? -1 : 1);
     cx = mx + s * nx * ap; cy = my + s * ny * ap; const ta = Math.atan2(A.y - cy, A.x - cx), tb = Math.atan2(B.y - cy, B.x - cx), dir = Math.sin(tb - ta) > 0 ? 1 : -1;
     for (let j = 0; j < n; j++) { const t = ta + dir * j * 2 * Math.PI / n; pts.push([cx + R2 * Math.cos(t), cy + R2 * Math.sin(t)]); }
   } else for (let j = 0; j < n; j++) pts.push([cx + R * Math.cos(t0 + j * 2 * Math.PI / n), cy + R * Math.sin(t0 + j * 2 * Math.PI / n)]);
@@ -518,6 +518,7 @@ function arriba(e) {
   const A = arrastre; if (!A) return; arrastre = null; const p = P(), { x, y, k } = A, i = k?.slice(1);
   if (A.modo === 'caja') sel = new Set(conGrupo(sel));
   if (A.modo === 'mover') { if (!A.movido && A.yaSel && !e.shiftKey && (k[0] !== 'o' || item(p, k)?.g) && sel.size > 1) { sel = new Set([k]); } else if (A.movido && A.at.length) fusionar(p, A.at); }
+  else if (A.modo === 'el' && esGr() && !A.fin) { const t = ponerHerr(p, x, y, k); if (t) avisar(t); }
   else if (A.modo === 'bond' || A.modo === 'el') {
     const o = tool.o || 1, st = tool.st || '', nel = A.modo === 'el' ? tool.el : 'C', ex = A.modo === 'el' && tool.ver ? { ver: 1 } : {};
     if (A.fin) { const a = k ? i : nuevoAtomo(p, x, y, 'C'), b = A.fin.k || nace(p, a, A.fin.x, A.fin.y, nel, ex); unirAt(p, a, b, o, st); }
@@ -527,8 +528,7 @@ function arriba(e) {
     else { const a = nuevoAtomo(p, x - BL * .433, y + BL / 4); unirAt(p, a, nuevoAtomo(p, x + BL * .433, y - BL / 4), o, st); }
   } else if (A.modo === 'cont') clicCont(A, p, e);
   else if (A.modo === 'chain') { if (A.pts) { let a = k?.[0] === 'a' ? i : nuevoAtomo(p, x, y); for (const [n, [u, v]] of A.pts.entries()) { const j = Object.keys(p.a).find(q => q != a && dist(p.a[q].x, p.a[q].y, u, v) < 8) || nace(p, a, u, v, n === A.pts.length - 1 ? elAct : 'C'); unirAt(p, a, j); a = j; } } else avisar('Arrastra para dibujar la cadena; verás el número de carbonos'); }
-  else if (A.modo === 'ring') ponerAnillo(p, tool.n, tool.ar, x, y, k);
-  else if (A.modo === 'rad2') { if (k?.[0] === 'b') avisar('Haz clic sobre un átomo o en un espacio vacío'); else ponerRad(p, tool.smi, x, y, i); }
+  else if (['ring', 'rad2', 'sis'].includes(A.modo)) { const t = ponerHerr(p, x, y, k); if (t) avisar(t); }
   else if (A.modo === 'num') { if (k?.[0] !== 'a') avisar('Haz clic en los átomos en el orden en que quieres numerarlos'); else { const a = p.a[i]; if (numTxt(a)) for (const f of ['n', 'np', 'ns', 'nf', 'nt']) delete a[f]; else { a.n = Math.max(NUM.ini - 1, ...[...componente(p, [i])].map(j => p.a[j]).filter(z => z.n && (z.np || '') === NUM.np && (z.ns || '') === NUM.ns && (z.nf || 0) === NUM.nf).map(z => z.n)) + 1; if (NUM.np) a.np = NUM.np; if (NUM.ns) a.ns = NUM.ns; if (NUM.nf) a.nf = NUM.nf; } } }
   else if (['enl', 'lis', 'etq', 'rn', 'h0', 'qr', 'prop'].includes(A.modo)) { if (clicAt(A, p, k, i)) return todo(); }
   else if (POST.includes(A.modo)) { if (clicEst(A, p, k, i)) return todo(); }
