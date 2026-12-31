@@ -295,3 +295,5 @@ body.inf.ddib #barra2 :is(.me,.md) *{order:2}
 #grupos button{white-space:nowrap}#grupos .lg{font-size:10px;letter-spacing:-.3px}#grupos .lg2{font-size:9px}
 #dlg.alq{width:min(1180px,96vw);height:min(94dvh,760px)}.alqg svg line,.alqg svg path{stroke-width:1.700px}.alqg:not(.dos2){grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.alqg button:not(.fun){flex-direction:column;height:154px;padding:8px 8px 9px;gap:4px}.alqg button:not(.fun) svg{order:-1;width:100%;height:auto;flex:1;min-height:0}.alqg button:not(.fun)>span{flex:none;text-align:center;width:100%;gap:1px;margin-top:auto}.alqg button:not(.fun) b{font-size:13px}.alqg .fun{height:92px}.alqg .fun svg{width:120px;height:78px}
 .alq .bc{margin-left:auto}
+.eb{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0;line-height:1.250}.eb b{white-space:nowrap}.eb small{font-size:13px;color:inherit;overflow-wrap:anywhere}#dlg .ebot .chk{align-items:center;min-height:36px}
+.ebot .chk input{flex:none}
