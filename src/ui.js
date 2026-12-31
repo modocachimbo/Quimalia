@@ -19,7 +19,7 @@ function editarTexto(id, ini = {}) {
 }
 function tablaPeriodica() {
   const pos = z => { if (z >= 57 && z <= 71) return [9, z - 57 + 4]; if (z >= 89 && z <= 103) return [10, z - 89 + 4]; if (z === 1) return [1, 1]; if (z === 2) return [1, 18]; for (const [f, a, b] of [[2, 3, 10], [3, 11, 18], [4, 19, 36], [5, 37, 54], [6, 55, 86], [7, 87, 118]]) if (z <= b) { const n = z - a + 1, l = b - a + 1; if (l === 8) return [f, n <= 2 ? n : n + 10]; if (l === 18) return [f, n]; return [f, n <= 2 ? n : n - 14]; } };
-  dialogo(`<h2>Tabla periódica</h2><div class="tabla">${SIM.map((s, k) => { const [f, c] = pos(k + 1); return `<button data-el="${s}" title="${k + 1}" style="grid-row:${f};grid-column:${c}">${s}</button>`; }).join('')}</div><div class="pie"><button id="tp0">Cancelar</button></div>`, 'tp');
+  dialogo(`<h2>Tabla periódica</h2><div class="tabla">${SIM.map((s, k) => { const [f, c] = pos(k + 1); return `<button data-el="${s}" title="${k + 1}" style="grid-row:${f};grid-column:${c}">${s}</button>`; }).join('')}</div><div class="dos" style="grid-template-columns:repeat(4,1fr);margin-top:12px">${[['R', 'R'], ["R'", 'R′'], ['X', 'X (halógeno)'], ['Ar', 'Ar (arilo)']].map(([e, t]) => `<button data-el="${e}">${t}</button>`).join('')}</div><div class="pie"><button id="tp0">Cancelar</button></div>`, 'tp');
   $('#tp0').onclick = () => dlg.close(); dlg.querySelectorAll('[data-el]').forEach(b => b.onclick = () => { dlg.close(); usar({ t: 'el', el: b.dataset.el }); });
 }
 
@@ -28,17 +28,27 @@ const ic = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</sv
 const TOOLS = [
   ['Editar', [[{ t: 'sel' }, ic('<path d="M6 3v15l4-4 3 6 2.5-1.2L12.6 13H18z"/>'), 'Seleccionar y mover (Esc)', 2], [{ t: 'del' }, ic('<path d="M9 19 4 14 14 4l6 6-9 9zM9 9l6 6M9 19h11"/>'), 'Borrar', 2]]],
   ['Enlaces', [[{ t: 'bond', o: 1 }, ic('<path d="M5 19 19 5"/>'), 'Enlace simple (repite el clic: doble, triple)'], [{ t: 'bond', o: 2 }, ic('<path d="M4 17 17 4M8 20 20 8"/>'), 'Enlace doble'], [{ t: 'bond', o: 3 }, ic('<path d="M3 16 16 3M5.500 18.500l13-13M8 21 21 8"/>'), 'Enlace triple'], [{ t: 'chain' }, ic('<path d="m2 15 5-6 5 6 5-6 5 6"/>'), 'Cadena de carbonos (arrastra)'], [{ t: 'bond', o: 1, st: 'up' }, ic('<path d="M5 19 16 5l4 4z" fill="currentColor"/>'), 'Cuña: hacia adelante', 2], [{ t: 'bond', o: 1, st: 'down' }, ic('<path d="m5 18 1 1M7.500 14.500l2 2M10 11l3 3M12.500 7.500l4 4M15 4l5 5"/>'), 'Cuña punteada: hacia atrás', 2]]],
-  ['Anillos', [[{ t: 'ring', n: 6, ar: 1 }, poli(6, '<path d="M12 6.300 17 9.200M17 14.800 12 17.700M7 14.800V9.200"/>'), 'Benceno'], [{ t: 'ring', n: 6 }, poli(6), 'Ciclohexano'], [{ t: 'ring', n: 5 }, poli(5), 'Ciclopentano'], [{ t: 'ring', n: 4 }, poli(4), 'Ciclobutano'], [{ t: 'ring', n: 3 }, poli(3), 'Ciclopropano'], [{ t: 'ring', n: 7 }, poli(7), 'Cicloheptano'], [{ t: 'ring', n: 8 }, poli(8), 'Ciclooctano']]],
-  ['Átomos', [...['C', 'H', 'N', 'O', 'S', 'P', 'F', 'Cl', 'Br', 'I', 'Na', 'K', 'Li', 'Mg', 'Si', 'B'].map(e => [{ t: 'el', el: e }, e, 'Átomo de ' + e]), ['tabla', '•••', 'Tabla periódica (F7)', 2]]],
-  ['Grupos', [[{ t: 'el', el: 'C', ver: 1 }, 'CH<sub>3</sub>', 'Carbono con sus hidrógenos escritos', 2], ...['COOH', 'CHO', 'CONH2', 'CN', 'NO2', 'OCH3', 'SO3H', 'C2H5', 'C6H5', 'R', 'X'].map(e => [{ t: 'el', el: e }, e.replace(/\d/g, '<sub>$&</sub>'), 'Grupo ' + e, e.length > 2 ? 2 : 1])]],
+  ['Anillos', [[{ t: 'ring', n: 4 }, poli(4), 'Ciclobutano'], [{ t: 'ring', n: 3 }, poli(3), 'Ciclopropano'], [{ t: 'ring', n: 6, ar: 1 }, poli(6, '<path d="M12 6.300 17 9.200M17 14.800 12 17.700M7 14.800V9.200"/>'), 'Benceno'], [{ t: 'ring', n: 6 }, poli(6), 'Ciclohexano'], [{ t: 'ring', n: 5 }, poli(5), 'Ciclopentano']]],
+  ['Anillos grandes', [[{ t: 'ring', n: 7 }, poli(7), 'Cicloheptano'], [{ t: 'ring', n: 8 }, poli(8), 'Ciclooctano']]],
+  ['Tabla', [['tabla', ic('<path d="M2 9h4v11h12V9h4v11H6M2 9v11h4M2 14.500h20M10 14v6M14 14v6"/><path class="r" d="M8 3h8v8H8zM10.500 5v4h3"/>'), 'Tabla periódica (F7)']]],
+  ['Átomos', ['C', 'H', 'N', 'O', 'F', 'Na', 'Si', 'P', 'S', 'Cl', 'K', 'Br'].map(e => [{ t: 'el', el: e }, e, 'Átomo de ' + e])],
+  ['Aldehído', [[{ t: 'el', el: 'CHO' }, 'CHO', 'Grupo CHO']]],
+  ['Radicales', [['t-Bu', 'terc-butilo'], ['i-Pr', 'isopropilo'], ['COCH3', 'acetilo']].map(([t, n]) => [{ t: 'rad2', smi: RADL.find(r => r.txt === t).smi, nom: n }, subs(t), 'Radical ' + n])],
+  ['Ácido', [[{ t: 'el', el: 'COOH' }, 'COOH', 'Grupo COOH']]],
+  ['Benzoílo', [[{ t: 'rad2', smi: RADL.find(r => r.txt === 'COPh').smi, nom: 'benzoílo' }, 'COPh', 'Radical benzoílo']]],
+  ['Nitro', [[{ t: 'el', el: 'NO2' }, 'NO<sub>2</sub>', 'Grupo NO2']]],
+  ['Grupos', [[{ t: 'el', el: 'C', ver: 1 }, 'CH<sub>3</sub>', 'Carbono con sus hidrógenos escritos'], ...['OCH3', 'CONH2', 'CN', 'SO3H', 'C2H5', 'C6H5', 'R', 'X'].map(e => [{ t: 'el', el: e }, e.replace(/\d/g, '<sub>$&</sub>'), 'Grupo ' + e])]],
   ['Electrones y carga', [[{ t: 'q', d: 1 }, ic('<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'), 'Carga positiva'], [{ t: 'q', d: -1 }, ic('<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>'), 'Carga negativa'], [{ t: 'lp' }, ic('<circle cx="8" cy="12" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/>'), 'Par de electrones libres'], [{ t: 'rad' }, ic('<circle cx="12" cy="12" r="2.200" fill="currentColor"/>'), 'Electrón desapareado (radical)']]],
   ['Reacciones', [[{ t: 'arrow', k: 'fwd' }, ic('<path d="M3 12h17M15 7l5 5-5 5"/>'), 'Flecha de reacción'], [{ t: 'arrow', k: 'eq' }, ic('<path d="M3 10h18l-5-4M21 14H3l5 4"/>'), 'Equilibrio'], [{ t: 'arrow', k: 'res' }, ic('<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>'), 'Resonancia'], [{ t: 'arrow', k: 'retro' }, ic('<path d="M3 9.500h13M3 14.500h13M14 5l7 7-7 7"/>'), 'Retrosíntesis'], [{ t: 'curve' }, ic('<path d="M4 18C5 6 17 4 19 15M15 12l4 4 3-5"/>'), 'Movimiento de un par de electrones'], [{ t: 'curve', k: 'half' }, ic('<path d="M4 18C5 6 17 4 19 15M15 12l4 4"/>'), 'Movimiento de un electrón'], ['mas', '+', 'Signo más']]],
-  ['Hoja', [[{ t: 'text' }, 'Texto', 'Texto o fórmula', 2], [{ t: 'text', num: 1 }, '1. …', 'Enunciado numerado', 2], [{ t: 'line' }, ic('<path d="M3 17h18"/>'), 'Línea para responder', 2], [{ t: 'rect' }, ic('<rect x="3" y="6" width="18" height="12"/>'), 'Recuadro para responder', 2], [{ t: 'rect', k: 'oval' }, ic('<ellipse cx="12" cy="12" rx="9" ry="6"/>'), 'Óvalo para resaltar']]]
+  ['Texto', [[{ t: 'text' }, '<b class="tt">T</b>', 'Texto o fórmula'], [{ t: 'text', num: 1 }, '1.', 'Enunciado numerado']]],
+  ['Hoja', [[{ t: 'line' }, ic('<path d="M3 17h18"/>'), 'Línea para responder'], [{ t: 'rect' }, ic('<rect x="3" y="6" width="18" height="12"/>'), 'Recuadro para responder'], [{ t: 'rect', k: 'oval' }, ic('<ellipse cx="12" cy="12" rx="9" ry="6"/>'), 'Óvalo para resaltar']]]
 ];
 const boton = (a, b) => { const [, i, t] = TOOLS[a][1][b]; return `<button data-t="${a},${b}" title="${esc(t)}" aria-label="${esc(t)}">${i.startsWith('<svg') ? i : `<span>${i}</span>`}</button>`; };
 const secc = n => { const a = TOOLS.findIndex(t => t[0] === n); return TOOLS[a][1].map((_, b) => boton(a, b)).join(''); };
-$('#barra2').innerHTML = ['Editar', 'Enlaces', 'Electrones y carga', 'Reacciones', 'Hoja'].map(secc).join('<i></i>');
-$('#atomos').innerHTML = secc('Átomos'); $('#grupos').innerHTML = `<button data-cmd="radicales" title="Tabla de radicales (F6)" aria-label="Tabla de radicales">${ic('<path d="M3 4h18v16H3zM3 9.500h18M3 15h18M9 4v16M15 4v16"/>')}</button><hr>` + secc('Anillos') + '<hr>' + secc('Grupos');
+$('#barra2').innerHTML = secc('Editar') + '<i></i><span class="me">' + secc('Enlaces') + '</span><span class="md">' + secc('Hoja') + '</span><i></i>' + secc('Reacciones') + '<i></i><span class="me">' + acciones(['ordenar', 'hs', 0, 'girai', 'girad', 'voltx', 'volty', 0, 'agrandar', 'reducir', 0, 'aminos']) + '</span><span class="md">' + acciones(['agrandar', 'reducir', 0, 'alizq', 'almed', 'aldist', 0, 'encabezado', 'enunciado']) + '</span>';
+$('#atomos').innerHTML = secc('Tabla') + '<hr>' + secc('Átomos') + '<hr>' + boton(TOOLS.findIndex(t => t[0] === 'Texto'), 0) + secc('Electrones y carga') + acciones(['numerar']);
+$('#grupos').innerHTML = acciones(['vermol', 0, 'radicales']).replace('<i></i>', '<hr>') + ['Aldehído', 'Anillos', 'Radicales', 'Ácido', 'Benzoílo', 'Nitro'].map(secc).join('') + '<hr>' + acciones(['tablagrupos']);
+$('#atomos').querySelectorAll('[title^="Átomo"]').forEach(b => b.classList.add('at'));
 document.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const [i, j] = b.dataset.t.split(',').map(Number), t = TOOLS[i][1][j][0]; if (t === 'tabla') tablaPeriodica(); else if (t === 'mas') { const c = unir(claves(P()).filter(k => sel.has(k)).map(k => caja(P(), k, 9))), n = nid(); P().o[n] = { t: 'text', s: '+', size: 22, x: c ? Math.min(c[2] + 20, W() - 60) : W() / 2, y: c ? (c[1] + c[3]) / 2 - 15 : 120 }; usar({ t: 'sel' }); sel = new Set(['o' + n]); hecho(); } else { usar(t); todo(); } });
 montarEspacio();
 function usar(t) { tool = t; if (t.t !== 'sel') sel.clear(); hov = null; }
@@ -84,7 +94,7 @@ const TIPOS = { nombrar: 'Escribe el nombre de los siguientes compuestos.', dibu
 $('#t-ejer').innerHTML = `<h3>Generar un ejercicio</h3><label class="campo"><span>Tipo</span><select id="et"><option value="nombrar">Nombrar estructuras</option><option value="dibujar">Dibujar a partir del nombre</option><option value="formula">Fórmula molecular y masa molar</option><option value="grupo">Reconocer la función química</option></select></label>
 <label class="campo"><span>Tema</span><select id="ec"><option value="">Orgánica variada</option>${CATS.map(c => `<option>${c}</option>`).join('')}</select></label>
 <label class="campo"><span>Cantidad de compuestos</span><input id="en" type="number" min="1" max="24" value="6"></label><button class="pri ancho" data-cmd="generar">Agregar a la hoja</button><p class="nota" style="margin-top:8px">Se eligen al azar, con las respuestas en rojo. En la versión del alumno, las respuestas desaparecen.</p>
-<h3>Armar a mano</h3><div class="dos"><button data-cmd="encabezado">Encabezado</button><button data-cmd="enunciado">Enunciado</button></div><p class="nota">Los enunciados se numeran solos. Para ocultar algo al alumno, selecciónalo y marca «Es respuesta».</p>`;
+<h3>Versión que se ve e imprime</h3><div class="seg" role="group" aria-label="Versión"><button data-vista="profe">Con respuestas</button><button data-vista="alumno">Alumno</button></div><h3>Armar a mano</h3><div class="dos"><button data-cmd="encabezado">Encabezado</button><button data-cmd="enunciado">Enunciado</button></div><p class="nota">Los enunciados se numeran solos. Para ocultar algo al alumno, selecciónalo y marca «Es respuesta».</p>`;
 function fondo(p) { const n = numeros(), c = unir(claves(p).map(k => caja(p, k, n.get(item(p, k))))); return c ? c[3] : 30; }
 function generar() {
   const tipo = $('#et').value, cat = $('#ec').value; let n = Math.max(1, Math.min(24, Math.round(+$('#en').value) || 6));
@@ -152,7 +162,6 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-cmd]'); if (c && !c.disabled) { cerrarMenus(); return cmd[c.dataset.cmd](); }
   const v = e.target.closest('[data-vista]'); if (v) { vista = v.dataset.vista; sel.clear(); todo(); } const t = e.target.closest('[data-tab]'); if (t) { verTab(t.dataset.tab); todo(); }
 });
-$('#paginas').onclick = e => { const b = e.target.closest('button'); if (b) b.dataset.p === '+' ? cmd.hnueva() : irHoja(+b.dataset.p); }; $('#paginas').ondblclick = e => { if (e.target.closest('[data-p]')?.dataset.p !== '+') cmd.hren(); };
 $('#file').onchange = e => e.target.files[0] && abrir(e.target.files[0]);
 $('#titulo').onchange = e => { D.titulo = e.target.value.trim() || 'Hoja sin título'; e.target.value = D.titulo; hecho(); };
 const st = $('#stage'); st.addEventListener('pointerdown', abajo); st.addEventListener('pointermove', moverP); st.addEventListener('pointerup', arriba); st.addEventListener('pointercancel', () => { if (arrastre) { arrastre = null; if (hi >= 0) irA(hi); } });
@@ -171,14 +180,14 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('beforeprint', prepararImpresion);
 function verTab(t) { tab = t; if (innerWidth > 860 && !U.panel && t !== 'sel') { U.panel = 1; vistaU(); } }
-function ajustar() { const w = $('#stage').clientWidth - (innerWidth < 860 ? 20 : 32); zoom = Math.max(.3, Math.min(1.5, w / W())); }
+function ajustar() { const w = $('#stage').clientWidth - 24; zoom = Math.max(.3, Math.min(1.6, w / W())); }
 function todo() {
   pintar(); panelSel(); $$('[data-tab]').forEach(b => { const o = b.dataset.tab === tab; b.classList.toggle('on', o); b.setAttribute('aria-selected', o); $('#t-' + b.dataset.tab).hidden = !o; });
   $$('[data-t]').forEach(b => { const [i, j] = b.dataset.t.split(',').map(Number), o = JSON.stringify(TOOLS[i][1][j][0]) === JSON.stringify(tool); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
   $$('[data-vista]').forEach(b => { b.classList.toggle('on', b.dataset.vista === vista); b.setAttribute('aria-pressed', b.dataset.vista === vista); });
   botones(); reglas();
-  $('#paginas').innerHTML = D.pags.map((p, i) => `<button data-p="${i}" title="Doble clic para cambiar el nombre" class="${i === pag ? 'on' : ''}">${esc(p.n || 'Hoja ' + (i + 1))}</button>`).join('') + '<button data-p="+" title="Agregar hoja" aria-label="Agregar hoja">+</button>'; ayuda();
+  $('#paginas').innerHTML = `<button data-cmd="hant" title="Hoja anterior (Re Pág)" aria-label="Hoja anterior"${pag ? '' : ' disabled'}>◀</button><button data-cmd="hren" title="Cambiar nombre de la hoja">${P().n ? esc(P().n) + ' · ' : 'Hoja '}${pag + 1}/${D.pags.length}</button><button data-cmd="hsig" title="Hoja siguiente (Av Pág)" aria-label="Hoja siguiente"${pag < D.pags.length - 1 ? '' : ' disabled'}>▶</button><button data-cmd="hnueva" title="Agregar hoja" aria-label="Agregar hoja">+</button>`; $('#farch').textContent = archivo?.name || nomArch('.quim'); $('#fmod').textContent = (hist[hi] === sGuard ? 'Sin cambios' : 'Modificado') + (vista === 'alumno' ? ' · Versión del alumno' : ''); $$('[data-pest]').forEach(b => b.classList.toggle('on', b.dataset.pest === (U.panel && tab !== 'sel' ? tab : 'sel'))); ayuda();
 }
 try { const g = localStorage.getItem('quimitrazo'); if (g) D = sanear(JSON.parse(g)); } catch { }
-$('#titulo').value = D.titulo; ajustar(); hecho(); window.addEventListener('resize', () => { if (innerWidth < 860) ajustar(); todo(); });
+$('#titulo').value = D.titulo; ajustar(); sGuard = D.pags.some(p => claves(p).length) ? '' : JSON.stringify(D); hecho(); window.addEventListener('resize', () => { if (innerWidth < 860) ajustar(); todo(); });
 window.__ed = { M, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U };

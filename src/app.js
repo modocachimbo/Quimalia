@@ -295,7 +295,7 @@ function pintar() {
   const gi = giro(); if (gi) ui += ln(gi.x, gi.y + 5, gi.x, gi.y + 18, '#4f46e5', 1) + `<circle cx="${gi.x}" cy="${gi.y}" r="6" fill="#fff" stroke="#4f46e5" stroke-width="1.6"/><title>Girar</title>`;
   if (hov && !arrastre && item(p, hov)) { const it = item(p, hov); if (hov[0] === 'a') ui += `<circle cx="${it.x}" cy="${it.y}" r="11" fill="none" stroke="#4f46e5" stroke-width="1.5"/>`; else if (hov[0] === 'b') { const A = p.a[it.a], B = p.a[it.b]; ui += ln(A.x, A.y, B.x, B.y, '#4f46e5', 11, 'opacity=".22"'); } else if (!sel.has(hov)) { const c = caja(p, hov, 9); ui += `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" fill="none" stroke="#4f46e5" opacity=".5"/>`; } }
   if (arrastre?.previa) ui += arrastre.previa;
-  const vacia = !claves(p).length && !arrastre ? `<g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" fill="#526078"><text x="${W() / 2}" y="${H() * .3}" font-size="20" font-weight="600">Hoja en blanco</text><text x="${W() / 2}" y="${H() * .3 + 28}" font-size="15">Elige un enlace arriba o un anillo a la derecha y haz clic aquí,</text><text x="${W() / 2}" y="${H() * .3 + 50}" font-size="15">o genera una práctica completa en Ejercicios.</text></g>` : '';
+  const vacia = !claves(p).length && !arrastre ? `<g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" fill="#526078"><text x="${W() / 2}" y="${H() * .3}" font-size="20" font-weight="600">Hoja en blanco</text><text x="${W() / 2}" y="${H() * .3 + 28}" font-size="15">Elige un enlace arriba o un anillo a la derecha y haz clic aquí,</text><text x="${W() / 2}" y="${H() * .3 + 50}" font-size="15">o genera una práctica completa en Plantillas, Generar ejercicios.</text></g>` : '';
   $('#hoja').innerHTML = `<svg id="lienzo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W()} ${H()}" width="${W() * z}" height="${H() * z}" style="cursor:${tool.t === 'sel' ? 'default' : 'crosshair'}">${guias()}${pre}${dibujar(p)}${ui}${vacia}</svg>`;
 }
 function giro() { if (tool.t !== 'sel' || arrastre?.modo === 'caja') return null; const at = atomosSel(); if (at.length < 2) return null; const c = unir(at.map(i => caja(P(), 'a' + i))); return { x: (c[0] + c[2]) / 2, y: c[1] - 24, cx: (c[0] + c[2]) / 2, cy: (c[1] + c[3]) / 2 }; }
@@ -322,16 +322,16 @@ function sanear(j) { // reconstruye el archivo solo con campos conocidos
   });
   if (!d.pags.length) d.pags = nuevoDoc().pags; d.sig = mx + 1; return d;
 }
-function cargar(d) { D = d; pag = 0; sel.clear(); hov = null; $('#titulo').value = D.titulo; hecho(); }
+function cargar(d) { D = d; sGuard = JSON.stringify(D); pag = 0; sel.clear(); hov = null; $('#titulo').value = D.titulo; hecho(); }
 const nomArch = ext => (D.titulo.replace(/[\\/:*?"<>|]/g, '').trim() || 'hoja') + ext;
 function bajar(blob, nom) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 async function guardar() {
   const txt = JSON.stringify(D);
   if (window.showSaveFilePicker) try {
     archivo ??= await showSaveFilePicker({ suggestedName: nomArch('.quim'), types: [{ description: 'Hoja del Quimalia', accept: { 'application/json': ['.quim'] } }] });
-    const w = await archivo.createWritable(); await w.write(txt); await w.close(); return avisar('Guardado en ' + archivo.name);
+    const w = await archivo.createWritable(); await w.write(txt); await w.close(); sGuard = txt; todo(); return avisar('Guardado en ' + archivo.name);
   } catch (e) { if (e.name === 'AbortError') return; archivo = null; }
-  bajar(new Blob([txt], { type: 'application/json' }), nomArch('.quim')); avisar('Archivo guardado en Descargas');
+  bajar(new Blob([txt], { type: 'application/json' }), nomArch('.quim')); sGuard = txt; todo(); avisar('Archivo guardado en Descargas');
 }
 async function abrir(f) {
   try {
@@ -340,7 +340,7 @@ async function abrir(f) {
     archivo = null; cargar(sanear(JSON.parse(t))); avisar('Se abrió ' + f.name);
   } catch { mensaje('No se pudo abrir el archivo', 'Elige un archivo .quim guardado con este editor o una molécula .mol.'); }
 }
-let _av; function avisar(t) { $('#estado').textContent = t; $('#estado').classList.add('toast'); clearTimeout(_av); _av = setTimeout(ayuda, 5000); }
+let sGuard = '', _av; function avisar(t) { $('#estado').textContent = t; $('#estado').classList.add('toast'); clearTimeout(_av); _av = setTimeout(ayuda, 5000); }
 
 // ===== Exportar =====
 function svgFuera() {

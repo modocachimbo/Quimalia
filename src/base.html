@@ -4,11 +4,9 @@
 <link rel="icon" type="image/svg+xml" href="/*ICONO*/">
 <style>/*CSS*/</style></head><body>
 <header id="top">
-  <button class="marca" data-cmd="acerca" title="Acerca de Quimalia"><img src="/*BARRA*/" alt="Quimalia" height="30"></button>
+  <button class="marca" data-cmd="acerca" title="Acerca de Quimalia"><img src="/*BARRA*/" alt="Quimalia" height="26"></button>
   <nav id="menus" role="menubar" aria-label="Menú principal"></nav>
   <input id="titulo" aria-label="Nombre del documento" title="Nombre del documento" value="Hoja sin título" maxlength="80">
-  <div class="seg" role="group" aria-label="Versión"><button data-vista="profe">Con respuestas</button><button data-vista="alumno">Alumno</button></div>
-  <button data-cmd="imprimir" class="pri" title="Imprime la versión que estás viendo (Ctrl+P)">Imprimir o PDF</button>
 </header>
 <div id="barra1" class="barra" role="toolbar" aria-label="Acciones"></div>
 <div id="barra2" class="barra" role="toolbar" aria-label="Herramientas de dibujo"></div>
@@ -26,8 +24,11 @@
     <div id="t-ejer" class="tab" hidden></div>
   </aside>
 </main>
-<footer><div id="paginas"></div><div id="paleta" role="group" aria-label="Colores"></div><span id="estado" role="status"></span>
-<button class="credito" data-cmd="acerca"><span>Desarrollado por</span><img src="/*NYXEL*/" alt="Nyxel Studio"></button></footer>
+<footer>
+  <div id="fcolor"><div id="paleta" role="group" aria-label="Colores"></div><label id="mascolor" title="Elegir otro color">Más…<input type="color" id="colorx" aria-label="Otro color" value="#0000ff"></label></div>
+  <div id="festado"><span id="farch"></span><span id="fmod"></span><span id="paginas"></span><span id="estado" role="status"></span><button data-cmd="propiedades" title="Propiedades de la estructura (Alt+P)">Propiedades</button></div>
+  <div id="fpest"><button data-pest="sel"><u>1</u>-Quimalia</button><button data-pest="banco"><u>2</u>-Moléculas</button><button class="credito" data-cmd="acerca"><span>Desarrollado por</span><img src="/*NYXEL*/" alt="Nyxel Studio"></button></div>
+</footer>
 <dialog id="dlg"></dialog>
 <div id="ket" hidden><header><b>Dibujo avanzado con Ketcher</b><button data-cmd="ketno">Cancelar</button><button class="pri" data-cmd="ketsi" disabled>Poner en la hoja</button></header><div id="ketm"><div id="kete" role="status">Abriendo Ketcher…</div></div></div>
 <div id="print"></div>
