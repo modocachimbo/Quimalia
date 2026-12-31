@@ -105,10 +105,41 @@ footer button{background:none;border-color:transparent;min-height:22px;padding:1
 #mascolor{margin-left:auto;cursor:pointer;position:relative;padding:0 8px;color:var(--tinta)}#mascolor input{position:absolute;inset:0;opacity:0;width:100%;min-height:0;cursor:pointer;padding:0}#mascolor:focus-within{outline:2px solid var(--ac)}
 #farch{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#estado{color:#3b4866}#fmod{white-space:nowrap}
 #fpest{min-height:30px!important;gap:2px!important}#fpest [data-pest]{color:var(--tinta);min-height:26px;padding:2px 10px;font-size:13px}#fpest .on{background:var(--crema);border-color:#7f93bd}#fpest .credito{margin-left:auto;font-size:12px}.credito img{height:22px}
+/* tema blanco e índigo */
+:root{--cab:#fff;--cabt:#151a30;--cabh:#eceefa;--cabi:#fff;--cabl:#c6cbdb;--bar:#fff;--lin:#dde0ea;--txt:#151a30;--sua:#545b74;--ico:#151a30;--ico2:#4f46e5;--tono:#cdd0ff;--hov:#eceefa;--sel:#4f46e5;--selt:#fff;--mesa:#eceef5;--campo:#fff;--regla:#fff}
+body{background:var(--mesa)}
+#top{background:var(--cab);color:var(--cabt);border-bottom:1px solid var(--lin)}
+#menus>div>button{color:var(--cabt)}#menus>div>button:hover,#menus>div>button[aria-expanded=true]{background:var(--cabh);box-shadow:none;border-radius:6px}
+#titulo{background:var(--cabi);color:var(--cabt);border-color:var(--cabl);border-radius:6px}
+.barra,.tira,footer{background:var(--bar);border-color:var(--lin)!important}footer>div{border-color:var(--lin)}
+.barra i{background:var(--lin)}.tira hr{border-color:var(--lin)}
+.barra button,.tira button,footer button,#mascolor,#fpest [data-pest]{color:var(--txt);border-radius:6px}
+.barra svg.ic,.tira svg.ic,.barra .on svg.ic{color:var(--ico)}svg.ic .r{stroke:var(--ico2)}
+.tira .at,.tira .tt{font:600 13.500px Inter,sans-serif;color:var(--txt)}.tira .tt{font-size:17px;font-weight:700}
+.barra button:hover:not(:disabled),.tira button:hover{background:var(--hov);border-color:transparent}
+.barra button.on,.barra button.on:hover,.tira button.on,.tira button.on:hover,#fpest .on{background:var(--sel);border-color:transparent;color:var(--selt)}.barra button.on svg.ic,.tira button.on svg.ic{color:var(--selt)}.barra button.on svg.ic .r,.tira button.on svg.ic .r{stroke:var(--selt)}
+.barra select{background:var(--campo);color:var(--txt);border-color:var(--lin);border-radius:6px}
+.barra [data-cmd=pubchem],.barra em{color:var(--txt);font-family:Inter,sans-serif;font-style:normal;font-size:13px;font-weight:600}.barra .on em{color:var(--selt)}
+.barra .aa,.barra .aa+.aa{background:var(--hov);border-color:var(--lin);color:var(--txt)}
+#stage{background:var(--mesa)}#hoja{border-color:var(--lin);border-width:1px}
+#mesa canvas,#esq{background:var(--regla)}
+#farch,#fmod,#estado,.credito{color:var(--sua)}
+#paleta{border:0;gap:3px}#paleta button,#paleta button:last-child{width:15px;height:15px;border-radius:50%;border:1px solid #0002}#paleta button.act{outline:2px solid var(--selt);outline-offset:1px;box-shadow:none}#paleta .nada{font-size:9px;color:#444}
+
+/* jerarquía: activo = índigo sólido; dibujo grande y firme; archivo más ligero; accesos a tablas con fondo */
+svg.ic .f{fill:var(--tono)}svg.ic .b{fill:#fff}svg.ic .s{fill:currentColor}svg.ic .w{stroke:#fff}svg.ic .r{stroke-width:2.200}
+#barra1 svg.ic{width:20px;height:20px;stroke-width:1.700}#barra2{min-height:40px;background:#f7f8fd}#barra2 button{height:34px;min-width:34px}#barra2 svg.ic{width:24px;height:24px;stroke-width:2.100}.tira svg.ic{width:23px;height:23px;stroke-width:1.900}
+.barra button.on svg.ic,.tira button.on svg.ic{color:#fff}.on svg.ic .f{fill:#ffffff40}.on svg.ic .w{stroke:var(--sel)}.on svg.ic .b{fill:none}
+.barra button:disabled{opacity:1;filter:none;color:#9299b0}.barra button:disabled svg.ic{color:#a3a9bd}.barra button:disabled svg.ic .f{fill:#eef0f6}.barra button:disabled svg.ic .r{stroke:#a3a9bd}.barra button:disabled .aa{opacity:.5}
+.tira .at{font-size:13.500px;font-weight:600;color:#3d4460}.tira .prin{font-size:16px;font-weight:700;color:var(--txt)}.tira button.on,.tira button.on.at{color:#fff}
+.tira [data-cmd=radicales],.tira [data-cmd=vermol],.tira [data-cmd=tablagrupos],.tira [title^="Tabla per"]{background:#eef0ff;height:32px;flex-basis:32px}
+.barra [data-cmd=rs]{font-weight:600}#fpest [data-pest]{font-weight:600}#fpest .on{color:#fff}#paleta button.act{outline-color:var(--ac)}
+.pop{background:#fff;border-color:var(--lin);border-radius:8px}.pop button{border-radius:5px}.pop button:hover:not(:disabled){background:var(--hov)}
+.barra .aa,.barra .aa+.aa{background:var(--tono);border-color:#8f94f5}
 @media(max-width:1240px){.barra button{min-width:26px;padding:0 1px}.barra i{margin:0 2px}#titulo{width:120px}#top .pri{white-space:nowrap}main{grid-template-columns:38px minmax(0,1fr) 50px 260px}.seg button{white-space:nowrap}#estado.toast{position:static;transform:none}}
-@media(max-width:1100px) and (min-width:861px){#top{gap:5px}#menus>div>button{padding:3px 5px;font-size:12px}#titulo{width:auto;flex:1 1 40px;min-width:0}.seg button,#top .pri{padding:3px 6px;font-size:12px}.barra{gap:0}.barra button{min-width:24px}.barra svg.ic{width:19px;height:19px}.barra i{margin:0 1px}.barra .modo{padding:0 4px}.barra select{width:66px}.barra [data-cmd=pubchem],.barra [data-cmd=ketcher]{padding:0 3px;font-size:12px}}
+@media(max-width:1100px) and (min-width:861px){#top{gap:5px}#menus>div>button{padding:3px 5px;font-size:12px}#titulo{width:auto;flex:1 1 40px;min-width:0}.seg button,#top .pri{padding:3px 6px;font-size:12px}.barra{gap:0}.barra button{min-width:24px}#barra2 button{min-width:26px}#barra2 svg.ic{width:21px;height:21px}#barra1 svg.ic{width:18px;height:18px}.barra i{margin:0 1px}.barra .modo{padding:0 4px}.barra select{width:66px}.barra [data-cmd=pubchem],.barra [data-cmd=ketcher]{padding:0 3px;font-size:12px}}
 @media(max-width:860px){
- body{font-size:14px}#top{overflow-x:auto;scrollbar-width:none;min-height:50px}#top>*{flex:none}#titulo{margin-left:0}#top button,#top .pri,.barra button,.seg button{min-height:44px}.barra{min-height:48px}.barra button{height:44px;min-width:44px}
+ body{font-size:14px}#top{overflow-x:auto;scrollbar-width:none;min-height:50px}#top>*{flex:none}#titulo{margin-left:0}#top button,#top .pri,.barra button,.seg button{min-height:44px}.barra,#barra2{min-height:48px}.barra button,#barra2 button{height:44px;min-width:44px}
  #barra1 [data-cmd=opanel]{position:sticky;right:-4px;background:#fff;border-color:var(--borde)}
  .pop{position:fixed;left:8px;top:54px;max-height:70dvh;overflow:auto}.pop button{min-height:44px}
  main,body.sinpanel main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto}#mesa{grid-row:1}
