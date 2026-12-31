@@ -36,7 +36,7 @@ const RAD = {
   'Grupos protectores': 'terc-butoxicarbonilo|Boc|C(=O)OC(C)(C)C;benciloxicarbonilo|Cbz|C(=O)OCc1ccccc1;fluorenilmetoxicarbonilo|Fmoc|C(=O)OCC1c2ccccc2-c2ccccc12;tosilo|Ts|S(=O)(=O)c1ccc(C)cc1;trifluoroacetilo|TFA|C(=O)C(F)(F)F;tetrahidropiranilo|THP|C1CCCCO1;trimetilsililo|TMS|[Si](C)(C)C;triflilo|Tf|S(=O)(=O)C(F)(F)F;dansilo|Dns|S(=O)(=O)c1cccc2c1cccc2N(C)C;9-BBN|9-BBN|B1C2CCCC1CCC2'
 };
 const RADL = Object.entries(RAD).flatMap(([g, t]) => t.split(';').map(x => { const [nombre, txt, smi] = x.split('|'); return { g, nombre, txt, smi }; }));
-const subs = t => /^[a-z]+-|^\d-/.test(t) ? esc(t) : esc(t).replace(/\d/g, '<sub>$&</sub>');
+const subs = t => /^[a-z]+-|^[\d,]+-/.test(t) ? esc(t) : esc(t).replace(/\d/g, '<sub>$&</sub>');
 function fragRad(smi) { return ARMA[smi] ? ARMA[smi]() : typeof smi === 'string' ? deSmiles('[At]' + smi) : JSON.parse(JSON.stringify(smi)); } // el At marca el punto de unión
 function ponerRad(p, smi, x, y, k) {
   const f = fragRad(smi), a0 = f.at[0], b0 = f.bo.find(b => b.a === 0 || b.b === 0), j = b0.a === 0 ? b0.b : b0.a; let ang = 0, ox = x, oy = y;

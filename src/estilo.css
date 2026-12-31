@@ -292,3 +292,6 @@ body.inf.ddib #barra2 :is(.me,.md) *{order:2}
 .mg button{display:flex;align-items:center;justify-content:center;gap:6px}.mg svg{width:24px;height:24px;flex:none}
 .alqh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-right:40px;margin-bottom:2px}.alqh input{width:270px;height:34px}.alq .io button{width:auto;padding:0 12px}.alq [hidden]{display:none!important}.alqg .ion small{font-size:16px;font-weight:600;color:#c22f3a}.alqg sup{font-size:.7em;line-height:0}
 .alq .chips{gap:5px}.alq .chips button{padding:0 7px;font-size:12.500px}
+#grupos button{white-space:nowrap}#grupos .lg{font-size:10px;letter-spacing:-.3px}#grupos .lg2{font-size:9px}
+#dlg.alq{width:min(1180px,96vw);height:min(94dvh,760px)}.alqg svg line,.alqg svg path{stroke-width:1.700px}.alqg:not(.dos2){grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.alqg button:not(.fun){flex-direction:column;height:154px;padding:8px 8px 9px;gap:4px}.alqg button:not(.fun) svg{order:-1;width:100%;height:auto;flex:1;min-height:0}.alqg button:not(.fun)>span{flex:none;text-align:center;width:100%;gap:1px;margin-top:auto}.alqg button:not(.fun) b{font-size:13px}.alqg .fun{height:92px}.alqg .fun svg{width:120px;height:78px}
+.alq .bc{margin-left:auto}
