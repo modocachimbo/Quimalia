@@ -59,9 +59,10 @@ function ponTipo(k, una, co) { // lo elegido o toda la hoja; co: estilo de color
 }
 // Estilo «Libro universitario»: un color por grupo funcional, en sus átomos y enlaces
 const GRC = { ac: ['Ácido', '#d62839'], es: ['Éster', '#d9650a'], am: ['Amida', '#8b4513'], al: ['Aldehído', '#c9258f'], ce: ['Cetona', '#0d8390'], oh: ['Alcohol', '#2563eb'], et: ['Éter', '#6b8500'], nh: ['Amina', '#7c3aed'], cn: ['Nitrilo', '#0f4c81'], no: ['Nitro', '#a3195b'], ha: ['Haluro', '#169447'], sh: ['Azufre', '#75610a'], en: ['Alqueno y alquino', '#b07d00'] };
+const GRN = ['Números', '#4f46e5'], colGC = (k, g = D.gc) => { const c = g?.[k]; return c ? c[0] === '-' ? '#000' : c : (k === 'num' ? GRN : GRC[k])[1]; };
 const grupoTxt = d => /^(CO2H|COOH|HOOC)$/.test(d) ? 'ac' : /^(COO|CO2|OCO|OAc)/.test(d) ? 'es' : /^(CON|NHCO|NHAc)/.test(d) ? 'am' : /^(CHO|OHC)$/.test(d) ? 'al' : /^COCl|^COBr/.test(d) ? 'ha' : /^CO[CPA]/.test(d) ? 'ce' : /^(CN|NC)$/.test(d) ? 'cn' : /^NO2?$|^ONO/.test(d) ? 'no' : /^(S|PhS)/.test(d) ? 'sh' : /^OH$/.test(d) ? 'oh' : /^O/.test(d) ? 'et' : /^N/.test(d) ? 'nh' : /^(F|Cl|Br|I|CF|CCl|CH2(Cl|Br|F|I))/.test(d) ? 'ha' : '';
 function colGrupos(p, g, R) {
-  const A = {}, B = {}, E = i => p.a[i].el, hal = i => /^(F|Cl|Br|I)$/.test(E(i)), v = (i, f = () => 1) => g[i].filter(e => E(e.n) !== 'H' && !SUELTO(e.b.st) && f(e)), pon = (k, as, bs) => { for (const i of as) A[i] ??= GRC[k][1]; for (const i of bs) B[i] ??= GRC[k][1]; }, Cs = i => E(i) === 'C' || !!grupo(p.a[i]);
+  const A = {}, B = {}, E = i => p.a[i].el, hal = i => /^(F|Cl|Br|I)$/.test(E(i)), v = (i, f = () => 1) => g[i].filter(e => E(e.n) !== 'H' && !SUELTO(e.b.st) && f(e)), pon = (k, as, bs) => { const c = colGC(k); for (const i of as) A[i] ??= c; for (const i of bs) B[i] ??= c; }, Cs = i => E(i) === 'C' || !!grupo(p.a[i]);
   const arom = e => { const r = R[e.i]; return r && r.every(i => v(i, x => x.b.o === 2 && r.some(j => j == x.n)).length || (r.length === 5 && /^[NOS]$/.test(E(i)))); };
   const org = i => v(i, e => Cs(e.n)).length;
   for (const i in p.a) { const gr = grupo(p.a[i]); if (gr && !gr.com) { const k = grupoTxt(String(p.a[i].el)) || grupoTxt(String(gr.d)); if (k) pon(k, [i], []); } }

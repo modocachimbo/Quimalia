@@ -35,7 +35,7 @@ const rom = n => { let s = ''; for (const [v, r] of [[1000, 'M'], [900, 'CM'], [
 const FNUM = [n => String(n), rom, n => rom(n).toLowerCase(), n => letra(n, ABC), n => letra(n, ABC.toLowerCase()), n => letra(n, 'αβγδεζηθικλμνξοπρστυφχψω')], NUM = { np: '', ns: '', nf: 0, ini: 1 };
 const numTxt = a => a.nt ?? (a.n ? (a.np || '') + (FNUM[a.nf || 0] || String)(a.n) + (a.ns || '') : ''), CQ = { any: 'Cq', ar: 'Ar', sd: 'S/D', rn: 'An', ch: 'Cd' };
 // Estilo de las moléculas: carbonos, benceno, letra, tamaño, grosor, largo del enlace (en px) y color por elemento
-const LETRAS = [['Arial', 'Arial, Helvetica, sans-serif'], ['Calibri', 'Calibri, Carlito, sans-serif'], ['Cambria', 'Cambria, Caladea, serif'], ['Times New Roman', "'Times New Roman', Times, serif"], ['Verdana', 'Verdana, sans-serif'], ['Georgia', 'Georgia, serif'], ['Poppins', "Poppins, 'Segoe UI', Arial, sans-serif"]];
+const LETRAS = [['Arial', 'Arial, Helvetica, sans-serif'], ['Calibri', 'Calibri, Carlito, sans-serif'], ['Cambria', 'Cambria, Caladea, serif'], ['Times New Roman', "'Times New Roman', Times, serif"], ['Verdana', 'Verdana, sans-serif'], ['Georgia', 'Georgia, serif'], ['Poppins', "Poppins, 'Segoe UI', Arial, sans-serif"], ['Arial Narrow', "'Arial Narrow', Angosta, Arial, sans-serif"]]; // Angosta: incrustada, con el mismo ancho que Arial Narrow, para cuando la PC no la tiene
 const EST0 = { ca: 'esq', ci: 0, f: 0, b: 0, t: 14, w: 1.5, l: 32, co: 0, tf: 0 }, CEL2 = { O: '#d1245f', S: '#d1245f', N: '#2563c9', F: '#1f9a52', Cl: '#1f9a52', Br: '#d1245f', I: '#d1245f' }, CEL3 = { ...CEL2, H: '#d1245f' }, CELB = { O: '#d61f1f', N: '#2447d8', S: '#a86b00', P: '#c2570c', F: '#12853b', Cl: '#12853b', Br: '#8c3b12', I: '#7020a0' };
 const entre = (v, a, b, d) => (v = Number(v), Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d), sanEst = e => ({ ca: ['esq', 'term', 'todo'].includes(e?.ca) ? e.ca : 'esq', ci: e?.ci ? 1 : 0, f: Math.round(entre(e?.f, 0, LETRAS.length - 1, 0)), b: e?.b ? 1 : 0, t: entre(e?.t, 10, 30, 14), w: entre(e?.w, .6, 4, 1.5), l: entre(e?.l, 24, 54, 32), co: Math.round(entre(e?.co, 0, 4, 0)), tf: Math.round(entre(e?.tf, 0, 3, 0)) });
 const ESTN = { ca: 'esq', ci: 0, f: 6, b: 0, t: 11, w: 1.3, l: 28, co: 2, tf: 1 }; // con este abren las hojas nuevas; EST0 es el de los archivos que no traen estilo
@@ -47,7 +47,10 @@ function estilosDe(p) { // átomo -> estilo; manda el de su molécula y, si no t
   const h = estHoja(), m = {}; for (const i in p.a) if (p.a[i].es && !m[i]) { const s = deCad(p.a[i].es); for (const j of componente(p, [i])) m[j] ??= s; } return i => m[i] || h;
 }
 const kLet = a => Math.max(1, (a?.es ? deCad(a.es).t : D.est?.t || 14) / 14), sinEst = f => { const e = D.est; D.est = undefined; try { return f(); } finally { D.est = e; } };
-let BL = 32; const nuevoDoc = (e = prefEst()) => ({ v: 1, titulo: 'Hoja sin título', carbono: e?.ca || 'esq', circulo: !!e?.ci, est: e ? estDoc(e) : undefined, horizontal: false, sig: 1, pags: [{ a: {}, b: {}, o: {} }] });
+const GCK = 'ac es am al ce oh et nh cn no ha sh en num'.split(' '); // grupos con color propio en «Libro universitario»; num: círculo de los números
+const sanGC = j => { const r = {}; if (j && typeof j === 'object') for (const k of GCK) { const c = String(j[k] ?? '').toLowerCase(); if (/^-?#[0-9a-f]{6}$/.test(c)) r[k] = c; } return Object.keys(r).length ? r : undefined; }; // un guion delante: apagado, pero recuerda su color
+const prefGC = () => { try { return sanGC(JSON.parse(localStorage.getItem('quimalia-colores'))); } catch { } };
+let BL = 32; const nuevoDoc = (e = prefEst()) => ({ v: 1, titulo: 'Hoja sin título', carbono: e?.ca || 'esq', circulo: !!e?.ci, est: e ? estDoc(e) : undefined, gc: e ? prefGC() : undefined, horizontal: false, sig: 1, pags: [{ a: {}, b: {}, o: {} }] });
 let D = nuevoDoc(), pag = 0, tool = { t: 'el', el: 'C' }, sel = new Set(), hov = null, zoom = 1, vista = 'profe', arrastre = null, tab = 'sel', archivo = null;
 let hist = [], hi = -1, porta = null;
 let dd = null; // dibujando dentro del documento: { p: hoja }
@@ -233,7 +236,7 @@ function anillos(p, g) { // anillo más pequeño de cada enlace
 }
 
 // ===== Dibujo SVG =====
-function etiqueta(p, i, g, S) { LET = LETRAS[S.f][1]; try { return etiqueta0(p, i, g, S); } finally { LET = LETRAS[D.est?.f === 6 ? 6 : 0][1]; } }
+function etiqueta(p, i, g, S) { LET = LETRAS[S.f][1]; try { return etiqueta0(p, i, g, S); } finally { LET = LETRAS[D.est?.f > 5 ? D.est.f : 0][1]; } }
 function etiqueta0(p, i, g, { ca, t: tz, b: bo, tf }) { // qué símbolo se escribe en el átomo
   const a = p.a[i], gr = grupo(a), vs = g[i], h = valencia(a, suma(g, i)).h;
   let ver = a.el !== 'C' || a.ver || a.iso || !vs.length || (vs.length === 2 && vs.every(e => e.b.o === 2)) || ca === 'todo' || (ca === 'term' && vs.length === 1); if (a.oc && a.el === 'C' && !a.iso && vs.length && !(vs.length === 2 && vs.every(e => e.b.o === 2))) ver = false; // oculto a mano
@@ -312,7 +315,7 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
       s += `<text x="${x.toFixed(1)}" y="${(y + 4 * K).toFixed(1)}" font-size="${+(12 * K).toFixed(1)}" text-anchor="middle" fill="${c}">${t}</text>`;
     }
     const nota = (t, cc, glo) => { if (glo) for (const e of g[i]) { const r = R[e.i]; if (r) occ.push(Math.atan2(r.reduce((t, k) => t + p.a[k].y, 0) / r.length - a.y, r.reduce((t, k) => t + p.a[k].x, 0) / r.length - a.x)); } const d = libre(occ, [-90, 90, -45, 45, -135, 135, 0, 180, ...(glo ? [-30, 30, -60, 60, -120, 120, -150, 150] : [])].map(x => x * Math.PI / 180)), k = e.ver ? Math.max(17 * K, salida(e.rect, Math.cos(d), Math.sin(d)) + 4 + ancho(t.replace(/&\w+;/g, '_'), 10) / 2 * Math.abs(Math.cos(d))) : 11; if (glo) { const x = a.x + Math.cos(d) * (k + (e.ver ? 1.5 : 1)), y = a.y + Math.sin(d) * (k + (e.ver ? 1.5 : 1)), r = Math.max(5.8, ancho(t, 7.3, 1) / 2 + 2.4); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${cc}"/><text x="${x.toFixed(1)}" y="${(y + 2.6).toFixed(1)}" font-size="7.3" font-weight="bold" text-anchor="middle" fill="#fff" font-family="${LETRAS[6][1]}">${t}</text>`; return; } s += `<text x="${(a.x + Math.cos(d) * k).toFixed(1)}" y="${(a.y + Math.sin(d) * k + 3.5).toFixed(1)}" font-size="10" text-anchor="middle" fill="${cc}">${t}</text>`; };
-    if (a.h0) nota('H0', '#7c3aed'); const nu = numTxt(a); if (nu) nota(esc(nu), a.sol ? '#c22f1c' : S.co > 1 && S.co < 4 ? '#e2457c' : '#4f46e5', S.co > 1); if (a.mp) nota(':' + a.mp, '#0b7a5c'); if (EZ?.a[i]) nota(EZ.a[i], '#2563eb');
+    if (a.h0) nota('H0', '#7c3aed'); const nu = numTxt(a); if (nu) nota(esc(nu), a.sol ? '#c22f1c' : S.co === 4 ? colGC('num') : S.co > 1 ? '#e2457c' : '#4f46e5', S.co === 4 ? !(D.gc?.num?.[0] === '-') : S.co > 1); if (a.mp) nota(':' + a.mp, '#0b7a5c'); if (EZ?.a[i]) nota(EZ.a[i], '#2563eb');
     const pto = (d, k, o) => `<circle cx="${(a.x + Math.cos(d) * k - Math.sin(d) * o).toFixed(1)}" cy="${(a.y + Math.sin(d) * k + Math.cos(d) * o).toFixed(1)}" r="1.5" fill="${c}"/>`, R0 = e.ver ? 11 * K : 7;
     for (let k = 0; k < (a.lp || 0); k++) { const d = libre(occ, D4); s += pto(d, R0, 2.6) + pto(d, R0, -2.6); }
     for (let k = 0; k < (des.at.has(i) ? 0 : a.rad || 0); k++) s += pto(libre(occ, D4), R0, 0);
@@ -333,7 +336,7 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
       for (const [k, tx] of [[-1, o.top], [1, o.bot]]) if (tx) { const tr = tramos(tx, true); s += vert ? svgT(tr, k < 0 ? mx - 9 - anchoT(tr, 12) : mx + 9, my + 4, 12, { col: c }) : svgT(tr, mx - anchoT(tr, 12) / 2, my + (k < 0 ? -9 : 19) - (k < 0 ? 1 : -1) * Math.abs(uy) * 14, 12, { col: c }); }
     }
   }
-  return `<g font-family="${D.est?.f === 6 ? LETRAS[6][1] : LETRAS[0][1]}">${s}</g>`;
+  return `<g font-family="${LETRAS[D.est?.f > 5 ? D.est.f : 0][1]}">${s}</g>`;
 }
 function dibFig(o, c) { // figura de figuras.js en su lugar, con giro y espejo
   const f = FIG[o.k], e = (o.x2 - o.x1) / f.w; return `<g transform="translate(${((o.x1 + o.x2) / 2).toFixed(2)} ${((o.y1 + o.y2) / 2).toFixed(2)}) rotate(${o.r || 0}) scale(${(o.fx ? -e : e).toFixed(4)} ${e.toFixed(4)}) translate(${-f.w / 2} ${-f.h / 2})">${dibujaFig(o.k, { c, liq: o.l, niv: o.nv ?? .45 })}</g>`;
@@ -383,7 +386,7 @@ function hecho() { const s = JSON.stringify(D); if (s !== hist[hi]) { hist = his
 function irA(n) { if (n < 0 || n >= hist.length) return; hi = n; D = JSON.parse(hist[hi]); pag = Math.min(pag, D.pags.length - 1); sel.clear(); hov = null; guardarLocal(); $('#titulo').value = D.titulo; todo(); }
 function sanear(j) { // reconstruye el archivo solo con campos conocidos
   if (!j || !Array.isArray(j.pags)) throw 0;
-  const n = v => { v = Number(v); if (!Number.isFinite(v)) throw 0; return v; }, d = nuevoDoc(null); let mx = 0; if (j.est) d.est = estDoc(sanEst(j.est));
+  const n = v => { v = Number(v); if (!Number.isFinite(v)) throw 0; return v; }, d = nuevoDoc(null); let mx = 0; if (j.est) d.est = estDoc(sanEst(j.est)); d.gc = sanGC(j.gc);
   d.titulo = String(j.titulo || d.titulo).slice(0, 80); d.carbono = ['esq', 'term', 'todo'].includes(j.carbono) ? j.carbono : 'esq'; d.circulo = !!j.circulo; d.horizontal = !!j.horizontal; d.rs = !!j.rs; d.ez = !!(j.ez ?? j.rs); const col = (o, t) => { if (/^#[0-9a-f]{6}$/i.test(o.c || '')) t.c = o.c; return t; };
   const hojaS = p => {
     const r = { a: {}, b: {}, o: {}, ...(p.n ? { n: String(p.n).slice(0, 30) } : {}) }, id = i => { i = n(i); if (!Number.isInteger(i) || i < 1) throw 0; mx = Math.max(mx, i); return i; };
@@ -420,12 +423,13 @@ async function abrir(f) {
 let sGuard = '', _av, avT = -1e9; function avisar(t) { avT = performance.now(); $('#estado').textContent = t; $('#estado').classList.add('toast'); clearTimeout(_av); _av = setTimeout(ayuda, 5000); } // el aviso no se borra al repintar justo después
 
 // ===== Exportar =====
-const usaPop = p => D.est?.f === 6 || Object.values(p.a).some(a => a.es && deCad(a.es).f === 6), FPOP = `<style>${[...document.querySelectorAll('style')].map(s => s.textContent).join('').match(/@font-face\{font-family:Poppins[^}]*\}/g)?.join('') || ''}</style>`; // la letra va dentro de la imagen
+const CSSF = [...document.querySelectorAll('style')].map(s => s.textContent).join(''), letrasDe = d => { const l = ['Poppins', 'Angosta'].filter(f => d.includes(f)); return l.length ? `<style>${l.flatMap(f => CSSF.match(RegExp(`@font-face\\{font-family:${f};[^}]*\\}`, 'g')) || []).join('')}</style>` : ''; }; // las letras propias van dentro de la imagen
 function svgFuera() {
   const p = P(), num = numeros(); let ks = [...sel].filter(k => k[0] !== 'b' || true), s = null, c = [0, 0, W(), H()];
   if (ks.length) { s = new Set(ks); for (const i in p.b) if (s.has('a' + p.b[i].a) && s.has('a' + p.b[i].b)) s.add('b' + i); for (const k of [...s]) if (k[0] === 'b') { s.add('a' + p.b[k.slice(1)].a); s.add('a' + p.b[k.slice(1)].b); } c = unir([...s].map(k => { const q = caja(p, k, num.get(item(p, k))); const e = k[0] === 'a' && kLet(item(p, k)); return e ? [q[0] - 32 * e, q[1] - 10 * e, q[2] + 32 * e, q[3] + 10 * e] : q; })); c = [c[0] - 4, c[1] - 4, c[2] + 4, c[3] + 4]; }
   const w = c[2] - c[0], h = c[3] - c[1];
-  return { w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${c[0]} ${c[1]} ${w} ${h}" width="${w}" height="${h}">${usaPop(p) ? FPOP : ''}<rect x="${c[0]}" y="${c[1]}" width="${w}" height="${h}" fill="#fff"/>${dibujar(p, { solo: s })}</svg>` };
+  const dib = dibujar(p, { solo: s });
+  return { w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${c[0]} ${c[1]} ${w} ${h}" width="${w}" height="${h}">${letrasDe(dib)}<rect x="${c[0]}" y="${c[1]}" width="${w}" height="${h}" fill="#fff"/>${dib}</svg>` };
 }
 async function png() {
   const { svg, w, h } = svgFuera(), im = new Image(), e = 3.125; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode();

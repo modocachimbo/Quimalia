@@ -222,9 +222,9 @@ try { const g = localStorage.getItem('quimitrazo'); if (g) D = sanear(JSON.parse
 $('#titulo').value = D.titulo; montarPL(); ajustar(); sGuard = D.pags.some(p => claves(p).length) ? '' : JSON.stringify(D); hecho(); window.addEventListener('resize', () => { if (innerWidth < 860) ajustar(); todo(); });
 // Puente para el programa de Windows (ver docs/word.md): saca lo elegido como objeto editable y lo vuelve a abrir
 window.quimalia = {
-  sacar() { const q = tomaQ(); if (!claves(q).length) return null; const { svg, w, h } = svgFuera(); return { app: 'quimalia', v: 1, w, h, svg, doc: { ...nuevoDoc(), carbono: D.carbono, circulo: D.circulo, est: D.est, sig: D.sig, pags: [q] } }; },
+  sacar() { const q = tomaQ(); if (!claves(q).length) return null; const { svg, w, h } = svgFuera(); return { app: 'quimalia', v: 1, w, h, svg, doc: { ...nuevoDoc(), carbono: D.carbono, circulo: D.circulo, est: D.est, gc: D.gc, sig: D.sig, pags: [q] } }; },
   abrir(j) { if (j?.app !== 'quimalia' || !j.doc) throw new Error('No es un objeto de Quimalia'); const d = sanear(j.doc); U.dib = 0; vistaU(); archivo = null; cargar(d); }
 };
 if (innerWidth > 860 && localStorage.getItem('quimalia-estilo') === null) ventEs(1); // solo la primera vez
-Promise.all(['400', '700'].map(w => document.fonts.load(w + ' 12px Poppins'))).then(() => todo()).catch(() => { });
+Promise.all(['Poppins', 'Angosta'].flatMap(f => ['400', '700'].map(w => document.fonts.load(w + ' 12px ' + f)))).then(() => todo()).catch(() => { });
 window.__ed = { ponTipo, aTipo, estTipo, cadEst, ventEs, estHoja, AT, ALQ, FUNP, FUNO, FUNM, condensa, fragRad, ION, SISL, valencia, suma, grafo, ALQL, vistaAlq, fusiones, tautomeros, hacer3, aInchi, balancea, especies, smiPep, leePep, get trazo() { return trazo; }, contorno,  FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, nombreMol, nomSis, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U, textoCita, formatoRef, get pagsI() { return pagsI; }, revisa };
