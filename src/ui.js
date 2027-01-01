@@ -162,7 +162,7 @@ async function abrirKetcher(mol, reemplaza, oculto) {
   try {
     marco = document.createElement('iframe'); marco.title = 'Ketcher'; const [js, css] = await Promise.all([inflar('#kjs'), inflar('#kcss')]); try { if (!localStorage.getItem('ketcher-language')) localStorage.setItem('ketcher-language', 'es'); } catch { }
     const u = URL.createObjectURL(new Blob([js], { type: 'text/javascript' })), c = URL.createObjectURL(new Blob([css], { type: 'text/css' }));
-    marco.srcdoc = `<!DOCTYPE html><html lang="es" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><link rel="stylesheet" href="${c}"><style>html,body,#root{height:100%;margin:0}</style></head><body><div id="root"></div><script src="${u}"><\/script></body></html>`; $('#ketm').append(marco);
+    marco.srcdoc = `<!DOCTYPE html><html lang="es" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><link rel="stylesheet" href="${c}"><style>html,body,#root{height:100%;margin:0}[data-testid=help-button],[data-testid=about-button]{display:none!important}</style></head><body><div id="root"></div><script src="${u}"><\/script></body></html>`; $('#ketm').append(marco);
   } catch (e) { marco?.remove(); marco = null; kEstado('No se pudo abrir Ketcher en este navegador. Usa Chrome o Edge actualizado.'); }
 }
 window.addEventListener('message', e => {
@@ -190,7 +190,7 @@ document.addEventListener('click', e => {
 $('#file').onchange = e => e.target.files[0] && abrir(e.target.files[0]);
 $('#titulo').onchange = e => { D.titulo = e.target.value.trim() || 'Hoja sin título'; e.target.value = D.titulo; hecho(); };
 // Sin nada elegido: unas órdenes valen para todas las moléculas de la hoja; otras, para la única que hay o para la que se toque
-const DETODAS = ['ordenar', 'hs', 'sinnum', 'nombrar', 'cadena', 'desplegar', 'cambiaBenceno'], DEUNA = ['propiedades', 'pubchem', 'taut', 'ver3d', 'buscar', 'instante', 'mol', 'girai', 'girad', 'gira90', 'voltx', 'volty', 'agrandar', 'reducir'];
+const DETODAS = ['ordenar', 'hs', 'sinnum', 'nombrar', 'cadena', 'desplegar', 'cambiaBenceno'], DEUNA = ['propiedades', 'taut', 'ver3d', 'buscar', 'instante', 'mol', 'girai', 'girad', 'gira90', 'voltx', 'volty', 'agrandar', 'reducir'];
 for (const c of [...DETODAS, ...DEUNA]) {
   const o = cmd[c], ap = () => sinSel() ? sinMol() : sinAt() && ![...sel].some(k => girable(item(P(), k))); APAGA[c] = ap; for (const m of MENUS) for (const x of m[1]) if (x && x[0] === c) x[3] = ap;
   cmd[c] = function (...a) {

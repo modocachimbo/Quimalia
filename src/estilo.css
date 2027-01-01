@@ -57,7 +57,7 @@ body{background:#cbdaf2;font-size:13px}
 .barra button.on,.barra button.on:hover,.tira button.on,.tira button.on:hover{background:var(--crema);border-color:#7f93bd;color:var(--tinta)}
 .barra button:disabled{opacity:.42;filter:grayscale(1)}
 .barra .modo{padding:0 9px;font-weight:600}.barra select{border-radius:2px;width:84px;border-color:#8fa9d8}
-.barra [data-cmd=pubchem],.barra [data-cmd=ketcher]{font-weight:700;padding:0 7px}.barra [data-cmd=pubchem]{color:#0b6b52}.barra em{font:700 15px "Times New Roman",serif;color:#c8102e}
+.barra [data-cmd=ketcher]{font-weight:700;padding:0 7px}.barra em{font:700 15px "Times New Roman",serif;color:#c8102e}
 .barra .aa{display:inline-block;font-size:11px;font-weight:600;background:#ffd9d9;border:1px solid #e08b8b;border-radius:4px;padding:1px 4px}.barra .aa+.aa{background:#d9dcff;border-color:#8b92e0}[data-cmd=aminos]{grid-auto-flow:column;gap:2px}
 body:not(.dib) .barra .md,body.dib .barra .me{display:none}
 main,body.sinpanel main{grid-template-columns:38px minmax(0,1fr) 50px 300px}body.sinpanel main{grid-template-columns:38px minmax(0,1fr) 50px}
@@ -161,7 +161,7 @@ body{background:var(--mesa)}
 .barra button:hover:not(:disabled),.tira button:hover{background:var(--hov);border-color:transparent}
 .barra button.on,.barra button.on:hover,.tira button.on,.tira button.on:hover{background:var(--sel);border-color:transparent;color:var(--selt)}
 .barra select{background:var(--campo);color:var(--txt);border-color:var(--lin);border-radius:6px}
-.barra [data-cmd=pubchem],.barra em{color:var(--txt);font-family:Inter,sans-serif;font-style:normal;font-size:13px;font-weight:600}.barra .on em{color:var(--selt)}
+.barra em{color:var(--txt);font-family:Inter,sans-serif;font-style:normal;font-size:13px;font-weight:600}.barra .on em{color:var(--selt)}
 .barra .aa,.barra .aa+.aa{background:var(--hov);border-color:var(--lin);color:var(--txt)}
 #stage{background:var(--mesa)}#hoja{border-color:var(--lin);border-width:1px}
 #mesa canvas,#esq{background:var(--regla)}
@@ -184,7 +184,7 @@ body{background:var(--mesa)}
 .pop{background:#fff;border-color:var(--lin);border-radius:8px}.pop button{border-radius:5px}.pop button:hover:not(:disabled){background:var(--hov)}
 .barra .aa,.barra .aa+.aa{background:var(--tono);border-color:#8f94f5}
 @media(max-width:1240px){.barra button{min-width:26px;padding:0 1px}.barra i{margin:0 2px}#titulo{width:120px}#top .pri{white-space:nowrap}main{grid-template-columns:38px minmax(0,1fr) 50px 260px}.seg button{white-space:nowrap}#estado.toast{position:static;transform:none}}
-@media(max-width:1100px) and (min-width:861px){#top{gap:5px}#menus>div>button{padding:3px 5px;font-size:12px}#titulo{width:auto;flex:1 1 40px;min-width:0}.seg button,#top .pri{padding:3px 6px;font-size:12px}.barra{gap:0}.barra button{min-width:24px}#barra2 button{min-width:26px}#barra2 .ii{width:21px;height:21px}#barra1 .ii{width:19px;height:19px}.barra i{margin:0 1px}.barra .modo{padding:0 4px}.barra select{width:66px}.barra [data-cmd=pubchem],.barra [data-cmd=ketcher]{padding:0 3px;font-size:12px}}
+@media(max-width:1100px) and (min-width:861px){#top{gap:5px}#menus>div>button{padding:3px 5px;font-size:12px}#titulo{width:auto;flex:1 1 40px;min-width:0}.seg button,#top .pri{padding:3px 6px;font-size:12px}.barra{gap:0}.barra button{min-width:24px}#barra2 button{min-width:26px}#barra2 .ii{width:21px;height:21px}#barra1 .ii{width:19px;height:19px}.barra i{margin:0 1px}.barra .modo{padding:0 4px}.barra select{width:66px}.barra [data-cmd=ketcher]{padding:0 3px;font-size:12px}}
 @media(max-width:860px){
  body{font-size:14px}#top{overflow-x:auto;scrollbar-width:none;min-height:50px}#top>*{flex:none}#titulo{margin-left:0}#top button,#top .pri,.barra button,.seg button{min-height:44px}.barra,#barra2{min-height:48px}.barra button,#barra2 button{height:44px;min-width:44px}
  #barra1 [data-cmd=opanel]{position:sticky;right:-4px;background:#fff;border-color:var(--borde)}
@@ -226,7 +226,7 @@ body.dib main{grid-template-columns:40px minmax(0,1fr) 300px}body.dib.sinpanel m
 /* modo Informe (APA 7) */
 #inf{display:none}body:not(.inf) .mi,body.inf .me,body.inf .md,body.inf main>:not(#inf),body.inf:not(.ddib) #fcolor,body.inf footer [data-cmd=propiedades]{display:none!important}body.inf main,body.inf.sinpanel main{display:block}
 #paradoc{display:flex;align-items:center;justify-content:center;gap:10px;position:absolute;z-index:6;top:32px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;box-sizing:border-box;padding:8px 10px 8px 16px;background:#fff;border:1px solid var(--ac);border-radius:10px;box-shadow:0 6px 20px #0f172a26;font-weight:600;color:var(--txt)}main{position:relative}#paradoc[hidden],body.pend #barra1 [data-cmd=aldoc]{display:none}@media(max-width:860px){#paradoc{flex-wrap:wrap;gap:6px}#paradoc span{flex:1 1 100%;text-align:center}#paradoc button{min-height:44px}}
-body.inf #barra1 :is([data-cmd=aldoc],[data-cmd=hnueva],[data-cmd=hquitar],[data-cmd=eliminar],[data-cmd=cortar],[data-cmd=copiar],[data-cmd=pegar],[data-cmd=vhoja],[data-cmd=propiedades],[data-cmd=copiarimg],[data-cmd=pubchem],[data-cmd=rs],[data-cmd=ez],[data-cmd=buscar],[data-cmd=nombrar],[data-cmd=codigos]){display:none}body.inf #barra1 i:has(+button[data-cmd=vhoja]),body.inf #barra1 i:has(+button[data-cmd=eliminar]){display:none}
+body.inf #barra1 :is([data-cmd=aldoc],[data-cmd=hnueva],[data-cmd=hquitar],[data-cmd=eliminar],[data-cmd=cortar],[data-cmd=copiar],[data-cmd=pegar],[data-cmd=vhoja],[data-cmd=propiedades],[data-cmd=copiarimg],[data-cmd=rs],[data-cmd=ez],[data-cmd=buscar],[data-cmd=nombrar],[data-cmd=codigos]){display:none}body.inf #barra1 i:has(+button[data-cmd=vhoja]),body.inf #barra1 i:has(+button[data-cmd=eliminar]){display:none}
 body:not(.inf) #barra1 [data-cmd=docx]{display:none}
 body.inf #inf{display:grid;grid-template-columns:216px minmax(0,1fr) 304px;height:100%;min-height:0}.icol{background:#fff;overflow-y:auto;padding:14px;font-size:13px;min-width:0}#ipar{border-right:1px solid var(--lin);padding:14px 8px}#ilado{border-left:1px solid var(--lin)}.icol h3{margin:0 0 10px;font-size:14px}#ipar h3{padding:0 8px}#ilado h3:not(:first-child){margin-top:18px}#imov{display:none}
 #ipar button{display:flex;gap:8px;width:100%;text-align:left;border-color:transparent;background:none;min-height:32px;padding:5px 8px;align-items:baseline}#ipar button:hover{background:var(--hov)}#ipar button.on{background:#e4e6ff;border-color:var(--ac)}#ipar span{overflow-wrap:anywhere}#ipar .h2{padding-left:24px;color:var(--sua)}#ipar i{font-style:normal;margin-left:auto;color:var(--sua);font-size:12px}#ipar .mas{color:#3730a3;font-weight:600}
