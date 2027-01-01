@@ -15,16 +15,30 @@ function escalaM(p, c, f) { // la molécula crece o se achica desde su centro
 // Personalizado: cada clic muestra u oculta un carbono
 const seVe = (p, i) => !!etiqueta(p, i, grafo(p), estilosDe(p)(i)).ver;
 function fijaVer(p, i, v) { const a = p.a[i]; delete a.ver; delete a.oc; if (seVe(p, i) !== v) a[v ? 'ver' : 'oc'] = 1; if (seVe(p, i) !== v) { delete a.oc; return false; } return true; }
-function clicVerc(p, { k, x, y, caja: c }) { // clic en un carbono (o cerca, sobre su enlace), o recuadro para varios
-  if (c) { const l = Object.keys(p.a).filter(i => { const a = p.a[i]; return a.el === 'C' && visible(a) && a.x > c[0] && a.x < c[2] && a.y > c[1] && a.y < c[3]; }); if (!l.length) return false; const v = l.some(i => !seVe(p, i)); l.forEach(i => fijaVer(p, i, v)); return true; }
-  let i = k?.slice(1); if (k?.[0] === 'b') { const b = p.b[i], d = q => p.a[q].el === 'C' ? dist(p.a[q].x, p.a[q].y, x, y) : 1e9; i = d(b.a) < d(b.b) ? b.a : b.b; } const a = k && p.a[i];
-  if (!a || a.el !== 'C') { avisar(a ? 'Solo se muestran u ocultan los carbonos' : 'Haz clic en un punto de la molécula, o arrastra un recuadro para elegir varios'); return false; }
-  if (!fijaVer(p, i, !seVe(p, i))) { avisar('Ese carbono siempre se escribe: sin él no se entendería el dibujo'); return false; } return true;
+const ELV = { ids: new Set(), usado: 0 }, elegV = () => { const p = P(); return [...ELV.ids].filter(i => p.a[i]?.el === 'C'); }; // carbonos elegidos en Personalizado
+function clicVerc(p, { k, x, y, caja: c }) { // clic: elige o suelta un carbono; recuadro: elige varios. No cambia el dibujo
+  if (ELV.usado || c) { ELV.ids.clear(); ELV.usado = 0; }
+  if (c) { for (const i in p.a) { const a = p.a[i]; if (a.el === 'C' && visible(a) && a.x > c[0] && a.x < c[2] && a.y > c[1] && a.y < c[3]) ELV.ids.add(i); } return; }
+  let i = k?.slice(1); if (k?.[0] === 'b') { const b = p.b[i], d = q => p.a[q].el === 'C' ? dist(p.a[q].x, p.a[q].y, x, y) : 1e9; i = String(d(b.a) < d(b.b) ? b.a : b.b); } const a = k && p.a[i];
+  if (!a) return ELV.ids.clear(); if (a.el !== 'C') return avisar('Solo se muestran u ocultan los carbonos'); if (!ELV.ids.delete(i)) ELV.ids.add(i);
 }
-const pintaVerc = p => tool.t !== 'verc' ? '' : Object.keys(p.a).filter(i => p.a[i].el === 'C' && visible(p.a[i]) && !seVe(p, i)).map(i => `<circle cx="${f1(p.a[i].x)}" cy="${f1(p.a[i].y)}" r="3.6" fill="#fff" stroke="#4f46e5" stroke-width="1.4" class="vpt"/>`).join(''); // puntos donde se puede hacer clic
+const pintaVerc = p => tool.t !== 'verc' ? '' : Object.keys(p.a).filter(i => p.a[i].el === 'C' && visible(p.a[i])).map(i => { const e = ELV.ids.has(i); return e || !seVe(p, i) ? `<circle cx="${f1(p.a[i].x)}" cy="${f1(p.a[i].y)}" r="${e ? 10 : 3.6}" fill="${e ? '#4f46e5' : '#fff'}" ${e ? `fill-opacity="${ELV.usado ? .12 : .22}" ` : ''}stroke="${e && ELV.usado ? 'none' : '#4f46e5'}" stroke-width="1.4" class="${e ? 'vel' : 'vpt'}"/>` : ''; }).join('');
+function ponVer(q) { // 1 mostrar, 0 ocultar, 2 solo estos (los demás de su molécula se ocultan)
+  const p = P(), l = elegV(), s = new Set(l), g = grafo(p), hechas = new Set(); if (!l.length) return; let no = 0;
+  if (q === 2) for (const i of l) { if (hechas.has(i)) continue; for (const n of componente(p, [i])) { const k = String(n); hechas.add(k); if (p.a[k].el === 'C' && !s.has(k)) fijaVer(p, k, false); } }
+  for (const i of l) if (!fijaVer(p, i, !!q)) no++;
+  if (q) { const v = new Set(); for (const i of l) { if (v.has(i)) continue; const c = [...componente(p, [i])].map(String); c.forEach(k => v.add(k)); const t = estilosDe(p)(i).t, L = largoM(p, c); if (L && L < 2.6 * t && c.some(k => s.has(k) && g[k].some(e => p.a[e.n].el === 'C' && seVe(p, e.n)))) escalaM(p, c, Math.min(54, 3 * t) / L); } } // sitio para dos CH₂ seguidos
+  ELV.usado = 1; hecho(); avisar(no && !q ? 'Un carbono suelto siempre se escribe: sin él no se vería nada' : 'Listo. Elige otra parte, o Esc para terminar');
+}
+const barV = document.createElement('div'); barV.id = 'barv'; barV.hidden = true; barV.setAttribute('role', 'group'); barV.setAttribute('aria-label', 'Carbonos elegidos'); barV.innerHTML = '<button data-q="1" title="Escribir estos carbonos">Mostrar</button><button data-q="0" title="Dejar estos carbonos como línea">Ocultar</button><button data-q="2" title="Escribir estos y ocultar los demás de la molécula">Solo estos</button>'; document.body.append(barV); barV.onclick = e => { const b = e.target.closest('[data-q]'); if (b) ponVer(+b.dataset.q); };
+function ponBarV() { // los botones salen junto a lo elegido
+  const p = P(), l = tool.t === 'verc' ? elegV() : []; barV.hidden = !l.length; if (!l.length) return; const z = $('#lienzo').getBoundingClientRect(), m = $('#stage').getBoundingClientRect(), d = ES.ver ? lat.getBoundingClientRect().left : m.right, X = l.map(i => z.left + p.a[i].x * zoom), Y = l.map(i => z.top + p.a[i].y * zoom), w = barV.offsetWidth, h = barV.offsetHeight, sep = 20 * zoom + 8, ab = Math.max(...Y) + sep;
+  barV.style.left = Math.max(m.left + 6, Math.min(d - w - 6, (Math.min(...X) + Math.max(...X) - w) / 2)) + 'px'; barV.style.top = Math.max(m.top + 6, Math.min(m.bottom - h - 6, ab + h > m.bottom - 6 ? Math.min(...Y) - sep - h : ab)) + 'px';
+}
+$('#stage').addEventListener('scroll', ponBarV); addEventListener('resize', ponBarV);
 function limpiaVer(p, ids) { const g = grafo(p); for (const i of ids) { delete p.a[i].oc; if (!g[i].some(e => p.a[e.n].el === 'H')) delete p.a[i].ver; } } // al elegir otra vista de carbonos se quita lo personalizado
-function modoVerc(pon, s) { // empieza en solo líneas y se escribe solo lo elegido; si ya hay átomos sueltos elegidos, esos
-  const p = P(), at = atomosSel(), parte = at.length && at.length < molsSel().reduce((n, c) => n + c.length, 0) ? at.filter(i => p.a[i].el === 'C') : []; const n = { ...s, ca: 'esq' }; if (n.l < 2.6 * n.t) Object.assign(n, holgado(n)); if (!igEst(n, s)) pon(n, 'l', 0); /* con sitio para dos CH₂ seguidos */ parte.forEach(i => fijaVer(p, i, true)); usar({ t: 'verc' }); hecho(); avisar(parte.length ? 'Listo: se escriben los que elegiste. Puedes seguir con clic en los puntos' : 'Haz clic en los puntos de los carbonos que quieres escribir, o arrastra un recuadro. Esc termina');
+function modoVerc() { // si ya hay una parte elegida, empieza con ella
+  const at = atomosSel(), parte = at.length && at.length < molsSel().reduce((n, c) => n + c.length, 0); ELV.ids = new Set(parte ? at.filter(i => P().a[i].el === 'C') : []); ELV.usado = 0; usar({ t: 'verc' }); todo(); if (!ELV.ids.size) avisar('Arrastra un recuadro sobre la parte que quieres, o haz clic en sus carbonos');
 }
 function ponTodas(s) {
   const f = s.l / (D.est?.l || 32); for (const p of todasP()) { const v = new Set(Object.keys(p.a)); while (v.size) { const c = [...componente(p, [v.values().next().value])]; c.forEach(i => v.delete(String(i))); escalaM(p, c, f); } for (const a of Object.values(p.a)) delete a.es; if (s.lv) limpiaVer(p, Object.keys(p.a)); }
@@ -40,7 +54,7 @@ const muestraEs = (smi, s, m = 30, min = 0) => { // dibuja un ejemplo con ese es
 };
 const htmlEs = c => { // los mismos controles en la ventana y en el panel
   const seg = (k, l) => `<span class="esg" role="group">${l.map(([v, t]) => `<button data-es="${k}" data-v="${v}">${t}</button>`).join('')}</span>`, fila = (t, k, a, b, p) => `<label class="esf"><span>${t}</span><input type="range" data-er="${k}" min="${a}" max="${b}" step="${p}"><output></output></label>`;
-  return `<h3 class="esh">Carbonos<button data-verc title="Elegir con clic qué carbonos se muestran">Personalizado</button></h3><div class="es3">${[['esq', 'Solo líneas'], ['term', c ? 'Puntas CH₃' : 'CH₃ en las puntas'], ['todo', c ? 'Todos' : 'Todos escritos']].map(([k, t]) => `<button data-es="ca" data-v="${k}">${muestraEs('CCCC(C)C', { ...EST0, ca: k, ...(k === 'todo' ? { l: 42 } : {}) }, k === 'todo' ? 24 : 14)}<span>${t}</span></button>`).join('')}</div>
+  return `<h3 class="esh">Carbonos<button data-verc title="Elegir una parte y mostrar u ocultar sus carbonos">Personalizado</button></h3><div class="es3">${[['esq', 'Solo líneas'], ['term', c ? 'Puntas CH₃' : 'CH₃ en las puntas'], ['todo', c ? 'Todos' : 'Todos escritos']].map(([k, t]) => `<button data-es="ca" data-v="${k}">${muestraEs('CCCC(C)C', { ...EST0, ca: k, ...(k === 'todo' ? { l: 42 } : {}) }, k === 'todo' ? 24 : 14)}<span>${t}</span></button>`).join('')}</div>
   <h3>Letra y enlaces</h3><div class="esf esl"><span>Tipo de letra</span><select data-er="f" aria-label="Tipo de letra">${LETRAS.map(([n], i) => `<option value="${i}">${n}</option>`).join('')}</select><button data-es="b" data-v="x" title="Negrita" aria-label="Negrita"><b>N</b></button></div>
   ${fila('Tamaño', 't', 10, 30, 1)}${fila(c ? 'Grosor' : 'Grosor de línea', 'w', .6, 4, .1)}${fila(c ? 'Largo' : 'Largo de enlace', 'l', 24, 54, 1)}
   <div class="esf"><span>Color</span>${seg('co', [[0, 'Negro'], [1, c ? 'Elemento' : 'Por elemento']])}</div>`;
@@ -59,7 +73,7 @@ function ventEs(ini) {
   dialogo(`<h2>Estilo de las moléculas</h2><p class="nota">Elígelo una vez y todo lo que dibujes saldrá así. Lo cambias cuando quieras en Opciones.</p><div class="esm"><div class="esc">${htmlEs()}</div><div class="esv"><small>Así se verán</small><div id="esp"></div></div></div><div class="pie"><button id="es0">Volver al inicial</button><button id="esx">Cancelar</button>${una ? '<button id="es1">Solo a la molécula elegida</button>' : ''}<button id="es2" class="pri">Usar en todas</button></div>`, 'est');
   const el = dlg.querySelector('.esc'), x = $('#esx'); x.className = 'dx'; x.textContent = '✕'; x.title = 'Cerrar (Esc)'; x.setAttribute('aria-label', 'Cerrar'); dlg.prepend(x);
   const ver = () => { pintaEs(el, s); $('#esp').innerHTML = muestraEs('CC(=O)Nc1ccc(O)cc1', s, 30, 330); }, visto = () => { try { localStorage.getItem('quimalia-estilo') ?? localStorage.setItem('quimalia-estilo', '{}'); } catch { } };
-  const pe = el.querySelector('[data-verc]'); pe.disabled = !Object.values(P().a).some(a => a.el === 'C'); if (pe.disabled) pe.title = 'Primero dibuja una molécula; después eliges sus carbonos con clic'; pe.onclick = () => { const l = s.lv; ponTodas({ ...s, lv: l }); dlg.close(); abreEs(); modoVerc(ponP, estP()); };
+  const pe = el.querySelector('[data-verc]'); pe.disabled = !Object.values(P().a).some(a => a.el === 'C'); if (pe.disabled) pe.title = 'Primero dibuja una molécula; después eliges sus carbonos con clic'; pe.onclick = () => { const l = s.lv; ponTodas({ ...s, lv: l }); dlg.close(); abreEs(); modoVerc(); };
   oyeEs(el, () => ({ ...s }), n => { s = n; ver(); }); ver(); dlg.addEventListener('close', visto, { once: true }); $('#es2').focus();
   x.onclick = () => dlg.close(); $('#es0').onclick = () => { s = { ...EST0, lv: 1 }; ver(); }; if (una) $('#es1').onclick = () => { ponUna(s, s.l); dlg.close(); hecho(); avisar('Estilo cambiado solo en lo elegido'); }; $('#es2').onclick = () => { ponTodas(s); dlg.close(); hecho(); avisar('Listo: todas tus moléculas usarán este estilo'); };
 }
@@ -69,13 +83,13 @@ const estP = () => ES.una ? leeUna() : estHoja(), ponP = (s, k, fin) => { if (ES
 function abreEs(una) {
   if (!ES.p) {
     lat.innerHTML = `<header><b>Estilo de las moléculas</b><button id="latx" title="Cerrar (Esc)" aria-label="Cerrar">✕</button></header><div class="esg esq2" role="group" aria-label="A qué se aplica"><button data-al="1">Solo la elegida</button><button data-al="0">Todas</button></div>${htmlEs(1)}<button id="lat0">Volver al inicial</button>`; ES.p = 1; $('#latx').onclick = cierraEs;
-    oyeEs(lat, estP, ponP); $('#lat0').onclick = () => ponP({ ...EST0, lv: 1 }, 'l', 1); lat.querySelector('[data-verc]').onclick = () => tool.t === 'verc' ? (usar({ t: 'sel' }), todo()) : modoVerc(ponP, estP()); lat.querySelector('.esq2').onclick = e => { const b = e.target.closest('[data-al]'); if (b) { ES.una = +b.dataset.al; marcaEs(); } };
+    oyeEs(lat, estP, ponP); $('#lat0').onclick = () => ponP({ ...EST0, lv: 1 }, 'l', 1); lat.querySelector('[data-verc]').onclick = () => tool.t === 'verc' ? (usar({ t: 'sel' }), todo()) : modoVerc(); lat.querySelector('.esq2').onclick = e => { const b = e.target.closest('[data-al]'); if (b) { ES.una = +b.dataset.al; marcaEs(); } };
   }
   ES.ver = 1; ES.una = una || molsSel().length ? 1 : 0; lat.hidden = false; todo();
 }
 function cierraEs() { if (!ES.ver) return; ES.ver = 0; lat.hidden = true; if (tool.t === 'verc') usar({ t: 'sel' }); todo(); }
 function marcaEs() {
-  if (!ES.ver) return; const n = molsSel().length; if (!n) ES.una = 0; const r = $('main').getBoundingClientRect(), g = $('#grupos'), an = g.offsetParent ? g.getBoundingClientRect() : null; lat.style.top = r.top + 'px'; lat.style.height = r.height + 'px'; lat.style.right = (an ? innerWidth - an.left : 0) + 'px';
+  ponBarV();  if (!ES.ver) return; const n = molsSel().length; if (!n) ES.una = 0; const r = $('main').getBoundingClientRect(), g = $('#grupos'), an = g.offsetParent ? g.getBoundingClientRect() : null; lat.style.top = r.top + 'px'; lat.style.height = r.height + 'px'; lat.style.right = (an ? innerWidth - an.left : 0) + 'px';
   const pe = lat.querySelector('[data-verc]'), po = tool.t === 'verc' || (ES.una ? molsSel().flat() : Object.keys(P().a)).some(i => P().a[i].el === 'C' && (P().a[i].oc || P().a[i].ver)); pe.classList.toggle('on', po); pe.setAttribute('aria-pressed', po);
   lat.querySelectorAll('[data-al]').forEach(b => { const o = +b.dataset.al === ES.una; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); }); const u = lat.querySelector('[data-al="1"]'); u.disabled = !n; u.title = n ? '' : 'Elige una molécula en la hoja'; u.textContent = n > 1 ? 'Solo las elegidas' : 'Solo la elegida'; pintaEs(lat, ES.una ? leeUna() : estHoja());
 }
