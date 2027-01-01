@@ -90,7 +90,7 @@ function maqueta(o, n) {
   const pre = o.num ? (n || 1) + '. ' : '', sang = pre ? ancho(pre, o.size, true) + 3 : 0, max = Math.max(60, (o.w || W() - 30 - o.x) - sang), L = [];
   for (const par of String(o.s).split('\n')) {
     let cur = '';
-    for (const pal of par.split(/(?<= )/)) {
+    for (const pal of par.split(/(?<= )/).flatMap(w => w.length > 12 && anchoT(tramos(w.trimEnd(), o.chem), o.size, o.b) > max ? w.split(/(?<=-)/) : [w])) { // un nombre más largo que el renglón se corta en los guiones
       if (cur && anchoT(tramos((cur + pal).trimEnd(), o.chem), o.size, o.b) > max) { L.push(cur); cur = pal; } else cur += pal;
     }
     L.push(cur);

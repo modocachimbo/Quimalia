@@ -110,29 +110,31 @@ function listaBanco() { const q = norm($('#bq').value.trim()); let h = ''; for (
 $('#bq').oninput = listaBanco; $('#bl').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { insertar(deSmiles(BANCO[b.dataset.m].smi)); avisar('Se agregó ' + BANCO[b.dataset.m].nombre); } }; listaBanco();
 const TIPOS = { nombrar: 'Escribe el nombre de los siguientes compuestos.', dibujar: 'Dibuja la estructura de los siguientes compuestos.', formula: 'Determina la fórmula molecular y la masa molar de los siguientes compuestos.', grupo: 'Identifica la función química o el tipo de compuesto.' };
 $('#t-ejer').innerHTML = `<h3>Generar un ejercicio</h3><label class="campo"><span>Tipo</span><select id="et"><option value="nombrar">Nombrar estructuras</option><option value="dibujar">Dibujar a partir del nombre</option><option value="formula">Fórmula molecular y masa molar</option><option value="grupo">Reconocer la función química</option></select></label>
-<label class="campo"><span>Tema</span><select id="ec"><option value="">Orgánica variada</option>${CATS.map(c => `<option>${c}</option>`).join('')}</select></label>
+<label class="campo"><span>Tema</span><select id="ec"><option value="">Orgánica variada</option>${TEMEJ}${CATS.map(c => `<option>${c}</option>`).join('')}</select></label><div id="eo" class="ejo" hidden></div>
 <label class="campo"><span>Cantidad de compuestos</span><input id="en" type="number" min="1" max="24" value="6"></label><button class="pri ancho" data-cmd="generar">Agregar a la hoja</button><p class="nota" style="margin-top:8px">Se eligen al azar, con las respuestas en rojo. En la versión del alumno, las respuestas desaparecen.</p>
 <h3>Versión que se ve e imprime</h3><div class="seg" role="group" aria-label="Versión"><button data-vista="profe">Con respuestas</button><button data-vista="alumno">Alumno</button></div><h3>Armar a mano</h3><div class="dos"><button data-cmd="encabezado">Encabezado</button><button data-cmd="enunciado">Enunciado</button></div><p class="nota">Los enunciados se numeran solos. Para ocultar algo al alumno, selecciónalo y marca «Es respuesta».</p>`;
+$('#ec').onchange = () => opcEjer($('#eo'), $('#et'), $('#ec'), $('#en'));
 function fondo(p) { const n = numeros(), c = unir(claves(p).map(k => caja(p, k, n.get(item(p, k))))); return c ? c[3] : 30; }
 function sacaEjer(cat, n) { // compuestos al azar del tema
+  if (temaArm(cat)) return (cat === '*gr' ? ejerGrupos(n) : ejerRadic(n)).map(e => ({ ...e, f: segunTipo(e.f), arm: 1 }));
   let l = BANCO.filter(b => cat ? b.cat === cat : !['Inorgánicos', 'Aminoácidos', 'Biomoléculas y fármacos', 'Heterociclos'].includes(b.cat)); l = l.map(b => ({ b, f: deSmiles(b.smi) })).filter(e => e.f.at.length <= 16);
   for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l.slice(0, n);
 }
-const canEjer = v => Math.max(1, Math.min(24, Math.round(+v) || 6)), avEjer = (n, m) => n < m ? `Este tema solo tiene ${n} compuestos adecuados; se usaron todos` : 'Ejercicio agregado';
-function celdaEjer(p, tipo, { b, f }, k, x, y, cw) { // un compuesto con su letra, su espacio y su respuesta
-  const T = o => { p.o[nid()] = { t: 'text', size: 13, ...o }; }, e = Math.min(1, (cw - 62) / (f.w || 1), 86 / (f.h || 1)); T({ s: String.fromCharCode(97 + k) + ')', x, y, b: 1 });
+const canEjer = v => Math.max(1, Math.min(24, Math.round(+v) || 6)), avEjer = (n, m, cat) => temaArm(cat) ? n ? `Ejercicio agregado con ${n} compuesto${n > 1 ? 's' : ''}` : 'No salió ninguna molécula con esos grupos. Prueba otra dificultad' : n < m ? `Este tema solo tiene ${n} compuestos adecuados; se usaron todos` : 'Ejercicio agregado';
+function celdaEjer(p, tipo, { b, f }, k, x, y, cw, dh = 0, dt = 0) { // un compuesto con su letra, su espacio y su respuesta
+  const T = o => { p.o[nid()] = { t: 'text', size: 13, ...o }; }, e = Math.min(1, (cw - 62) / (f.w || 1), (86 + dh) / (f.h || 1)); T({ s: String.fromCharCode(97 + k) + ')', x, y, b: 1 });
   const lin = (yy, x0 = x + 4) => p.o[nid()] = { t: 'line', x1: x0, y1: yy, x2: x + cw - 16, y2: yy };
-  if (tipo === 'dibujar') { T({ s: b.nombre, x: x + 20, y, w: cw - 34 }); p.o[nid()] = { t: 'rect', x1: x + 4, y1: y + 38, x2: x + cw - 14, y2: y + 162 }; poner(p, f, x + cw / 2 - 5, y + 100, { esc: e, sol: 1 }); return; }
-  const ids = poner(p, f, x + cw / 2, y + 62, { esc: e }); if (tipo === 'formula') { const q = formulaDe(p, ids); T({ s: 'Fórmula:', x: x + 4, y: y + 118, size: 12 }); lin(y + 134, x + 58); T({ s: q.txt, x: x + 64, y: y + 116, chem: 1, sol: 1 }); T({ s: 'M:', x: x + 4, y: y + 146, size: 12 }); lin(y + 162, x + 58); T({ s: kg(q.masa) + ' g/mol', x: x + 64, y: y + 144, sol: 1 }); }
-  else { lin(y + 146); const s = tipo === 'grupo' ? b.grupo : b.nombre, an = ancho(s, 13); T({ s, x: x + 6, y: y + (an > cw - 24 ? 110 : 127), w: cw - 22, sol: 1 }); }
+  if (tipo === 'dibujar') { T({ s: b.nombre, x: x + 20, y, w: cw - 34 }); p.o[nid()] = { t: 'rect', x1: x + 4, y1: y + 38 + dt, x2: x + cw - 14, y2: y + 162 + dh + dt }; poner(p, f, x + cw / 2 - 5, y + 100 + dh / 2 + dt, { esc: e, sol: 1 }); return; }
+  const ids = poner(p, f, x + cw / 2, y + 62 + dh / 2, { esc: e }); y += dh + dt; if (tipo === 'formula') { const q = formulaDe(p, ids); T({ s: 'Fórmula:', x: x + 4, y: y + 118, size: 12 }); lin(y + 134, x + 58); T({ s: q.txt, x: x + 64, y: y + 116, chem: 1, sol: 1 }); T({ s: 'M:', x: x + 4, y: y + 146, size: 12 }); lin(y + 162, x + 58); T({ s: kg(q.masa) + ' g/mol', x: x + 64, y: y + 144, sol: 1 }); }
+  else { lin(y + 146); const s = tipo === 'grupo' ? b.grupo : b.nombre; T({ s, x: x + 6, y: y + 127 - 17 * (lineasEj(s, cw - 24) - 1), w: cw - 22, sol: 1 }); }
 }
 function generar() {
-  const tipo = $('#et').value, pedidos = canEjer($('#en').value), l = sacaEjer($('#ec').value, pedidos), n = l.length;
-  const mx = 50, cols = D.horizontal ? 4 : 3, cw = (W() - 2 * mx) / cols, alto = tipo === 'dibujar' ? 178 : tipo === 'formula' ? 192 : 172; let p = P(), y = fondo(p) + 22;
+  const tipo = $('#et').value, cat = $('#ec').value, falta = faltaEjer(cat); if (falta) return avisar(falta); const pedidos = canEjer($('#en').value), l = sacaEjer(cat, pedidos), n = l.length; if (!n) return avisar(avEjer(n, pedidos, cat));
+  const mx = 50, { cols, cw, dh, dt, alto } = planEjer(l, tipo, W() - 2 * mx, D.horizontal ? 4 : 3); let p = P(), y = fondo(p) + 22;
   const nueva = () => { D.pags.splice(++pag, 0, { a: {}, b: {}, o: {} }); p = P(); y = 50; };
-  if (y + 34 + alto > H() - 30) nueva(); p.o[nid()] = { t: 'text', s: TIPOS[tipo], x: mx, y, size: 14, num: 1 }; y += 34;
-  l.forEach((q, k) => { const c = k % cols; if (k && !c) { y += alto; if (y + alto > H() - 24) nueva(); } celdaEjer(p, tipo, q, k, mx + c * cw, y, cw); });
-  sel.clear(); usar({ t: 'sel' }); hecho(); avisar(avEjer(n, pedidos));
+  if (y + 34 + alto > H() - 30) nueva(); p.o[nid()] = { t: 'text', s: enunEjer(tipo, cat), x: mx, y, size: 14, num: 1 }; y += 34;
+  l.forEach((q, k) => { const c = k % cols; if (k && !c) { y += alto; if (y + alto > H() - 24) nueva(); } celdaEjer(p, tipo, q, k, mx + c * cw, y, cw, dh, dt); });
+  sel.clear(); usar({ t: 'sel' }); hecho(); avisar(avEjer(n, pedidos, cat));
 }
 
 // ===== Órdenes =====
@@ -240,4 +242,4 @@ window.quimalia = {
 };
 if (innerWidth > 860 && localStorage.getItem('quimalia-estilo') === null) ventEs(1); // solo la primera vez
 Promise.all(['Poppins', 'Angosta'].flatMap(f => ['400', '700'].map(w => document.fonts.load(w + ' 12px ' + f)))).then(() => todo()).catch(() => { });
-window.__ed = { ponTipo, aTipo, estTipo, cadEst, ventEs, estHoja, AT, ALQ, FUNP, FUNO, FUNM, condensa, fragRad, ION, SISL, valencia, suma, grafo, ALQL, vistaAlq, fusiones, tautomeros, hacer3, aInchi, balancea, especies, smiPep, leePep, get trazo() { return trazo; }, contorno,  FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, nombreMol, nomSis, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U, textoCita, formatoRef, get pagsI() { return pagsI; }, revisa };
+window.__ed = { EJ, EJG, ejerGrupos, ejerRadic, planEjer, ponTipo, aTipo, estTipo, cadEst, ventEs, estHoja, AT, ALQ, FUNP, FUNO, FUNM, condensa, fragRad, ION, SISL, valencia, suma, grafo, ALQL, vistaAlq, fusiones, tautomeros, hacer3, aInchi, balancea, especies, smiPep, leePep, get trazo() { return trazo; }, contorno,  FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, nombreMol, nomSis, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U, textoCita, formatoRef, get pagsI() { return pagsI; }, revisa };
