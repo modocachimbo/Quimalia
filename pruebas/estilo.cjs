@@ -32,6 +32,8 @@ await caja(c[0],c[4]);ok('recuadro: media cadena',await p.locator('.vel').count(
 await caja(c[3],c[5]);await q(2);ok('Solo estos',await cs(),3);await p.screenshot({path:'solo.png'});const m=await xy(c[7]),n=await xy(c[8]);await p.mouse.click(m[0]*.7+n[0]*.3,m[1]*.7+n[1]*.3);ok('clic sobre la línea toma el más cercano, uno solo',await p.locator('.vel').count(),1);await q(1);ok('y se suma',await cs(),4);await p.keyboard.press('Control+z');ok('deshacer',await cs(),3);
 await p.click('#lat [data-es=ca][data-v=esq]');await p.click('[data-t][title^="Elegir"]').catch(()=>p.keyboard.press('Escape'));await caja(c[7],c[8]);if(!await p.isVisible('#lat'))await p.click('[data-cmd=estilo]');ok('con la flecha quedan dos elegidos',await ev(()=>[...__ed.sel].filter(k=>k[0]==='a').length),2);await p.click('#lat [data-verc]');ok('Personalizado empieza con esos dos',await p.locator('.vel').count(),2);await q(1);ok('y los escribe',await cs(),2);await p.keyboard.press('Escape');ok('Esc quita los botones',await p.isVisible('#barv'),false);
 }
+// la barra de átomos usa la letra de las moléculas
+{const L=()=>ev(()=>getComputedStyle(document.querySelector('#atomos .at')).fontFamily.split(',')[0].replace(/"/g,''));await p.keyboard.press('Escape');await ev(()=>{const e=__ed;e.D.est={...e.estHoja(),f:3};e.cargar(e.D)});ok('la barra usa la letra de la hoja',await L(),'Times New Roman');await ev(()=>{const e=__ed;e.D.est={...e.D.est,f:5};e.cargar(e.D)});ok('cambia con la hoja',await L(),'Georgia');ok('A y Cq también',await ev(()=>getComputedStyle(document.querySelector('#atomos [data-fly=A] button')).fontFamily.includes('Georgia')),true)}
 await ev(()=>localStorage.clear());
 });
 // primera vez
