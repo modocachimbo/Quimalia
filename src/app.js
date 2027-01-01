@@ -35,12 +35,12 @@ const rom = n => { let s = ''; for (const [v, r] of [[1000, 'M'], [900, 'CM'], [
 const FNUM = [n => String(n), rom, n => rom(n).toLowerCase(), n => letra(n, ABC), n => letra(n, ABC.toLowerCase()), n => letra(n, 'αβγδεζηθικλμνξοπρστυφχψω')], NUM = { np: '', ns: '', nf: 0, ini: 1 };
 const numTxt = a => a.nt ?? (a.n ? (a.np || '') + (FNUM[a.nf || 0] || String)(a.n) + (a.ns || '') : ''), CQ = { any: 'Cq', ar: 'Ar', sd: 'S/D', rn: 'An', ch: 'Cd' };
 // Estilo de las moléculas: carbonos, benceno, letra, tamaño, grosor, largo del enlace (en px) y color por elemento
-const LETRAS = [['Arial', 'Arial, Helvetica, sans-serif'], ['Calibri', 'Calibri, Carlito, sans-serif'], ['Cambria', 'Cambria, Caladea, serif'], ['Times New Roman', "'Times New Roman', Times, serif"], ['Verdana', 'Verdana, sans-serif'], ['Georgia', 'Georgia, serif']];
-const EST0 = { ca: 'esq', ci: 0, f: 0, b: 0, t: 14, w: 1.5, l: 32, co: 0 }, CEL = { O: '#d61f1f', N: '#2447d8', S: '#a86b00', P: '#c2570c', F: '#12853b', Cl: '#12853b', Br: '#8c3b12', I: '#7020a0' };
-const entre = (v, a, b, d) => (v = Number(v), Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d), sanEst = e => ({ ca: ['esq', 'term', 'todo'].includes(e?.ca) ? e.ca : 'esq', ci: e?.ci ? 1 : 0, f: Math.round(entre(e?.f, 0, LETRAS.length - 1, 0)), b: e?.b ? 1 : 0, t: entre(e?.t, 10, 30, 14), w: entre(e?.w, .6, 4, 1.5), l: entre(e?.l, 24, 54, 32), co: e?.co ? 1 : 0 });
+const LETRAS = [['Arial', 'Arial, Helvetica, sans-serif'], ['Calibri', 'Calibri, Carlito, sans-serif'], ['Cambria', 'Cambria, Caladea, serif'], ['Times New Roman', "'Times New Roman', Times, serif"], ['Verdana', 'Verdana, sans-serif'], ['Georgia', 'Georgia, serif'], ['Poppins', "Poppins, 'Segoe UI', Arial, sans-serif"]];
+const EST0 = { ca: 'esq', ci: 0, f: 0, b: 0, t: 14, w: 1.5, l: 32, co: 0, tf: 0 }, CEL2 = { O: '#d1245f', S: '#d1245f', N: '#2563c9', F: '#1f9a52', Cl: '#1f9a52', Br: '#d1245f', I: '#d1245f' }, CEL3 = { ...CEL2, H: '#d1245f' }, CELB = { O: '#d61f1f', N: '#2447d8', S: '#a86b00', P: '#c2570c', F: '#12853b', Cl: '#12853b', Br: '#8c3b12', I: '#7020a0' };
+const entre = (v, a, b, d) => (v = Number(v), Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d), sanEst = e => ({ ca: ['esq', 'term', 'todo'].includes(e?.ca) ? e.ca : 'esq', ci: e?.ci ? 1 : 0, f: Math.round(entre(e?.f, 0, LETRAS.length - 1, 0)), b: e?.b ? 1 : 0, t: entre(e?.t, 10, 30, 14), w: entre(e?.w, .6, 4, 1.5), l: entre(e?.l, 24, 54, 32), co: Math.round(entre(e?.co, 0, 3, 0)), tf: Math.round(entre(e?.tf, 0, 3, 0)) });
 const prefEst = () => { try { const e = JSON.parse(localStorage.getItem('quimalia-estilo')); return e?.t ? sanEst(e) : null; } catch { return null; } };
 const estDoc = e => { const { ca, ci, ...r } = e; return Object.keys(r).every(k => r[k] === EST0[k]) ? undefined : r; }; // lo que se guarda en la hoja; nada si es el inicial
-const cadEst = s => [s.ca, s.f, s.b, s.t, s.w, s.co].join('|'), _cad = {}, deCad = c => _cad[c] ??= (([ca, f, b, t, w, co]) => sanEst({ ca, f, b: +b, t, w, co: +co }))(String(c).split('|')); // estilo propio de una molécula, escrito en sus átomos
+const cadEst = s => [s.ca, s.f, s.b, s.t, s.w, s.co, ...(s.tf ? [s.tf] : [])].join('|'), _cad = {}, deCad = c => _cad[c] ??= (([ca, f, b, t, w, co, tf]) => sanEst({ ca, f, b: +b, t, w, co: +co, tf: +tf || 0 }))(String(c).split('|')); // estilo propio de una molécula, escrito en sus átomos
 const estHoja = () => ({ ...EST0, ...D.est, ca: D.carbono, ci: D.circulo ? 1 : 0 });
 function estilosDe(p) { // átomo -> estilo; manda el de su molécula y, si no tiene, el de la hoja
   const h = estHoja(), m = {}; for (const i in p.a) if (p.a[i].es && !m[i]) { const s = deCad(p.a[i].es); for (const j of componente(p, [i])) m[j] ??= s; } return i => m[i] || h;
@@ -118,7 +118,7 @@ function componente(p, ids) {
   return v;
 }
 function aOCL(p, ids, expandir = true) { // página -> molécula OpenChemLib
-  const mol = new M(16, 16), mp = {}; ids = [...ids].map(String); let comod = false;
+  const mol = new M(16, 16), mp = {}; ids = [...ids].map(String); { const h = i => p.a[i].el === 'H'; ids = [...ids.filter(i => !h(i)), ...ids.filter(h)]; } /* OpenChemLib pasa los H al final: así mp sigue valiendo */ let comod = false;
   for (const i of ids) {
     const a = p.a[i], gr = grupo(a); let k;
     if (gr) {
@@ -200,6 +200,7 @@ function formasDe(p, c) { // distribuciones de una molécula: la normal y luego 
   const voltea = (w, x) => { const [X, Y] = w.at[x.u], [Z, T] = w.at[x.v]; return esp(w, x.m, X, Y, Math.atan2(T - Y, Z - X)); };
   const todo = new Set(c.map(String)), G = Math.PI / 6, cand = [base, esp(base, todo, 0, 0, 0)], uno = partes.slice(0, 7).map(x => voltea(base, x)), r30 = gira(base, G);
   for (let k = 0; k < Math.max(uno.length, 3); k++) { if (uno[k]) cand.push(uno[k]); const r = [r30, gira(base, 3 * G), esp(base, todo, 0, 0, Math.PI / 2)][k]; if (r) cand.push(r); } for (let a = 0; a < Math.min(3, uno.length); a++) for (let b = a + 1; b < Math.min(4, uno.length); b++) cand.push(voltea(uno[a], partes[b])); uno.slice(0, 3).forEach(v => cand.push(gira(v, 3 * G)));
+  const tf = estilosDe(p)(c[0]).tf, rec = tf > 1 && rectaDe(p, c, tf === 3 ? 30 : estTipo(2).l, tf === 3 ? 26 : 28); if (rec) { const r = { at: rec, bo: base.bo }, v = esp(r, todo, 0, 0, 0); cand.length = 0; cand.push(r, v, esp(r, todo, 0, 0, Math.PI / 2), gira(r, 3 * G), gira(v, 3 * G)); }
   const choca = v => { for (let a = 0; a < c.length; a++) for (let b = 0; b < a; b++) { if (g[c[a]].some(x => x.n == c[b])) continue; if (Math.hypot(v.at[c[a]][0] - v.at[c[b]][0], v.at[c[a]][1] - v.at[c[b]][1]) < L * .75) return 1; }
     const s = bs.map(i => p.b[i]), lz = (P, Q, R) => (Q[0] - P[0]) * (R[1] - P[1]) - (Q[1] - P[1]) * (R[0] - P[0]); for (let a = 0; a < s.length; a++) for (let b = 0; b < a; b++) { const q = s[a], r = s[b]; if (q.a == r.a || q.a == r.b || q.b == r.a || q.b == r.b) continue; const A = v.at[q.a], B = v.at[q.b], C = v.at[r.a], E = v.at[r.b]; if (lz(A, B, C) * lz(A, B, E) < 0 && lz(C, E, A) * lz(C, E, B) < 0) return 1; } return 0; };
   const firma = v => { const P = i => v.at[i].map(n => Math.round(n / L * 4)).join(':'); return [...c.map(i => p.a[i].el + (p.a[i].q || '') + P(i)), ...bs.map(i => { const [st, a, b] = v.bo[i]; return p.b[i].o + (st || '') + (CUNA(st) ? P(a) + '>' + P(b) : [P(a), P(b)].sort().join('-')); })].sort().join('|'); };
@@ -210,7 +211,7 @@ function ordenar(p, ids) { // pone la molécula ordenada; si ya lo está, pasa a
   while (pend.size) {
     const c = [...componente(p, [pend.values().next().value])].map(String).sort((a, b) => a - b); c.forEach(i => pend.delete(i)); if (c.length < 2) continue; if (Object.values(p.b).some(b => b.pv && c.includes(String(b.a)))) { setTimeout(avisar, 0, 'No se ordena la molécula que tiene un enlace de posición variable'); continue; }
     const xs = c.map(i => p.a[i].x), ys = c.map(i => p.a[i].y), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, L = largoM(p, c) || BL, en = new Set(c), bs = Object.keys(p.b).filter(i => en.has(String(p.b[i].a)));
-    const cl = L.toFixed(1) + aOCL(p, c, false).mol.getIDCode() + c.join() + bs.map(i => i + p.b[i].o).join(), ahora = l => l.findIndex(v => c.every(i => !p.a[i].z && Math.hypot(p.a[i].x - cx - v.at[i][0], p.a[i].y - cy - v.at[i][1]) < L * .04) && bs.every(i => CUNA(v.bo[i][0]) ? p.b[i].st === v.bo[i][0] && p.b[i].a == v.bo[i][1] : !CUNA(p.b[i].st)));
+    const cl = L.toFixed(1) + estilosDe(p)(c[0]).tf + aOCL(p, c, false).mol.getIDCode() + c.join() + bs.map(i => i + p.b[i].o).join(), ahora = l => l.findIndex(v => c.every(i => !p.a[i].z && Math.hypot(p.a[i].x - cx - v.at[i][0], p.a[i].y - cy - v.at[i][1]) < L * .04) && bs.every(i => CUNA(v.bo[i][0]) ? p.b[i].st === v.bo[i][0] && p.b[i].a == v.bo[i][1] : !CUNA(p.b[i].st)));
     let l = _formas.get(cl); if (!l) { l = formasDe(p, c); if (_formas.size > 60) _formas.clear(); _formas.set(cl, l); } const k = (ahora(l) + 1) % l.length, v = l[k]; va = va ? [0, 0] : [k + 1, l.length];
     for (const i of c) { p.a[i].x = cx + v.at[i][0]; p.a[i].y = cy + v.at[i][1]; delete p.a[i].z; }
     for (const i of bs) { const [st, a, b] = v.bo[i]; p.b[i].st = st; p.b[i].a = a; p.b[i].b = b; }
@@ -231,8 +232,8 @@ function anillos(p, g) { // anillo más pequeño de cada enlace
 }
 
 // ===== Dibujo SVG =====
-function etiqueta(p, i, g, S) { LET = LETRAS[S.f][1]; try { return etiqueta0(p, i, g, S); } finally { LET = LETRAS[0][1]; } }
-function etiqueta0(p, i, g, { ca, t: tz, b: bo }) { // qué símbolo se escribe en el átomo
+function etiqueta(p, i, g, S) { LET = LETRAS[S.f][1]; try { return etiqueta0(p, i, g, S); } finally { LET = LETRAS[D.est?.f === 6 ? 6 : 0][1]; } }
+function etiqueta0(p, i, g, { ca, t: tz, b: bo, tf }) { // qué símbolo se escribe en el átomo
   const a = p.a[i], gr = grupo(a), vs = g[i], h = valencia(a, suma(g, i)).h;
   let ver = a.el !== 'C' || a.ver || a.iso || !vs.length || (vs.length === 2 && vs.every(e => e.b.o === 2)) || ca === 'todo' || (ca === 'term' && vs.length === 1); if (a.oc && a.el === 'C' && !a.iso && vs.length && !(vs.length === 2 && vs.every(e => e.b.o === 2))) ver = false; // oculto a mano
   if (a.el === 'C' && a.q && vs.length && !ver) ver = false;
@@ -240,7 +241,7 @@ function etiqueta0(p, i, g, { ca, t: tz, b: bo }) { // qué símbolo se escribe 
   const nd = dirs.filter(t => Math.cos(t) > .09).length, ni = dirs.filter(t => Math.cos(t) < -.09).length;
   if (!ver) return { ver, dirs, occ: [...dirs], rect: null };
   const pega = u => dirs.some(t => difA(t, u) < .4), corr = h && nd && ni; // como en ChemSketch: el H va a la derecha, y a la izquierda si hay más enlaces a la derecha
-  const q0 = nd > ni ? 'i' : 'd', tapa = l => pega(l === 'd' ? 0 : Math.PI), lado = !tapa(q0) ? q0 : !tapa(q0 === 'd' ? 'i' : 'd') ? (q0 === 'd' ? 'i' : 'd') : 'v', sh = h ? 'H' + (h > 1 ? h : '') : '';
+  const q0 = tf === 2 && a.el === 'C' ? 'd' : nd > ni ? 'i' : 'd', tapa = l => pega(l === 'd' ? 0 : Math.PI), lado = !tapa(q0) || (tf === 2 && !gr) ? q0 : !tapa(q0 === 'd' ? 'i' : 'd') ? (q0 === 'd' ? 'i' : 'd') : 'v', sh = h ? 'H' + (h > 1 ? h : '') : '';
   let T, arriba = 0, ex = null;
   const solo = !vs.length && ['O', 'S', 'Se', 'F', 'Cl', 'Br', 'I'].includes(a.el) && !a.q;
   if (gr && (gr.com || gr.cen)) T = { s: gr.d, m: 'mid' };
@@ -301,7 +302,7 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
   for (const i in p.b) { const b = p.b[i], A = p.a[b.a], B = p.a[b.b]; if (!b.cq || !vis(b, 'b' + i) || !vis(A, 'a' + b.a) || !vis(B, 'a' + b.b)) continue; const x = (A.x + B.x) / 2, y = (A.y + B.y) / 2, t = CQ[b.cq], w = ancho(t, 9.500) + 3; s += `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - 5.500).toFixed(1)}" width="${w.toFixed(1)}" height="11" fill="#fff"/><text x="${x.toFixed(1)}" y="${(y + 3.400).toFixed(1)}" font-size="9.500" text-anchor="middle" fill="#4f46e5">${t}</text>`; }
   for (const r of rs) if (r.every(a => vis(p.a[a], 'a' + a))) { const mx = r.reduce((t, k) => t + p.a[k].x, 0) / 6, my = r.reduce((t, k) => t + p.a[k].y, 0) / 6, rr = dist(mx, my, p.a[r[0]].x, p.a[r[0]].y) * .58; s += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${col(p.a[r[0]])}" stroke-width="${+(SM(r[0]).w * .933).toFixed(2)}"/>`; }
   for (const i in p.a) {
-    const a = p.a[i], e = E[i], S = SM(i), K = S.t / 14, op = { b: S.b, fam: S.f ? LETRAS[S.f][1] : '' }, c = S.co && !a.sol && !a.c ? colorEl(a) : col(a); if (!vis(a, 'a' + i)) continue;
+    const a = p.a[i], e = E[i], S = SM(i), K = S.t / 14, op = { b: S.b, fam: S.f ? LETRAS[S.f][1] : '' }, c = S.co && !a.sol && !a.c ? colorEl(a, S.co) : col(a); if (!vis(a, 'a' + i)) continue;
     const cg = grupo(a)?.com && c === '#000' ? '#4f46e5' : c; if (e.ver) { s += svgT(e.tr, a.x + e.x0, a.y + 5 * K, S.t, { ...op, col: cg }); if (e.ex) s += svgT(tramos(e.ex, true), a.x - ancho('H', S.t) / 2, a.y + 5 * K + e.arriba * S.t, S.t, { ...op, col: c }); }
     const occ = e.occ, D4 = [-90, 90, 180, 0, -45, -135, 45, 135].map(x => x * Math.PI / 180);
     if (a.q && !des.at.has(i)) {
@@ -309,8 +310,8 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
       let x, y; if (e.ver && e.x0 + e.w > 8) { x = a.x + e.x0 + e.w + 1 + ancho(t, 11 * K) / 2; y = a.y - 7 * K; occ.push(-.6); } else { const d = libre(occ, [-45, -135, 45, 135, -90, 0, 90, 180].map(x => x * Math.PI / 180)); const k = e.ver ? 12.5 * K : 9; x = a.x + Math.cos(d) * k; y = a.y + Math.sin(d) * k; }
       s += `<text x="${x.toFixed(1)}" y="${(y + 4 * K).toFixed(1)}" font-size="${+(12 * K).toFixed(1)}" text-anchor="middle" fill="${c}">${t}</text>`;
     }
-    const nota = (t, cc) => { const d = libre(occ, [-90, 90, -45, 45, -135, 135, 0, 180].map(x => x * Math.PI / 180)), k = e.ver ? Math.max(17 * K, salida(e.rect, Math.cos(d), Math.sin(d)) + 4 + ancho(t.replace(/&\w+;/g, '_'), 10) / 2 * Math.abs(Math.cos(d))) : 11; s += `<text x="${(a.x + Math.cos(d) * k).toFixed(1)}" y="${(a.y + Math.sin(d) * k + 3.5).toFixed(1)}" font-size="10" text-anchor="middle" fill="${cc}">${t}</text>`; };
-    if (a.h0) nota('H0', '#7c3aed'); const nu = numTxt(a); if (nu) nota(esc(nu), a.sol ? '#c22f1c' : '#4f46e5'); if (a.mp) nota(':' + a.mp, '#0b7a5c'); if (EZ?.a[i]) nota(EZ.a[i], '#2563eb');
+    const nota = (t, cc, glo) => { const d = libre(occ, [-90, 90, -45, 45, -135, 135, 0, 180].map(x => x * Math.PI / 180)), k = e.ver ? Math.max(17 * K, salida(e.rect, Math.cos(d), Math.sin(d)) + 4 + ancho(t.replace(/&\w+;/g, '_'), 10) / 2 * Math.abs(Math.cos(d))) : 11; if (glo) { const x = a.x + Math.cos(d) * (k + (e.ver ? 1.5 : 1)), y = a.y + Math.sin(d) * (k + (e.ver ? 1.5 : 1)), r = Math.max(5.8, ancho(t, 7.3, 1) / 2 + 2.4); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#e2457c"/><text x="${x.toFixed(1)}" y="${(y + 2.6).toFixed(1)}" font-size="7.3" font-weight="bold" text-anchor="middle" fill="#fff" font-family="${LETRAS[6][1]}">${t}</text>`; return; } s += `<text x="${(a.x + Math.cos(d) * k).toFixed(1)}" y="${(a.y + Math.sin(d) * k + 3.5).toFixed(1)}" font-size="10" text-anchor="middle" fill="${cc}">${t}</text>`; };
+    if (a.h0) nota('H0', '#7c3aed'); const nu = numTxt(a); if (nu) nota(esc(nu), a.sol ? '#c22f1c' : '#4f46e5', S.co === 2); if (a.mp) nota(':' + a.mp, '#0b7a5c'); if (EZ?.a[i]) nota(EZ.a[i], '#2563eb');
     const pto = (d, k, o) => `<circle cx="${(a.x + Math.cos(d) * k - Math.sin(d) * o).toFixed(1)}" cy="${(a.y + Math.sin(d) * k + Math.cos(d) * o).toFixed(1)}" r="1.5" fill="${c}"/>`, R0 = e.ver ? 11 * K : 7;
     for (let k = 0; k < (a.lp || 0); k++) { const d = libre(occ, D4); s += pto(d, R0, 2.6) + pto(d, R0, -2.6); }
     for (let k = 0; k < (des.at.has(i) ? 0 : a.rad || 0); k++) s += pto(libre(occ, D4), R0, 0);
@@ -331,12 +332,12 @@ function dibujar(p, { ver = vista, solo = null } = {}) {
       for (const [k, tx] of [[-1, o.top], [1, o.bot]]) if (tx) { const tr = tramos(tx, true); s += vert ? svgT(tr, k < 0 ? mx - 9 - anchoT(tr, 12) : mx + 9, my + 4, 12, { col: c }) : svgT(tr, mx - anchoT(tr, 12) / 2, my + (k < 0 ? -9 : 19) - (k < 0 ? 1 : -1) * Math.abs(uy) * 14, 12, { col: c }); }
     }
   }
-  return `<g font-family="Arial, Helvetica, sans-serif">${s}</g>`;
+  return `<g font-family="${D.est?.f === 6 ? LETRAS[6][1] : LETRAS[0][1]}">${s}</g>`;
 }
 function dibFig(o, c) { // figura de figuras.js en su lugar, con giro y espejo
   const f = FIG[o.k], e = (o.x2 - o.x1) / f.w; return `<g transform="translate(${((o.x1 + o.x2) / 2).toFixed(2)} ${((o.y1 + o.y2) / 2).toFixed(2)}) rotate(${o.r || 0}) scale(${(o.fx ? -e : e).toFixed(4)} ${e.toFixed(4)}) translate(${-f.w / 2} ${-f.h / 2})">${dibujaFig(o.k, { c, liq: o.l, niv: o.nv ?? .45 })}</g>`;
 }
-const colorEl = a => { const gr = grupo(a); return gr ? (gr.com ? '#000' : CEL[(String(gr.d).match(/Cl|Br|[A-Z][a-z]?/g) || []).find(e => CEL[e])] || '#000') : CEL[a.el] || '#000'; }; // un grupo escrito toma el color de su primer heteroátomo
+const colorEl = (a, k) => { const CEL = k > 1 ? k === 3 ? CEL3 : CEL2 : CELB, gr = grupo(a); return gr ? (gr.com ? '#000' : CEL[(String(gr.d).match(/Cl|Br|[A-Z][a-z]?/g) || []).find(e => CEL[e])] || '#000') : CEL[a.el] || '#000'; }; // un grupo escrito toma el color de su primer heteroátomo
 function caja(p, k, num) {
   const i = k.slice(1);
   if (k[0] === 'a') { const a = p.a[i], r = 9 * kLet(a); return [a.x - r, a.y - r, a.x + r, a.y + r]; }
@@ -418,11 +419,12 @@ async function abrir(f) {
 let sGuard = '', _av, avT = -1e9; function avisar(t) { avT = performance.now(); $('#estado').textContent = t; $('#estado').classList.add('toast'); clearTimeout(_av); _av = setTimeout(ayuda, 5000); } // el aviso no se borra al repintar justo después
 
 // ===== Exportar =====
+const usaPop = p => D.est?.f === 6 || Object.values(p.a).some(a => a.es && deCad(a.es).f === 6), FPOP = `<style>${[...document.querySelectorAll('style')].map(s => s.textContent).join('').match(/@font-face\{font-family:Poppins[^}]*\}/g)?.join('') || ''}</style>`; // la letra va dentro de la imagen
 function svgFuera() {
   const p = P(), num = numeros(); let ks = [...sel].filter(k => k[0] !== 'b' || true), s = null, c = [0, 0, W(), H()];
   if (ks.length) { s = new Set(ks); for (const i in p.b) if (s.has('a' + p.b[i].a) && s.has('a' + p.b[i].b)) s.add('b' + i); for (const k of [...s]) if (k[0] === 'b') { s.add('a' + p.b[k.slice(1)].a); s.add('a' + p.b[k.slice(1)].b); } c = unir([...s].map(k => { const q = caja(p, k, num.get(item(p, k))); const e = k[0] === 'a' && kLet(item(p, k)); return e ? [q[0] - 32 * e, q[1] - 10 * e, q[2] + 32 * e, q[3] + 10 * e] : q; })); c = [c[0] - 4, c[1] - 4, c[2] + 4, c[3] + 4]; }
   const w = c[2] - c[0], h = c[3] - c[1];
-  return { w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${c[0]} ${c[1]} ${w} ${h}" width="${w}" height="${h}"><rect x="${c[0]}" y="${c[1]}" width="${w}" height="${h}" fill="#fff"/>${dibujar(p, { solo: s })}</svg>` };
+  return { w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${c[0]} ${c[1]} ${w} ${h}" width="${w}" height="${h}">${usaPop(p) ? FPOP : ''}<rect x="${c[0]}" y="${c[1]}" width="${w}" height="${h}" fill="#fff"/>${dibujar(p, { solo: s })}</svg>` };
 }
 async function png() {
   const { svg, w, h } = svgFuera(), im = new Image(), e = 3.125; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode();

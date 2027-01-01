@@ -127,9 +127,12 @@ function deMol(mol) { // molécula de OpenChemLib -> datos para nombrar
 
 function nomSis(mol) { try { const d = deMol(mol); if (!d) return null; const r = nombreSis(d), num = {}; d.ix.forEach((k, i) => { if (r.num[k]) num[i] = r.num[k]; }); return { s: r.s, num }; } catch { return null; } } // num: átomo de mol -> número
 const nombreMol = mol => nombreDe(mol) || nomSis(mol)?.s || null; // primero el banco, luego el sistemático
+function numDe(p, c) { // átomo de la hoja -> número en la cadena principal; OpenChemLib mueve los H escritos, por eso se marca cada átomo
+  const r = aOCL(p, c); if (r.comod) return null; for (const i of c) r.mol.setAtomMapNo(r.mp[i], c.indexOf(i) + 1, false); const s = nomSis(r.mol), n = {}; if (!s) return null; for (const k in s.num) if (r.mol.getAtomMapNo(+k)) n[c[r.mol.getAtomMapNo(+k) - 1]] = s.num[k]; return n;
+}
 function cadenaPral() { // numera la cadena o el anillo principal según el nombre
   const c = objetivo(); if (!c) return; const p = P(); let n = 0, igual = 1; const pon = [];
-  for (const q of c) { const r = aOCL(p, q, false), s = r.comod ? null : nomSis(r.mol); if (!s) continue; n++; for (const i of q) { const v = s.num[r.mp[i]]; pon.push([i, v]); if ((p.a[i].n || 0) !== (v || 0) || (v && p.a[i].nt !== undefined)) igual = 0; } }
+  for (const q of c) { const s = numDe(p, q); if (!s) continue; n++; for (const i of q) { const v = s[i]; pon.push([i, v]); if ((p.a[i].n || 0) !== (v || 0) || (v && p.a[i].nt !== undefined)) igual = 0; } }
   if (!n) return avisar('No sé numerar esta molécula: hazlo a mano con el botón #');
   for (const [i, v] of pon) { const a = p.a[i]; for (const k of ['n', 'np', 'ns', 'nf', 'nt']) delete a[k]; if (v && !igual) a.n = v; }
   hecho(); avisar(igual ? 'Se quitaron los números' : n < c.length ? 'Alguna molécula no se pudo numerar: hazlo a mano con el botón #' : 'Cadena principal numerada. Repite para quitar los números');

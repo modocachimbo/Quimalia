@@ -1,4 +1,4 @@
-@font-face{font-family:Inter;src:url(/*INTER*/) format('woff2');font-weight:400 700}
+@font-face{font-family:Poppins;src:url(/*POP5*/) format('woff2');font-weight:400}@font-face{font-family:Poppins;src:url(/*POP7*/) format('woff2');font-weight:700}@font-face{font-family:Inter;src:url(/*INTER*/) format('woff2');font-weight:400 700}
 :root{--ink:#0f172a;--suave:#526078;--linea:#d8deee;--fondo:#dfe5f3;--sup:#fff;--ac:#4f46e5;--acs:#e6eaff;--rojo:#c22f1c;--noche:#0f172a;--cielo:#60a5fa}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -312,3 +312,5 @@ body.inf.ddib #barra2 :is(.me,.md) *{order:2}
 #dlg .esh,#lat .esh{display:flex;justify-content:space-between;align-items:center}.esh button{height:26px;min-height:0;padding:0 10px;font-size:12.500px;font-weight:500;background:#fff}#lat .esh button{height:23px}#dlg .esh button:disabled{opacity:.5}
 
 #atomos .at,#atomos [data-fly=A] button,#atomos [data-fly=Cq] button,#volante.gmas .gels button,#volante.gA button,#volante.gCq button{font-family:var(--mol)}
+#lat .esf3{grid-template-columns:1fr 1.32fr 1fr;gap:6px}#lat .esf3 button{font-size:11px;padding-left:2px;padding-right:2px;letter-spacing:-.1px}
+#lat [data-es=co]{padding-left:7px;padding-right:7px;font-size:12px}#lat .esf:has([data-es=co]){grid-template-columns:62px 1fr 50px}#lat .esf3 button{height:58px}
