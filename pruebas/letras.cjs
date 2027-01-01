@@ -1,0 +1,20 @@
+// Letras instaladas en la PC
+const h=require('./h.cjs');h({width:1366,height:634},async({p,clic,ok})=>{
+const ev=(f,a)=>p.evaluate(f,a),est=()=>p.textContent('#estado'),tit=()=>ev(()=>dlg.open&&dlg.querySelector('h2')?.textContent),cmd=c=>ev(v=>{const b=document.createElement('button');b.dataset.cmd=v;document.querySelector('#barra1').append(b);b.click();b.remove()},c);
+await ev(()=>{window.queryLocalFonts=async()=>['Carlito','DejaVu Serif','DejaVu Serif','Loma','Arial',"Mala'><b>",'FreeMono'].map(family=>({family}));const e=__ed;e.cargar(e.sanear({...e.D,pags:[{}]}));e.poner(e.P(),e.deSmiles('CC(=O)O'),250,120);e.poner(e.P(),e.deSmiles('CCN'),480,120);e.todo()});
+await cmd('estilov');await p.selectOption('#dlg [data-er=f]','*');await p.waitForSelector('#lpl [data-l]');ok('lista sin repetidas ni nombres raros',await p.$$eval('#lpl [data-l]',l=>l.map(b=>b.dataset.l)),['Arial','Carlito','DejaVu Serif','FreeMono','Loma']);
+await p.screenshot({path:'l1.png'});await p.fill('#lpq','dejavu');ok('buscar',await p.locator('#lpl [data-l]').count(),1);await p.click('#lpl [data-l]');ok('vuelve al estilo con ella',[await tit(),await p.inputValue('#dlg [data-er=f]')],['Estilo de las moléculas','DejaVu Serif']);ok('se ve en la muestra',/DejaVu Serif/.test(await p.innerHTML('#esp')),true);
+await p.click('#es2');ok('toda la hoja',[await ev(()=>__ed.D.est.f),/font-family="'DejaVu Serif', Arial/.test(await ev(()=>document.querySelector('#lienzo').innerHTML))],['DejaVu Serif',true]);
+ok('se guarda y se abre',await ev(()=>__ed.sanear(JSON.parse(JSON.stringify(__ed.D))).est.f),'DejaVu Serif');ok('nombre malo se ignora',await ev(()=>{const d=JSON.parse(JSON.stringify(__ed.D));d.est.f="x'><script>";return __ed.sanear(d).est?.f}),0);ok('sale en la imagen',/DejaVu Serif/.test(await ev(()=>{const s=quimalia.sacar();return s.svg||s})),true);
+// solo una, desde el panel
+await p.keyboard.press('Escape');const a=await ev(()=>{const a=Object.values(__ed.P().a).at(-1);return [a.x,a.y]});await clic(...a);await cmd('estilo');if(!await p.isVisible('#lat'))await cmd('estilov');await p.selectOption('#lat [data-er=f]','*');await p.waitForSelector('#lpl [data-l]');ok('la actual marcada',await p.getAttribute('#lpl .on','data-l'),'DejaVu Serif');await p.click('#lpl [data-l="Loma"]');const es=()=>ev(()=>[...new Set(Object.values(__ed.P().a).map(a=>(a.es||'').split('|')[1]||''))]);ok('solo la elegida',await es(),['','Loma']);ok('últimas usadas en la lista',await p.$$eval('#lat [data-er=f] optgroup option',l=>l.map(o=>o.value)),['Loma','DejaVu Serif']);
+await p.selectOption('#lat [data-er=f]','6');ok('volver a una de siempre',await es(),['','6']);
+// cerrar sin elegir
+await p.selectOption('#lat [data-er=f]','*');await p.waitForSelector('#lpl [data-l]');await p.keyboard.press('Escape');ok('Esc no cambia nada',[await tit(),await es(),await p.inputValue('#lat [data-er=f]')],[false,['','6'],'6']);
+});
+h({width:1366,height:634},async({p,ok})=>{ // sin permiso y sin la función: se escribe el nombre
+const ev=(f,a)=>p.evaluate(f,a),cmd=c=>ev(v=>{const b=document.createElement('button');b.dataset.cmd=v;document.querySelector('#barra1').append(b);b.click();b.remove()},c);
+await ev(()=>window.queryLocalFonts=async()=>{throw new DOMException('no','NotAllowedError')});await cmd('estilov');await p.selectOption('#dlg [data-er=f]','*');await p.waitForSelector('#lpm');ok('sin permiso: explica',/no dio permiso/.test(await p.textContent('#lpl')),true);await p.fill('#lpm','Letra Que No Existe');ok('no instalada',[await p.isDisabled('#lpu'),/no está instalada/.test(await p.textContent('#lpn'))],[true,true]);await p.screenshot({path:'l2.png'});await p.fill('#lpm','Loma');ok('instalada',await p.isDisabled('#lpu'),false);await p.click('#lpu');ok('queda elegida',await p.inputValue('#dlg [data-er=f]'),'Loma');
+await ev(()=>window.queryLocalFonts=undefined);await p.selectOption('#dlg [data-er=f]','*');await p.waitForSelector('#lpm');ok('otro navegador',/Chrome y Edge/.test(await p.textContent('#lpl')),true);
+await ev(()=>{dlg.close()});
+});

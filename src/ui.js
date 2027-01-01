@@ -223,7 +223,7 @@ st.addEventListener('pointerleave', () => { if (fanU) { fanU = null; pintar(); }
 window.addEventListener('beforeprint', prepararImpresion);
 function verTab(t) { tab = t; if (innerWidth > 860 && !U.panel && t !== 'sel') { U.panel = 1; vistaU(); } }
 function ajustar() { if (enInf()) { verTiras(); zoom = Math.max(.4, Math.min(1.15, ($('#ilz').clientWidth - 40) / PAPEL[D.inf?.papel || 'a4'][0])); return; } const w = $('#stage').clientWidth - 26; zoom = Math.max(.3, Math.min(1.6, w / W())); }
-function letraBarra() { const p = P(), i = p.a && atomosSel().find(i => p.a[i]), f = i ? estilosDe(p)(i).f : D.est?.f; document.documentElement.style.setProperty('--mol', LETRAS[f || 0][1]); } // los átomos de la barra, con la letra de la molécula elegida o de la hoja
+function letraBarra() { const p = P(), i = p.a && atomosSel().find(i => p.a[i]), f = i ? estilosDe(p)(i).f : D.est?.f; document.documentElement.style.setProperty('--mol', famL(f)); } // los átomos de la barra, con la letra de la molécula elegida o de la hoja
 function todo() {
   BL = D.est?.l || 32;
   alInicio();
