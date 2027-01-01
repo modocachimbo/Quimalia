@@ -208,16 +208,26 @@ function buscarEst() {
   $('#bu0').onclick = () => dlg.close(); dlg.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { dlg.close(); insertar(deSmiles(BANCO[b.dataset.b].smi)); }); dlg.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const r = H1[b.dataset.h]; dlg.close(); if (enInf()) return avisar('Está en la hoja ' + (r.n + 1) + ' de Estructura'); irHoja(r.n); usar({ t: 'sel' }); sel = new Set(selDe(r.q)); todo(); });
 }
 // --- SMILES e InChI ---
-let ketV = null; function ketcherListo() { // Ketcher trae la conversión a InChI; se carga oculto la primera vez
-  return ketV ||= new Promise((ok, mal) => { if (!marco) abrirKetcher('', null, 1); const t0 = Date.now(), t = setInterval(() => { const k = marco?.contentWindow?.ketcher; if (ketListo && k) { clearInterval(t); ok(k); } else if (Date.now() - t0 > 40000) { clearInterval(t); mal(new Error('sin respuesta')); } }, 150); }).catch(e => { ketV = null; throw e; });
+// OpenChemLib marca mal (/ y \) los dobles enlaces con dos grupos en un mismo carbono: se vuelven a repartir y se comprueba que siga siendo la misma molécula
+const idSin = m => { const c = m.getCompactCopy(); c.removeExplicitHydrogens(); return c.getIDCode(); };
+function smiDe(mol) {
+  const s = mol.toIsomericSmiles(); if (!/[/\\]/.test(s)) return s; const mk = [], db = new Set(), pila = [], an = {}, rs = []; let u = -1, n = 0, b = '';
+  for (const t of s.matchAll(/\[[^\]]*\]|Br|Cl|%\d\d|./g)) {
+    const c = t[0]; if (c === '(') pila.push(u); else if (c === ')') u = pila.pop(); else if (c === '.') u = -1; else if (c === '/' || c === '\\') { b = c; mk.push({ i: t.index, de: u, a: null, v: c === '/' ? 1 : -1 }); } else if (/^[-=#:$~]$/.test(c)) b = c;
+    else if (/^(\d|%)/.test(c)) { const k = c.replace('%', ''), m = b === '/' || b === '\\' ? mk.at(-1) : null; if (k in an) { const o = an[k]; delete an[k]; if (b === '=' || o.b === '=') db.add(u).add(o.u); if (m) m.a = o.u; if (o.m) o.m.a = u; } else an[k] = { u, b, m }; b = ''; }
+    else { if (b === '=') db.add(u).add(n); else if (b === '/' || b === '\\') mk.at(-1).a = n; u = n++; b = ''; }
+  }
+  const en = {}; mk.forEach((m, i) => { for (const [x, g] of [[m.de, 1], [m.a, -1]]) if (db.has(x)) (en[x] ||= []).push([i, g]); }); const pares = Object.values(en).filter(l => l.length > 1).map(([x, y]) => [x[0], y[0], -x[1] * y[1]]);
+  if (pares.every(([x, y, g]) => mk[x].v === g * mk[y].v)) return s; // no hay contradicción
+  const gr = mk.map(() => 0), sg = []; for (let i = 0; i < mk.length; i++) if (!gr[i]) { gr[i] = rs.push(i); sg[i] = 1; const c = [i]; while (c.length) { const q = c.pop(); for (const [x, y, g] of pares) for (const [d, e] of [[x, y], [y, x]]) if (d === q && !gr[e]) { gr[e] = gr[i]; sg[e] = sg[d] * g; c.push(e); } } }
+  if (rs.length > 12) return s; const id = idSin(mol), l = [...s]; for (let k = 0; k < 1 << rs.length; k++) { mk.forEach((m, i) => l[m.i] = sg[i] * (k >> gr[i] - 1 & 1 ? -1 : 1) > 0 ? '/' : '\\'); const r = l.join(''); try { if (idSin(M.fromSmiles(r)) === id) return r; } catch { } } return s;
 }
-const aInchi = async mol => (await (await ketcherListo()).structService.convert({ struct: mol, output_format: 'chemical/x-inchi' })).struct;
 function codigos() {
-  const p = P(), at = atomosSel(), c = comps(p, at.length ? at : Object.keys(p.a)), una = at.length || c.length === 1 ? c[0] : null, r = una && aOCL(p, una), m = r && !r.comod ? r.mol : null, sm = m ? m.toIsomericSmiles() : '';
+  const p = P(), at = atomosSel(), c = comps(p, at.length ? at : Object.keys(p.a)), una = at.length || c.length === 1 ? c[0] : null, r = una && aOCL(p, una), m = r && !r.comod ? r.mol : null, sm = m ? smiDe(m) : '';
   dialogo(`<h2>Códigos de la estructura</h2>${m ? `<label class="campo"><span>SMILES</span><span class="cop"><input id="q1" readonly value="${esc(sm)}"><button data-q="#q1">Copiar</button></span></label><label class="campo"><span>InChI</span><span class="cop"><input id="q2" readonly placeholder="Calculando…"><button data-q="#q2" disabled>Copiar</button></span></label><p class="nota">Sirven para buscar la molécula en otras páginas y programas.</p>` : '<p class="nota">Elige una molécula para ver sus códigos.</p>'}<h3>Dibujar desde un código SMILES</h3><span class="cop"><input id="q3" placeholder="Ejemplo: CCO" aria-label="Código SMILES"><button id="q4" class="pri">Dibujar</button></span><p class="aviso" id="q5" hidden></p><div class="pie"><button id="q0">Cerrar</button></div>`);
   $('#q0').onclick = () => dlg.close(); const dib = () => { const s = $('#q3').value.trim(); if (!s) return; try { const f = deSmiles(s); if (!f.at.length) throw 0; dlg.close(); insertar(f); } catch { $('#q5').hidden = false; $('#q5').textContent = 'Ese código SMILES no es válido.'; } }; $('#q4').onclick = dib; $('#q3').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); dib(); } };
   dlg.querySelectorAll('[data-q]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($(b.dataset.q).value); b.textContent = 'Copiado'; } catch { $(b.dataset.q).select(); } });
-  if (m) { const e = $('#q2'); aInchi(m.toMolfile()).then(s => { e.value = s; e.nextElementSibling.disabled = false; }).catch(() => { e.placeholder = 'No se pudo calcular en este navegador'; }); }
+  if (m) { const e = $('#q2'); aInchi(m).then(s => { e.value = s; e.nextElementSibling.disabled = false; }).catch(() => { e.placeholder = 'No se pudo calcular en este navegador'; }); }
 }
 function nombrar() {
   const c = objetivo(); if (!c) return; const p = P(); let sin = 0; for (const q of c) { const f = formulaDe(p, q), r = aOCL(p, q), nom = r.comod ? null : nombreMol(r.mol); if (!nom) sin++; if (!nom && !f) continue; const s = nom || f.txt, b = cajaAt(p, q), x = (b[0] + b[2]) / 2, y = b[3] + 12, ya = Object.values(p.o).some(o => o.t === 'text' && o.s === s && Math.abs(o.y - y) < 14 && o.x < x && o.x + ancho(s, 13) > x); if (!ya) p.o[nid()] = { t: 'text', s, size: 13, x: x - anchoT(tramos(s, !nom), 13) / 2, y, ...(nom ? {} : { chem: 1 }) }; } hecho(); if (sin) avisar('No sé nombrar esta molécula: se escribió la fórmula');
