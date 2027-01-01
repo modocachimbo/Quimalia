@@ -1,0 +1,23 @@
+#include <windows.h>
+1 ICON "quimalia.ico"
+1 RT_MANIFEST "quimalia.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "0C0A04B0"
+  BEGIN
+   VALUE "CompanyName", "Nyxel Studio"
+   VALUE "FileDescription", "Quimalia"
+   VALUE "FileVersion", "1.0.0"
+   VALUE "ProductName", "Quimalia"
+   VALUE "ProductVersion", "1.0.0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x0C0A, 1200
+ END
+END
