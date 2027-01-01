@@ -52,8 +52,28 @@ function abanico(rt, n) { // direcciones libres para n hidrógenos; rt: direccio
 function hExp(p, c, L) { // todos los hidrógenos escritos, hacia afuera
   const g = grafo(p); for (const i of c) { const a = p.a[i]; if (grupo(a) || a.el === 'H') continue; for (const [x, y] of abanico(g[i].map(e => [p.a[e.n].x - a.x, p.a[e.n].y - a.y]), valencia(a, suma(g, i)).h)) unirAt(p, i, nuevoAtomo(p, a.x + x * L * .9, a.y + y * L * .9, 'H', {})); }
 }
-function ponTipo(k, una) { // lo elegido o toda la hoja
-  const T = estTipo(k), p = P(), l = una ? molsSel() : (() => { const v = new Set(Object.keys(p.a)), r = []; while (v.size) { const c = [...componente(p, [v.values().next().value])]; c.forEach(i => v.delete(String(i))); r.push(c); } return r; })(), todosIds = [], de = estilosDe(p), s0 = l.map(c => de(c[0]).tf); if (!una) { D.carbono = T.ca; D.est = estDoc(T); BL = T.l; }
+function ponTipo(k, una, co) { // lo elegido o toda la hoja; co: estilo de color que se conserva
+  const T = { ...estTipo(k), ...(co === undefined ? {} : { co }) }, p = P(), l = una ? molsSel() : (() => { const v = new Set(Object.keys(p.a)), r = []; while (v.size) { const c = [...componente(p, [v.values().next().value])]; c.forEach(i => v.delete(String(i))); r.push(c); } return r; })(), todosIds = [], de = estilosDe(p), s0 = l.map(c => de(c[0]).tf); if (!una) { D.carbono = T.ca; D.est = estDoc(T); BL = T.l; }
   for (const [j, c] of l.entries()) { const d = aTipo(p, c, k, s0[j]); if (una) for (const i of d) p.a[i].es = cadEst(T); todosIds.push(...d); }
   if (sel.size) sel = new Set(selDe(todosIds)); hecho(); avisar(`Fórmula ${TIPOF[k].n.toLowerCase()}`);
+}
+// Estilo «Libro universitario»: un color por grupo funcional, en sus átomos y enlaces
+const GRC = { ac: ['Ácido', '#d62839'], es: ['Éster', '#d9650a'], am: ['Amida', '#8b4513'], al: ['Aldehído', '#c9258f'], ce: ['Cetona', '#0d8390'], oh: ['Alcohol', '#2563eb'], et: ['Éter', '#6b8500'], nh: ['Amina', '#7c3aed'], cn: ['Nitrilo', '#0f4c81'], no: ['Nitro', '#a3195b'], ha: ['Haluro', '#169447'], sh: ['Azufre', '#75610a'], en: ['Alqueno y alquino', '#b07d00'] };
+const grupoTxt = d => /^(CO2H|COOH|HOOC)$/.test(d) ? 'ac' : /^(COO|CO2|OCO|OAc)/.test(d) ? 'es' : /^(CON|NHCO|NHAc)/.test(d) ? 'am' : /^(CHO|OHC)$/.test(d) ? 'al' : /^COCl|^COBr/.test(d) ? 'ha' : /^CO[CPA]/.test(d) ? 'ce' : /^(CN|NC)$/.test(d) ? 'cn' : /^NO2?$|^ONO/.test(d) ? 'no' : /^(S|PhS)/.test(d) ? 'sh' : /^OH$/.test(d) ? 'oh' : /^O/.test(d) ? 'et' : /^N/.test(d) ? 'nh' : /^(F|Cl|Br|I|CF|CCl|CH2(Cl|Br|F|I))/.test(d) ? 'ha' : '';
+function colGrupos(p, g, R) {
+  const A = {}, B = {}, E = i => p.a[i].el, hal = i => /^(F|Cl|Br|I)$/.test(E(i)), v = (i, f = () => 1) => g[i].filter(e => E(e.n) !== 'H' && !SUELTO(e.b.st) && f(e)), pon = (k, as, bs) => { for (const i of as) A[i] ??= GRC[k][1]; for (const i of bs) B[i] ??= GRC[k][1]; }, Cs = i => E(i) === 'C' || !!grupo(p.a[i]);
+  const arom = e => { const r = R[e.i]; return r && r.every(i => v(i, x => x.b.o === 2 && r.some(j => j == x.n)).length || (r.length === 5 && /^[NOS]$/.test(E(i)))); };
+  const org = i => v(i, e => Cs(e.n)).length;
+  for (const i in p.a) { const gr = grupo(p.a[i]); if (gr && !gr.com) { const k = grupoTxt(String(p.a[i].el)) || grupoTxt(String(gr.d)); if (k) pon(k, [i], []); } }
+  for (const i in p.a) if (E(i) === 'N') { const o = v(i, e => E(e.n) === 'O' && v(e.n).length === 1); if (o.length === 2) pon('no', [i, ...o.map(e => e.n)], o.map(e => e.i)); }
+  for (const i in p.a) if (E(i) === 'C') {
+    const t = v(i, e => e.b.o === 3 && E(e.n) === 'N')[0]; if (t) { pon('cn', [i, t.n], [t.i]); continue; }
+    const o = v(i, e => e.b.o === 2 && E(e.n) === 'O')[0]; if (!o) continue;
+    const s = v(i, e => e.b.o === 1), q = s.find(e => E(e.n) === 'O'), n = s.find(e => E(e.n) === 'N'), x = s.find(e => hal(e.n)), m = q || n || x, k = q ? v(q.n).length > 1 ? 'es' : 'ac' : n ? 'am' : x ? 'ha' : s.length < 2 ? 'al' : 'ce';
+    pon(k, [i, o.n, ...(m ? [m.n] : [])], [o.i, ...(m ? [m.i] : [])]); if (k === 'al') g[i].filter(e => E(e.n) === 'H').forEach(e => pon(k, [e.n], [e.i]));
+  }
+  for (const i in p.a) { if (A[i] || !org(i)) continue; const l = v(i), k = E(i) === 'O' ? l.length > 1 ? 'et' : l[0].b.o === 1 ? 'oh' : '' : E(i) === 'N' ? 'nh' : E(i) === 'S' ? 'sh' : hal(i) ? 'ha' : ''; if (k) pon(k, [i], l.filter(e => !arom(e)).map(e => e.i)); }
+  for (const i in p.b) { const b = p.b[i], e = { i }; if (b.o > 1 && E(b.a) === 'C' && E(b.b) === 'C' && !arom(e)) pon('en', [b.a, b.b], [i]); }
+  for (const i in p.a) if (E(i) === 'H' && !A[i]) { const e = g[i][0]; A[i] = e && E(e.n) !== 'C' && A[e.n] || '#000'; if (e && A[i] !== '#000') B[e.i] ??= A[i]; }
+  return { a: A, b: B };
 }

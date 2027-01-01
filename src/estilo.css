@@ -313,4 +313,8 @@ body.inf.ddib #barra2 :is(.me,.md) *{order:2}
 
 #atomos .at,#atomos [data-fly=A] button,#atomos [data-fly=Cq] button,#volante.gmas .gels button,#volante.gA button,#volante.gCq button{font-family:var(--mol)}
 #lat .esf3{grid-template-columns:1fr 1.32fr 1fr;gap:6px}#lat .esf3 button{font-size:11px;padding-left:2px;padding-right:2px;letter-spacing:-.1px}
-#lat [data-es=co]{padding-left:7px;padding-right:7px;font-size:12px}#lat .esf:has([data-es=co]){grid-template-columns:62px 1fr 50px}#lat .esf3 button{height:58px}
+.esr{display:flex;flex-direction:column;min-height:0}.esr .esv{flex:1;grid-template-rows:1fr auto}.esm .esr h3{font-size:13px;font-weight:600;color:#4338ca;margin:11px 0 6px}
+.es4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.es4 button{height:92px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 3px;background:#fff;font-size:12px}.es4 svg{height:54px;width:100%}.es4 span{white-space:nowrap}.esm .es4 button.on{border-color:var(--ac);background:#eceaff;color:#3730a3}
+#esl{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 12px;padding:0 12px 10px;font-size:12px}#esl:empty{display:none}#esl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#lat .es4{gap:5px}#lat .es4 button{height:54px;font-size:11px;padding:3px 1px}#lat .es4 svg{height:33px}#lat .es3 button,#lat .esf3 button{height:51px;padding-top:3px;padding-bottom:3px}#lat .es3 svg{height:28px}#lat .esf{min-height:25px}#lat h3{margin:3px 0 2px}#lat .esf select,#lat .esl button{height:25px}
+#dlg.est #esp{position:relative;min-height:170px;padding:0}#dlg.est #esp svg{position:absolute;inset:26px 14px 8px;width:calc(100% - 28px);height:calc(100% - 34px)}#lat .esf input{min-height:0;height:22px}
