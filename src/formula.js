@@ -1,6 +1,6 @@
 // ===== Tipos de fórmula: topológica, semidesarrollada y desarrollada =====
 // Medidas sacadas de las hojas de ejercicios de la editorial: Poppins 8,2 pt, línea 1 pt, enlace de 7,4 mm; en la recta, 9,2 mm a lo largo y 7,4 mm hacia los lados.
-const TIPOF = [null, { n: 'Topológica', ca: 'esq', ci: 0, f: 6, b: 0, t: 11, w: 1.3, l: 28, co: 2, tf: 1 }, { n: 'Semidesarrollada', ca: 'todo', ci: 0, f: 6, b: 0, t: 11, w: 1.3, l: 35, co: 0, tf: 2 }, { n: 'Desarrollada', ca: 'todo', ci: 0, f: 6, b: 0, t: 11, w: 1.3, l: 28, co: 3, tf: 3 }];
+const TIPOF = [null, { n: 'Topológica', ...ESTN }, { n: 'Semidesarrollada', ca: 'todo', ci: 0, f: 6, b: 0, t: 11, w: 1.3, l: 35, co: 0, tf: 2 }, { n: 'Desarrollada', ca: 'todo', ci: 0, f: 6, b: 0, t: 11, w: 1.3, l: 28, co: 3, tf: 3 }];
 const estTipo = k => { const { n, ...s } = TIPOF[k]; return s; };
 function rectaDe(p, c, L, V) { // la cadena principal en línea recta y las ramas hacia arriba o abajo; null si no conviene
   const g = grafo(p), en = new Set(c.map(String)), R = anillos(p, g), ani = new Set(); for (const i in R) if (R[i] && en.has(String(R[i][0]))) R[i].forEach(a => ani.add(String(a)));

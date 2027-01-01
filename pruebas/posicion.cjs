@@ -19,7 +19,7 @@ await p.keyboard.press('Escape');ok('Esc termina y sigue en continuo',(await on(
 await tool('Átomo de carb');await tool('Dibujo continuo');const X=i=>[300+32*Math.sin(i*Math.PI/3),300-32*Math.cos(i*Math.PI/3)];for(let i=0;i<6;i++)await clic(...X(i));await clic(...X(0));ok('cierra el anillo',await smi(),'C1CCCCC1');
 await clic(200,200,{button:'right'});await clic(200,200,{button:'right'});ok('clic derecho: seleccionar',(await on())[0],'Seleccionar y mover (Esc)');await clic(200,200,{button:'right'});ok('y vuelve a dibujar',(await on())[0],'Dibujo continuo');await limpio();
 // cadenas
-await tool('Átomo de carb');await tool('Cadena');await arr(200,300,310,300);ok('cadena de carbonos',await smi(),'CCCCC');await limpio();await tool('Cadena');await tool('Átomo de oxí');await arr(200,300,310,300);ok('termina en el átomo elegido',await smi(),'CCCCO');await limpio();
+await tool('Átomo de carb');await tool('Cadena');await arr(200,300,310,300);ok('cadena de carbonos',await smi(),'CCCCCC');await limpio();await tool('Cadena');await tool('Átomo de oxí');await arr(200,300,310,300);ok('termina en el átomo elegido',await smi(),'CCCCCO');await limpio();
 // girar y agrandar
 const L=async()=>{const q=await p.evaluate(()=>{const p=__ed.P();return Object.values(p.b).map(b=>Math.hypot(p.a[b.a].x-p.a[b.b].x,p.a[b.a].y-p.a[b.b].y))});return Math.round(q[0])};
 await tool('Benceno');await clic(300,300);const l0=await L();await tool('Girar y agrandar');await clic(300,268);const caja=()=>p.evaluate(()=>{const r=[...document.querySelectorAll('#lienzo rect[rx="1.500"]')].map(e=>[+e.getAttribute('x')+4.5,+e.getAttribute('y')+4.5]);return r});

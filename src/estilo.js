@@ -77,7 +77,7 @@ function ventEs(ini) {
   const ver = () => { pintaEs(el, s); const l = s.co === 4; $('#esp').innerHTML = l ? muestraEs('OC(=O)CC(O)C=C', s, 30, 260, [0, 1, 0, 2, 3, 0, 4, 5]) : muestraEs('CC(=O)Nc1ccc(O)cc1', s, 30, 330); $('#esl').innerHTML = l ? Object.values(GRC).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') : ''; }, visto = () => { try { localStorage.getItem('quimalia-estilo') ?? localStorage.setItem('quimalia-estilo', '{}'); } catch { } };
   const pe = el.querySelector('[data-verc]'); pe.disabled = !Object.values(P().a).some(a => a.el === 'C'); if (pe.disabled) pe.title = 'Primero dibuja una molécula; después eliges sus carbonos con clic'; pe.onclick = () => { const l = s.lv; ponTodas({ ...s, lv: l }); dlg.close(); abreEs(); modoVerc(); };
   oyeEs(el, () => ({ ...s }), n => { s = n; ver(); }); ver(); dlg.addEventListener('close', visto, { once: true }); $('#es2').focus();
-  x.onclick = () => dlg.close(); $('#es0').onclick = () => { s = { ...EST0, lv: 1 }; ver(); }; if (una) $('#es1').onclick = () => { if (s.tf && s.tf !== (leeUna()?.tf || 0)) ponTipo(s.tf, 1, s.co); ponUna(s, s.tf > 1 ? 0 : s.l); dlg.close(); hecho(); avisar('Estilo cambiado solo en lo elegido'); }; $('#es2').onclick = () => { if (s.tf && s.tf !== estHoja().tf) ponTipo(s.tf, 0, s.co); ponTodas(s); dlg.close(); hecho(); avisar('Listo: todas tus moléculas usarán este estilo'); };
+  x.onclick = () => dlg.close(); $('#es0').onclick = () => { s = { ...ESTN, lv: 1 }; ver(); }; if (una) $('#es1').onclick = () => { if (s.tf && s.tf !== (leeUna()?.tf || 0)) ponTipo(s.tf, 1, s.co); ponUna(s, s.tf > 1 ? 0 : s.l); dlg.close(); hecho(); avisar('Estilo cambiado solo en lo elegido'); }; $('#es2').onclick = () => { if (s.tf && s.tf !== estHoja().tf) ponTipo(s.tf, 0, s.co); ponTodas(s); dlg.close(); hecho(); avisar('Listo: todas tus moléculas usarán este estilo'); };
 }
 // --- panel ---
 const lat = document.createElement('section'); lat.id = 'lat'; lat.hidden = true; lat.setAttribute('aria-label', 'Estilo de las moléculas'); document.body.append(lat);
@@ -85,7 +85,7 @@ const estP = () => ES.una ? leeUna() : estHoja(), ponP = (s, k, fin) => { if (k 
 function abreEs(una) {
   if (!ES.p) {
     lat.innerHTML = `<header><b>Estilo de las moléculas</b><button id="latx" title="Cerrar (Esc)" aria-label="Cerrar">✕</button></header><div class="esg esq2" role="group" aria-label="A qué se aplica"><button data-al="1">Solo la elegida</button><button data-al="0">Todas</button></div>${htmlEs(1)}<button id="lat0">Volver al inicial</button>`; ES.p = 1; $('#latx').onclick = cierraEs;
-    oyeEs(lat, estP, ponP); $('#lat0').onclick = () => ponP({ ...EST0, lv: 1 }, 'l', 1); lat.querySelector('[data-verc]').onclick = () => tool.t === 'verc' ? (usar({ t: 'sel' }), todo()) : modoVerc(); lat.querySelector('.esq2').onclick = e => { const b = e.target.closest('[data-al]'); if (b) { ES.una = +b.dataset.al; marcaEs(); } };
+    oyeEs(lat, estP, ponP); $('#lat0').onclick = () => ponP({ ...ESTN, lv: 1 }, 'l', 1); lat.querySelector('[data-verc]').onclick = () => tool.t === 'verc' ? (usar({ t: 'sel' }), todo()) : modoVerc(); lat.querySelector('.esq2').onclick = e => { const b = e.target.closest('[data-al]'); if (b) { ES.una = +b.dataset.al; marcaEs(); } };
   }
   ES.ver = 1; ES.una = una || molsSel().length ? 1 : 0; lat.hidden = false; todo();
 }

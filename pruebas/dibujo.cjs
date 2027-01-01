@@ -4,7 +4,7 @@ await tool('Benceno');await clic(300,300);ok('benceno',await smi(),'c1ccccc1');a
 await tool('Seleccionar');await clic(300,332);ok('nombre',await txt('#nom'),'fenol');ok('formula',await txt('#fml'),'C6H6O');ok('masa',await txt('#msa'),'94,11 g/mol');
 await p.click('[data-cmd=rotular]');await p.click('[data-cmd=deshacer]');
 await nuevo();await tool('Benceno');await clic(300,300);await clic(327.7,300);ok('naftaleno',await smi(),'c1cc2ccccc2cc1');await clic(355,332+16*0-0).catch(()=>{});
-await nuevo();await tool('Cadena');await arr(200,300,310,300);const s=await smi();ok('cadena',s,'CCCCC');await tool('Dibujo normal');await clic(213.8,292);ok('doble',(await smi()).replace(/[\/\\]/g,''),'CCCC=C');
+await nuevo();await tool('Cadena');await arr(200,300,310,300);const s=await smi();ok('cadena',s,'CCCCCC');await tool('Dibujo normal');await clic(213.8,292);ok('doble',(await smi()).replace(/[\/\\]/g,''),'CCCCC=C');
 await nuevo();await tool('Dibujo normal');await arr(286.2,308,313.8,292);await tool('Grupo COOH');await clic(313.8,292);await tool('Seleccionar');await clic(286,308);ok('grupo COOH se une a la punta',await txt('#nom'),'ácido propanoico');await p.click('#t-sel [data-cmd=hs]');await p.screenshot({path:'a0.png'});ok('fórmula con H',await txt('#fml'),'C3H6O2');
 await nuevo();await p.click('[data-tab=banco]');for(const n of ['etanol','L-alanina','cafeína','β-D','ácido nítrico','agua']){await p.fill('#bq',n);await p.locator('#bl button').first().click()}
 await tool('Flecha de reac');await arr(520,120,640,121);await p.fill('#ft','H2SO4');await p.fill('#fb','Δ');await p.press('#fb','Tab');
