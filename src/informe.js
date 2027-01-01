@@ -65,6 +65,7 @@ const cajaQ = q => unir(claves(q).map(k => { const z = caja(q, k); const e = k[0
 function svgQ(q, an = 100, max = 600) { // un dibujo de la hoja, recortado a su contenido
   if (!claves(q).length) return ''; const c = cajaQ(q), w = c[2] - c[0] + 8, h = c[3] - c[1] + 8, e = Math.min(an / 100, max / w, 700 / h); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f1(c[0] - 4)} ${f1(c[1] - 4)} ${f1(w)} ${f1(h)}" width="${f1(w * e)}" height="${f1(h * e)}">${dibujar(q, { ver: vista })}</svg>`;
 }
+const svgCaja = (q, c) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f1(c[0])} ${f1(c[1])} ${f1(c[2] - c[0])} ${f1(c[3] - c[1])}" width="${f1(c[2] - c[0])}" height="${f1(c[3] - c[1])}">${dibujar(q, { ver: vista })}</svg>`;
 const fTxt = s => tramos(s || '', true).map(t => t.m ? `<su${t.m > 0 ? 'p' : 'b'}>${esc(t.s)}</su${t.m > 0 ? 'p' : 'b'}>` : esc(t.s)).join('');
 const anchoU = () => PAPEL[I().papel][0] - MA - Math.round(I().mi * 96 / 2.54);
 function cuerpoFig(f) { return f.k === 'f' ? `<div class="fi">${svgQ(f.q, f.an, anchoU())}</div>` : `<table>${Array.from({ length: f.nf }, (_, i) => `<tr>${Array.from({ length: f.nc }, (_, j) => { const t = i ? 'td' : 'th'; return `<${t}>${fTxt(f.cel[i * f.nc + j])}</${t}>`; }).join('')}</tr>`).join('')}</table>`; }
