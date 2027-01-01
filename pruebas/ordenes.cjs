@@ -11,4 +11,8 @@ await pon([['c1ccccc1',200],['c1ccccc1',450]]);const n0=(await foto()).length;aw
 await pon([['CCO',200]]);await cmd('sinnum');ok('sin números: avisa',await est(),'No hay números que quitar');
 await pon([]);await cmd('girad');ok('hoja vacía: avisa o se apaga',await foto(),'{}');
 await pon([]);await cmd('aminos');await p.click('#p2');ok('péptido: unir uno abre los aminoácidos',await ev(()=>dlg.open&&dlg.querySelector('[data-p="2"]').classList.contains('on')),true);await ev(()=>dlg.close());
+// doble clic en flechas con el panel cerrado
+const flecha=o=>ev(o=>{const e=__ed;e.cargar(e.sanear({...e.D,pags:[{a:{},b:{},o:{5:o}}]}))},o),dob=async(x,y)=>{await p.keyboard.press('Escape');await clic(x,y);await clic(x,y);await p.waitForTimeout(80)};
+await ev(()=>dlg.open&&dlg.close());await ev(()=>{if(!document.body.classList.contains('sinpanel'))document.querySelector('[data-cmd=opanel]').click()});await flecha({t:'arrow',x1:100,y1:150,x2:250,y2:150});await dob(175,150);ok('doble clic en la flecha: condiciones',await tit(),'Condiciones de la flecha');await p.click('#dlg [data-c="KMnO4"]');await p.click('#c9');ok('quedan escritas',await ev(()=>Object.values(__ed.P().o)[0].top),'KMnO4');
+await flecha({t:'curve',x1:100,y1:150,cx:170,cy:100,x2:250,y2:150});await dob(172,125);ok('flecha curva: explica',await est(),'Arrastra los tres puntos para darle forma');
 });
