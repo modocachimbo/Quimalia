@@ -220,7 +220,7 @@ function codigos() {
   if (m) { const e = $('#q2'); aInchi(m.toMolfile()).then(s => { e.value = s; e.nextElementSibling.disabled = false; }).catch(() => { e.placeholder = 'No se pudo calcular en este navegador'; }); }
 }
 function nombrar() {
-  const c = objetivo(); if (!c) return; const p = P(); let sin = 0; for (const q of c) { const f = formulaDe(p, q), r = aOCL(p, q), nom = r.comod ? null : nombreDe(r.mol); if (!nom) sin++; if (!nom && !f) continue; const s = nom || f.txt, b = cajaAt(p, q), x = (b[0] + b[2]) / 2, y = b[3] + 12, ya = Object.values(p.o).some(o => o.t === 'text' && o.s === s && Math.abs(o.y - y) < 14 && o.x < x && o.x + ancho(s, 13) > x); if (!ya) p.o[nid()] = { t: 'text', s, size: 13, x: x - anchoT(tramos(s, !nom), 13) / 2, y, ...(nom ? {} : { chem: 1 }) }; } hecho(); if (sin) avisar('Su nombre no está en el banco de Quimalia: se escribió la fórmula');
+  const c = objetivo(); if (!c) return; const p = P(); let sin = 0; for (const q of c) { const f = formulaDe(p, q), r = aOCL(p, q), nom = r.comod ? null : nombreMol(r.mol); if (!nom) sin++; if (!nom && !f) continue; const s = nom || f.txt, b = cajaAt(p, q), x = (b[0] + b[2]) / 2, y = b[3] + 12, ya = Object.values(p.o).some(o => o.t === 'text' && o.s === s && Math.abs(o.y - y) < 14 && o.x < x && o.x + ancho(s, 13) > x); if (!ya) p.o[nid()] = { t: 'text', s, size: 13, x: x - anchoT(tramos(s, !nom), 13) / 2, y, ...(nom ? {} : { chem: 1 }) }; } hecho(); if (sin) avisar('No sé nombrar esta molécula: se escribió la fórmula');
 }
 // --- péptidos ---
 const AAS = () => RADL.filter(r => r.g.startsWith('Amino')), UNA = 'Gly G Ala A Val V Leu L Ile I Pro P Phe F Tyr Y Trp W Ser S Thr T Cys C Met M Asn N Gln Q Asp D Glu E Lys K Arg R His H'.split(' ');
@@ -233,7 +233,7 @@ function peptidos() {
   const ok = () => { if (!f) return; dlg.close(); insertar(f, { esc: Math.min(1, (W() - 80) / f.w) }); }; $('#p1').onclick = ok; $('#pe').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } };
 }
 const conFlecha = f => { const i = flechaU(); if (i) return f(i); const n = flechas(P()).length; if (!n) return avisar('Dibuja primero la flecha de la reacción'); if (f === pideCond) { usar({ t: 'cond' }); todo(); return avisar('Haz clic en la flecha que quieres completar'); } avisar('Hay varias flechas: elige una con la flecha de Seleccionar'); };
-const cmdEstr = { taut: verTaut, ver3d: ver3D, buscar: buscarEst, nombrar, codigos, polim: polimero, condic() { conFlecha(pideCond); }, tabreac() { conFlecha(tablaReac); }, aminos() { conHerr(); peptidos(); } };
+const cmdEstr = { taut: verTaut, ver3d: ver3D, buscar: buscarEst, nombrar, cadena: cadenaPral, codigos, polim: polimero, condic() { conFlecha(pideCond); }, tabreac() { conFlecha(tablaReac); }, aminos() { conHerr(); peptidos(); } };
 const sinMol = () => enInf() ? !dd || !Object.keys(P().a).length : !Object.keys(P().a).length;
 
 // --- barra ---

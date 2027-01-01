@@ -750,17 +750,38 @@ function poner(p, f, cx, cy, { esc: e = 1, sol: so } = {}) {
   for (const b of f.bo) { const i = nid(); p.b[i] = { ...b, a: ids[b.a], b: ids[b.b] }; if (so) p.b[i].sol = 1; }
   return ids;
 }
-function ordenar(p, ids) { // recalcula la posición de cada molécula
-  const pend = new Set([...ids].map(String));
+const _formas = new Map(); // las formas ya calculadas de cada molécula
+function formasDe(p, c) { // distribuciones de una molécula: la normal y luego en espejo, con partes volteadas y giradas
+  const { mol, mp } = aOCL(p, c, false); for (const i of c) mol.setAtomMapNo(mp[i], +c.indexOf(i) + 1, false);
+  mol.ensureHelperArrays(M.cHelperCIP); mol.inventCoordinates();
+  const inv = {}; for (let k = 0; k < mol.getAllAtoms(); k++) inv[k] = c[mol.getAtomMapNo(k) - 1];
+  const f = deOCL(mol), en = new Set(c.map(String)), g = grafo(p), L = largoM(p, c) || BL, e = L / BL, bs = Object.keys(p.b).filter(i => en.has(String(p.b[i].a)));
+  const base = { at: {}, bo: {} }; f.at.forEach((a, k) => base.at[inv[k]] = [a.x * e, a.y * e]);
+  for (const i of bs) { const b = p.b[i], k = f.bo.find(x => (inv[x.a] == b.a && inv[x.b] == b.b) || (inv[x.a] == b.b && inv[x.b] == b.a)); base.bo[i] = k && b.o === 1 && (!b.st || CUNA(b.st)) ? [k.st, +inv[k.a], +inv[k.b]] : [b.st, b.a, b.b]; }
+  const esp = (v, mov, x, y, t) => { const r = { at: { ...v.at }, bo: { ...v.bo } }, C = Math.cos(2 * t), S = Math.sin(2 * t); for (const i of mov) { const [X, Y] = [v.at[i][0] - x, v.at[i][1] - y]; r.at[i] = [x + X * C + Y * S, y + X * S - Y * C]; } for (const i of bs) { const [st, a, b] = v.bo[i]; if (CUNA(st) && mov.has(String(a))) r.bo[i] = [otraC(st), a, b]; } return r; };
+  const gira = (v, t) => ({ at: Object.fromEntries(c.map(i => [i, [v.at[i][0] * Math.cos(t) - v.at[i][1] * Math.sin(t), v.at[i][0] * Math.sin(t) + v.at[i][1] * Math.cos(t)]])), bo: v.bo });
+  const centra = v => { const xs = c.map(i => v.at[i][0]), ys = c.map(i => v.at[i][1]), x = (Math.min(...xs) + Math.max(...xs)) / 2, y = (Math.min(...ys) + Math.max(...ys)) / 2; return { at: Object.fromEntries(c.map(i => [i, [v.at[i][0] - x, v.at[i][1] - y]])), bo: v.bo }; };
+  const R = anillos(p, g), lado = (u, v) => { const s = new Set([String(v)]), q = [v]; while (q.length) for (const x of g[q.pop()]) if (String(x.n) !== String(u) && !s.has(String(x.n))) { s.add(String(x.n)); q.push(x.n); } return s; };
+  const partes = bs.filter(i => p.b[i].o === 1 && !R[i]).map(i => { const b = p.b[i]; let m = lado(b.a, b.b), [u, v] = [b.a, b.b]; if (m.size > c.length / 2) { m = lado(b.b, b.a); [u, v] = [v, u]; } return { u, v, m }; }).filter(x => x.m.size > 1).sort((a, b) => b.m.size - a.m.size);
+  const voltea = (w, x) => { const [X, Y] = w.at[x.u], [Z, T] = w.at[x.v]; return esp(w, x.m, X, Y, Math.atan2(T - Y, Z - X)); };
+  const todo = new Set(c.map(String)), G = Math.PI / 6, cand = [base, esp(base, todo, 0, 0, 0)], uno = partes.slice(0, 7).map(x => voltea(base, x)), r30 = gira(base, G);
+  for (let k = 0; k < Math.max(uno.length, 3); k++) { if (uno[k]) cand.push(uno[k]); const r = [r30, gira(base, 3 * G), esp(base, todo, 0, 0, Math.PI / 2)][k]; if (r) cand.push(r); } for (let a = 0; a < Math.min(3, uno.length); a++) for (let b = a + 1; b < Math.min(4, uno.length); b++) cand.push(voltea(uno[a], partes[b])); uno.slice(0, 3).forEach(v => cand.push(gira(v, 3 * G)));
+  const choca = v => { for (let a = 0; a < c.length; a++) for (let b = 0; b < a; b++) { if (g[c[a]].some(x => x.n == c[b])) continue; if (Math.hypot(v.at[c[a]][0] - v.at[c[b]][0], v.at[c[a]][1] - v.at[c[b]][1]) < L * .75) return 1; }
+    const s = bs.map(i => p.b[i]), lz = (P, Q, R) => (Q[0] - P[0]) * (R[1] - P[1]) - (Q[1] - P[1]) * (R[0] - P[0]); for (let a = 0; a < s.length; a++) for (let b = 0; b < a; b++) { const q = s[a], r = s[b]; if (q.a == r.a || q.a == r.b || q.b == r.a || q.b == r.b) continue; const A = v.at[q.a], B = v.at[q.b], C = v.at[r.a], E = v.at[r.b]; if (lz(A, B, C) * lz(A, B, E) < 0 && lz(C, E, A) * lz(C, E, B) < 0) return 1; } return 0; };
+  const firma = v => { const P = i => v.at[i].map(n => Math.round(n / L * 4)).join(':'); return [...c.map(i => p.a[i].el + (p.a[i].q || '') + P(i)), ...bs.map(i => { const [st, a, b] = v.bo[i]; return p.b[i].o + (st || '') + (CUNA(st) ? P(a) + '>' + P(b) : [P(a), P(b)].sort().join('-')); })].sort().join('|'); };
+  const vis = new Set(), sal = []; for (const w of cand) { const v = centra(w), k = firma(v); if (vis.has(k) || (sal.length && choca(v))) continue; vis.add(k); sal.push(v); if (sal.length === 12) break; } return sal;
+}
+function ordenar(p, ids) { // pone la molécula ordenada; si ya lo está, pasa a otra de sus formas
+  const pend = new Set([...ids].map(String)); let va = null;
   while (pend.size) {
-    const c = [...componente(p, [pend.values().next().value])]; c.forEach(i => pend.delete(i)); if (c.length < 2) continue; if (Object.values(p.b).some(b => b.pv && c.includes(String(b.a)))) { setTimeout(avisar, 0, 'No se ordena la molécula que tiene un enlace de posición variable'); continue; }
-    const { mol, mp } = aOCL(p, c, false); for (const i of c) mol.setAtomMapNo(mp[i], +c.indexOf(i) + 1, false);
-    mol.ensureHelperArrays(M.cHelperCIP); mol.inventCoordinates();
-    const inv = {}; for (let k = 0; k < mol.getAllAtoms(); k++) inv[k] = c[mol.getAtomMapNo(k) - 1];
-    const f = deOCL(mol), xs = c.map(i => p.a[i].x), ys = c.map(i => p.a[i].y), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-    f.at.forEach((a, k) => { p.a[inv[k]].x = cx + a.x; p.a[inv[k]].y = cy + a.y; delete p.a[inv[k]].z; });
-    for (const b of Object.values(p.b)) { const k = f.bo.find(e => (inv[e.a] == b.a && inv[e.b] == b.b) || (inv[e.a] == b.b && inv[e.b] == b.a)); if (k && b.o === 1 && (!b.st || CUNA(b.st))) { b.st = k.st; b.a = +inv[k.a]; b.b = +inv[k.b]; } }
+    const c = [...componente(p, [pend.values().next().value])].map(String).sort((a, b) => a - b); c.forEach(i => pend.delete(i)); if (c.length < 2) continue; if (Object.values(p.b).some(b => b.pv && c.includes(String(b.a)))) { setTimeout(avisar, 0, 'No se ordena la molécula que tiene un enlace de posición variable'); continue; }
+    const xs = c.map(i => p.a[i].x), ys = c.map(i => p.a[i].y), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, L = largoM(p, c) || BL, en = new Set(c), bs = Object.keys(p.b).filter(i => en.has(String(p.b[i].a)));
+    const cl = L.toFixed(1) + aOCL(p, c, false).mol.getIDCode() + c.join() + bs.map(i => i + p.b[i].o).join(), ahora = l => l.findIndex(v => c.every(i => !p.a[i].z && Math.hypot(p.a[i].x - cx - v.at[i][0], p.a[i].y - cy - v.at[i][1]) < L * .04) && bs.every(i => CUNA(v.bo[i][0]) ? p.b[i].st === v.bo[i][0] && p.b[i].a == v.bo[i][1] : !CUNA(p.b[i].st)));
+    let l = _formas.get(cl); if (!l) { l = formasDe(p, c); if (_formas.size > 60) _formas.clear(); _formas.set(cl, l); } const k = (ahora(l) + 1) % l.length, v = l[k]; va = va ? [0, 0] : [k + 1, l.length];
+    for (const i of c) { p.a[i].x = cx + v.at[i][0]; p.a[i].y = cy + v.at[i][1]; delete p.a[i].z; }
+    for (const i of bs) { const [st, a, b] = v.bo[i]; p.b[i].st = st; p.b[i].a = a; p.b[i].b = b; }
   }
+  return va;
 }
 function anillos(p, g) { // anillo más pequeño de cada enlace
   const R = {};
@@ -782,10 +803,10 @@ function etiqueta0(p, i, g, { ca, t: tz, b: bo }) { // qué símbolo se escribe 
   let ver = a.el !== 'C' || a.ver || a.iso || !vs.length || (vs.length === 2 && vs.every(e => e.b.o === 2)) || ca === 'todo' || (ca === 'term' && vs.length === 1); if (a.oc && a.el === 'C' && !a.iso && vs.length && !(vs.length === 2 && vs.every(e => e.b.o === 2))) ver = false; // oculto a mano
   if (a.el === 'C' && a.q && vs.length && !ver) ver = false;
   const dirs = vs.map(e => Math.atan2(p.a[e.n].y - a.y, p.a[e.n].x - a.x));
-  const der = dirs.some(t => Math.cos(t) > .35), izq = dirs.some(t => Math.cos(t) < -.35);
+  const nd = dirs.filter(t => Math.cos(t) > .09).length, ni = dirs.filter(t => Math.cos(t) < -.09).length;
   if (!ver) return { ver, dirs, occ: [...dirs], rect: null };
-  const pega = u => dirs.some(t => difA(t, u) < .4), corr = h && der && izq && (a.el === 'C' || ca === 'todo'); // en la cadena, CH₂ de corrido; arriba o abajo solo si un enlace horizontal lo taparía
-  const lado = !der ? 'd' : !izq ? 'i' : corr && !pega(0) ? 'd' : corr && !pega(Math.PI) ? 'i' : 'v', sh = h ? 'H' + (h > 1 ? h : '') : '';
+  const pega = u => dirs.some(t => difA(t, u) < .4), corr = h && nd && ni; // como en ChemSketch: el H va a la derecha, y a la izquierda si hay más enlaces a la derecha
+  const q0 = nd > ni ? 'i' : 'd', tapa = l => pega(l === 'd' ? 0 : Math.PI), lado = !tapa(q0) ? q0 : !tapa(q0 === 'd' ? 'i' : 'd') ? (q0 === 'd' ? 'i' : 'd') : 'v', sh = h ? 'H' + (h > 1 ? h : '') : '';
   let T, arriba = 0, ex = null;
   const solo = !vs.length && ['O', 'S', 'Se', 'F', 'Cl', 'Br', 'I'].includes(a.el) && !a.q;
   if (gr && (gr.com || gr.cen)) T = { s: gr.d, m: 'mid' };
@@ -1150,6 +1171,143 @@ function mostrarH() {
   hecho();
 }
 
+// ===== Nombre sistemático en español y numeración de la cadena principal =====
+// Cadenas y anillos de carbono sueltos (también bencenos) con las funciones de siempre. Lo que no sabe nombrar bien devuelve null.
+const RAIZ = n => ['', 'met', 'et', 'prop', 'but', 'pent', 'hex', 'hept', 'oct', 'non', 'dec', 'undec', 'dodec', 'tridec', 'tetradec', 'pentadec', 'hexadec', 'heptadec', 'octadec', 'nonadec', 'icos', 'henicos', 'docos', 'tricos', 'tetracos', 'pentacos', 'hexacos', 'heptacos', 'octacos', 'nonacos', 'triacont'][n] || sinNom();
+const sinNom = () => { throw new Error('sin nombre'); }, MUL = ['', '', 'di', 'tri', 'tetra', 'penta', 'hexa', 'hepta', 'octa', 'nona', 'deca'], MULC = ['', '', 'bis', 'tris', 'tetrakis', 'pentakis', 'hexakis'];
+const RCOM = { '1-metiletil': 'isopropil', '2-metilpropil': 'isobutil', '1-metilpropil': 'sec-butil', '1,1-dimetiletil': 'ter-butil', '3-metilbutil': 'isopentil', '2,2-dimetilpropil': 'neopentil', fenilmetil: 'bencil' };
+const HAL = { F: 'fluoro', Cl: 'cloro', Br: 'bromo', I: 'yodo' }, FINAL = ['acido', 'ester', 'amida', 'nitrilo', 'aldehido'];
+const cmpL = (a, b) => { if (!Array.isArray(a)) return a < b ? -1 : a > b ? 1 : 0; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (i >= a.length) return -1; if (i >= b.length) return 1; const c = cmpL(a[i], b[i]); if (c) return c; } return 0; };
+function nombreSis({ el, H, q, ady, RS = {}, EZ = {} }) { // ady[i] = [{ j, o }]; devuelve { s, num } con el número de cada átomo del principal
+  const n = el.length, C = i => el[i] === 'C', vec = (i, e, o) => ady[i].filter(v => el[v.j] === e && (!o || v.o === o)).map(v => v.j), oxo = c => vec(c, 'O', 2);
+  // anillos: solo anillos de carbono sueltos, sin átomos compartidos
+  const anillo = Array(n).fill(null); {
+    const gr = ady.map(a => a.length), fuera = new Set(), cola = []; for (let i = 0; i < n; i++) if (gr[i] < 2) cola.push(i); while (cola.length) { const i = cola.pop(); if (fuera.has(i)) continue; fuera.add(i); for (const v of ady[i]) if (!fuera.has(v.j) && --gr[v.j] < 2) cola.push(v.j); }
+    const enCiclo = (a, b) => { const v = new Set([a]), c = [a]; while (c.length) { const u = c.pop(); for (const e of ady[u]) { if (u === a && e.j === b) continue; if (e.j === b) return true; if (!v.has(e.j)) { v.add(e.j); c.push(e.j); } } } return false; };
+    const cic = Array.from({ length: n }, (_, i) => fuera.has(i) ? [] : ady[i].filter(v => !fuera.has(v.j) && enCiclo(i, v.j)).map(v => v.j));
+    for (let i = 0; i < n; i++) { if (!cic[i].length || anillo[i]) continue; const r = [i]; let ant = -1, u = i; do { if (cic[u].length !== 2 || !C(u)) sinNom(); const s = cic[u][0] === ant ? cic[u][1] : cic[u][0]; ant = u; u = s; if (u !== i) r.push(u); } while (u !== i); r.forEach(k => anillo[k] = r); }
+  }
+  const orden = (a, b) => ady[a].find(v => v.j === b).o, benc = r => r.length === 6 && r.filter((a, k) => orden(a, r[(k + 1) % 6]) === 2).length === 3;
+  // función de cada carbono
+  const tipo = Array(n).fill('');
+  for (let i = 0; i < n; i++) {
+    if (q[i] && !(el[i] === 'N' && vec(i, 'O').length === 2) && !(el[i] === 'O' && ady[i].length === 1 && el[ady[i][0].j] === 'N')) sinNom();
+    if (C(i)) {
+      const o = oxo(i).length, os = vec(i, 'O', 1), ns = vec(i, 'N', 1), x = ady[i].filter(v => HAL[el[v.j]]).length, cs = vec(i, 'C').length;
+      if (vec(i, 'N', 2).length || vec(i, 'O', 3).length || o > 1) sinNom();
+      if (vec(i, 'N', 3).length) tipo[i] = 'nitrilo';
+      else if (o) { const het = os.length + ns.length + x; if (het > 1 || x) sinNom(); tipo[i] = os.length ? (ady[os[0]].length === 1 ? 'acido' : 'ester') : ns.length ? 'amida' : H[i] ? 'aldehido' : cs === 2 ? 'cetona' : sinNom(); if (tipo[i] === 'aldehido' && !cs && H[i] !== 2) sinNom(); }
+    } else if (HAL[el[i]]) { if (ady[i].length !== 1 || !C(ady[i][0].j)) sinNom(); }
+    else if (el[i] === 'O') { if (!ady[i].every(v => C(v.j) || (el[v.j] === 'N' && ady[i].length === 1))) sinNom(); if (!ady[i].length) sinNom(); }
+    else if (el[i] === 'N') { const nit = vec(i, 'O').length === 2 && ady[i].length === 3 && vec(i, 'C').length === 1; if (nit) tipo[i] = 'nitro'; else if (!ady[i].length || !ady[i].every(v => C(v.j)) || ady[i].some(v => v.o === 2)) sinNom(); else if (ady[i][0].o === 3) tipo[i] = 'cn'; else { const ac = ady[i].filter(v => tipo[v.j] === 'amida' || oxo(v.j).length).length; if (ac > 1) sinNom(); tipo[i] = ac ? 'namida' : 'amina'; } }
+    else sinNom();
+  }
+  for (let i = 0; i < n; i++) if (el[i] === 'O' && ady[i].length === 2 && ady[i].every(v => oxo(v.j).length)) sinNom(); // anhídridos
+  const hay = t => tipo.some(x => x === t), OH = i => el[i] === 'O' && !q[i] && ady[i].length === 1 && ady[i][0].o === 1;
+  const clase = ['acido', 'ester', 'amida', 'nitrilo', 'aldehido', 'cetona'].find(hay) || (el.some((_, i) => OH(i)) ? 'alcohol' : hay('amina') ? 'amina' : '');
+  const aparte = (c, cl) => ['acido', 'ester', 'amida', 'nitrilo'].includes(tipo[c]) && tipo[c] !== cl; // este carbono va como carboxi, ciano…
+  // ---- prefijos ----
+  const clave = s => s.replace(/^(sec|ter)-/, '').replace(/^[^a-z]+/, '');
+  function prefijo(l, sinLoc) { // [{ loc, s, x }] ordenados alfabéticamente, con di, tri…
+    const g = new Map(); for (const e of l) { const k = e.s; if (!g.has(k)) g.set(k, { ...e, locs: [] }); g.get(k).locs.push(e.loc); } const v = [...g.values()].sort((a, b) => clave(a.s) < clave(b.s) ? -1 : 1);
+    return v.map((e, i) => { const m = e.locs.length, d = e.x ? (MULC[m] ?? sinNom()) + `(${e.s})` : (MUL[m] ?? sinNom()) + (m > 1 && /^(sec|ter)-/.test(e.s) ? '-' : '') + e.s; return (sinLoc ? '' : e.locs.sort(cmpLoc).join(',') + '-') + (sinLoc && i && m === 1 && !e.x && !Object.values(HAL).includes(e.s) ? `(${d})` : d); }).join(sinLoc ? '' : '-');
+  }
+  const cmpLoc = (a, b) => a === 'N' ? (b === 'N' ? 0 : -1) : b === 'N' ? 1 : a - b;
+  const pega = (pre, s) => pre + (pre && /^\d/.test(s) ? '-' : '') + s;
+  function tallo(pre, m, dob, tri, sinLoc) { // hex-2-en, hexa-2,4-dien, hexan…
+    let s = pre + RAIZ(m); if (!dob.length && !tri.length) return s + 'an'; if ((dob.length || tri.length) > 1) s += 'a'; const u = (l, t) => l.length ? (sinLoc ? '' : '-' + l.join(',') + '-') + MUL[l.length === 1 ? 0 : l.length] + t : ''; return s + u(dob, 'en') + u(tri, 'in');
+  }
+  const insat = (l, cerrado) => { const d = [], t = []; for (let k = 0; k < l.length - (cerrado ? 0 : 1); k++) { const o = orden(l[k], l[(k + 1) % l.length]); if (o === 2) d.push(k + 1); if (o === 3) t.push(k + 1); } return [d, t]; };
+  function caminos(c0, vetado, cl) { // caminos de carbonos fuera de anillos que empiezan en c0
+    const r = [], rec = (u, p) => { r.push(p); for (const v of ady[u]) if (C(v.j) && !anillo[v.j] && !p.includes(v.j) && !vetado.has(v.j) && !aparte(v.j, cl)) rec(v.j, [...p, v.j]); }; rec(c0, [c0]); return r;
+  }
+  const colgados = (l, quita) => l.flatMap((a, k) => ady[a].filter(v => !l.includes(v.j) && !quita.has(v.j)).map(v => ({ a, j: v.j, loc: k + 1 })));
+  const conNom = l => l.map(e => ({ loc: e.loc, ...sust(e.j, e.a) })), locsDe = (s) => [s.map(e => e.loc).sort(cmpLoc).map(x => x === 'N' ? 0 : x), [...s].sort((a, b) => clave(a.s) < clave(b.s) ? -1 : clave(a.s) > clave(b.s) ? 1 : 0).map(e => e.loc === 'N' ? 0 : e.loc)];
+  const txtDe = s => s.map(e => e.loc + e.s).sort().join();
+  const mejor = l => l.reduce((a, b) => cmpL(b.k, a.k) < 0 ? b : a), memo = {};
+  function sust(j, de) { return memo[j + '<' + de] ??= sust0(j, de); }
+  function acilo(c, de) { // R–C(=O)– unido a O o N
+    const o = oxo(c)[0], r = vec(c, 'C').filter(k => k !== de); if (!r.length) return { s: 'formil' }; if (anillo[r[0]]) { const x = sust(r[0], c); return x.s === 'fenil' ? { s: 'benzoil' } : { s: (x.x ? `(${x.s})` : x.s) + 'carbonil', x: 1 }; }
+    const op = caminos(c, new Set(), 'ester'); const e = elige(op.filter(p => p.every((a, k) => !k || !aparte(a, ''))), new Set([o, de])); const s = tallo('', e.l.length, ...e.u) + 'oil'; if (s === 'etanoil' && !e.s.length) return { s: 'acetil' }; return { s: pega(prefijo(e.s), s), x: !!e.s.length || /\d/.test(s) };
+  }
+  const elige = (op, quita) => mejor(op.map(l => { const u = insat(l), s = conNom(colgados(l, quita)); return { l, u, s, k: [-(u[0].length + u[1].length), -l.length, [...u[0], ...u[1]].sort((a, b) => a - b), -s.length, ...locsDe(s), txtDe(s)] }; }));
+  function sust0(j, de) {
+    if (HAL[el[j]]) return { s: HAL[el[j]] };
+    if (el[j] === 'O') {
+      if (ady[j].length === 1) return { s: ady[j][0].o === 2 ? 'oxo' : 'hidroxi' }; const c = ady[j].find(v => v.j !== de).j; if (oxo(c).length) { const a = acilo(c, j); return { s: (a.x ? `(${a.s})` : a.s) + 'oxi', x: 1 }; }
+      const r = sust(c, j); if (!r.x && /^(met|et|prop|but|fen|isoprop|isobut|sec-but|ter-but)il$/.test(r.s)) return { s: r.s.slice(0, -2) + 'oxi' }; return { s: (r.x ? `(${r.s})` : r.s) + 'oxi', x: 1 };
+    }
+    if (el[j] === 'N') {
+      if (tipo[j] === 'nitro') return { s: 'nitro' }; const r = ady[j].filter(v => v.j !== de).map(v => oxo(v.j).length ? acilo(v.j, j) : sust(v.j, j)); if (!r.length) return { s: 'amino' }; if (r.length === 1 && r[0].s === 'acetil') return { s: 'acetamido' };
+      if (r.length === 2 && r[0].s !== r[1].s) { const [a, b] = r.sort((a, b) => clave(a.s) < clave(b.s) ? -1 : 1); return { s: `${a.x ? `(${a.s})` : a.s}(${b.s})amino`, x: 1 }; } return { s: prefijo(r.map(e => ({ ...e, loc: 1 })), 1) + 'amino', x: 1 };
+    }
+    const t = tipo[j]; if (t === 'nitrilo') return { s: 'ciano' }; if (t === 'acido') return { s: 'carboxi' };
+    if (t === 'amida') { const N = vec(j, 'N')[0]; if (N === de) return acilo(j, de); if (ady[N].length === 1) return { s: 'carbamoil' }; const r = ady[N].filter(v => v.j !== j).map(v => ({ ...sust(v.j, N), loc: 1 })); if (r.length === 2 && r[0].s !== r[1].s) sinNom(); return { s: prefijo(r, 1) + 'carbamoil', x: 1 }; }
+    if (t === 'ester') { const O = vec(j, 'O', 1)[0]; if (O === de) return acilo(j, de); const r = sust(O, j); return { s: (r.x ? `(${r.s})` : r.s) + 'carbonil', x: 1 }; }
+    if (t === 'aldehido' && vec(j, 'C').length === 1 && el[de] === 'C') return { s: 'formil' };
+    if (anillo[j]) { if (orden(de, j) !== 1) sinNom();
+      const r = anillo[j], m = r.length, k0 = r.indexOf(j), b = benc(r), op = [1, -1].map(d => { const l = r.map((_, k) => r[(k0 + d * k + m * m) % m]), u = b ? [[], []] : insat(l, 1), s = conNom(colgados(l, new Set([de]))); return { l, u, s, k: [[...u[0], ...u[1]].sort((x, y) => x - y), ...locsDe(s)] }; }), e = mejor(op);
+      const s = b ? 'fenil' : e.u[0].length + e.u[1].length ? tallo('ciclo', m, ...e.u) + '-1-il' : 'ciclo' + RAIZ(m) + 'il'; return { s: pega(prefijo(e.s), s), x: !!e.s.length || /\d/.test(s) };
+    }
+    if (t === 'cetona') { const r = vec(j, 'C').filter(k => k !== de)[0]; if (anillo[r]) { const a = acilo(j, de); return a; } }
+    const doble = orden(de, j) > 1 && (orden(de, j) === 2 ? 'iden' : 'idino'); const e = elige(caminos(j, new Set([de]), ''), new Set([de])), m = e.l.length, uno = m === 1, [d, tr] = e.u;
+    if (m === 2 && e.s.length === 1 && e.s[0].s === 'oxo' && e.s[0].loc === 1) return { s: 'acetil' };
+    const raiz = d.length + tr.length ? tallo('', m, d, tr, m === 2) + 'il' : RAIZ(m) + 'il', s = pega(prefijo(e.s, uno), raiz); if (doble) return { s: s + doble, x: !!e.s.length || /\d/.test(s) }; if (RCOM[s]) return { s: RCOM[s] }; return { s, x: !!e.s.length || /\d/.test(s) };
+  }
+  // ---- principal ----
+  const grupos = []; for (let i = 0; i < n; i++) if (clase && (clase === 'alcohol' ? OH(i) : tipo[i] === clase)) grupos.push(i);
+  const op = [], final = FINAL.includes(clase);
+  for (let i = 0; i < n; i++) if (C(i) && !anillo[i] && !aparte(i, clase)) for (const l of caminos(i, new Set(), clase)) op.push({ l, r: 0 });
+  for (const r of new Set(anillo.filter(Boolean))) for (let k = 0; k < r.length; k++) for (const d of [1, -1]) op.push({ l: r.map((_, t) => r[(k + d * t + r.length * r.length) % r.length]), r: 1 });
+  if (!op.length) sinNom();
+  const pos = ({ l, r }, x) => { // lugar del grupo x en el principal, o 0
+    if (final) { if (!r) return l.indexOf(x) + 1; return 1 + l.findIndex(a => ady[a].some(v => v.j === x)); } if (clase === 'cetona') return l.indexOf(x) + 1; const k = l.findIndex(a => ady[a].some(v => v.j === x)); return k + 1;
+  };
+  const cont = op.map(o => grupos.filter(x => pos(o, x)).length), mx = Math.max(...cont), pre = op.filter((_, k) => cont[k] === mx).map(o => { const b = o.r && benc(o.l), u = b ? [[], []] : insat(o.l, o.r); return { ...o, b, u, k0: [-o.r, o.r ? -o.l.length : 0, o.r ? -b : 0, -(u[0].length + u[1].length), -o.l.length, -u[0].length] }; });
+  const top = pre.reduce((a, b) => cmpL(b.k0, a) < 0 ? b.k0 : a, pre[0].k0);
+  const P = mejor(pre.filter(o => !cmpL(o.k0, top)).map(o => {
+    const gs = grupos.filter(x => pos(o, x)), quita = new Set(), deN = []; for (const x of gs) {
+      if (clase === 'acido' || clase === 'ester') ady[x].filter(v => el[v.j] === 'O').forEach(v => quita.add(v.j)); else if (clase === 'aldehido' || clase === 'cetona') quita.add(oxo(x)[0]); else if (clase === 'alcohol' || clase === 'amina') quita.add(x);
+      if (clase === 'amida') { quita.add(oxo(x)[0]); const N = vec(x, 'N')[0]; quita.add(N); deN.push(...ady[N].filter(v => v.j !== x).map(v => ({ j: v.j, a: N, loc: 'N' }))); } if (clase === 'nitrilo') quita.add(vec(x, 'N')[0]); if (final && o.r) quita.add(x);
+      if (clase === 'amina') { const c = o.l.find(a => ady[a].some(v => v.j === x)); deN.push(...ady[x].filter(v => v.j !== c).map(v => ({ j: v.j, a: x, loc: 'N' }))); }
+    }
+    if (deN.length && gs.length > 1) sinNom(); const s = conNom([...colgados(o.l, quita), ...deN]), g = gs.map(x => pos(o, x)).sort((a, b) => a - b); return { ...o, gs, g, s, k: [g, [...o.u[0], ...o.u[1]].sort((a, b) => a - b), o.u[0], -s.length, ...locsDe(s), txtDe(s)] };
+  }));
+  const m = P.l.length, k = P.g.length, [d, t] = P.u, ins = d.length + t.length, prop = P.s.filter(e => e.loc !== 'N'), rasgos = prop.length + (final && !P.r ? 0 : k);
+  // los números se omiten cuando solo hay una posibilidad
+  const sinP = P.r ? (P.b || !ins) && prop.length + k <= 1 : m === 1 || (m === 2 && rasgos <= 1 && !(final && prop.length)), sinG = P.r ? (P.b || !ins) && !prop.length && k === 1 : m === 1 || (m === 2 && rasgos <= 1) || (clase === 'cetona' && m < 5 && !prop.length && !ins && k === 1), sinU = P.r ? ins === 1 && !prop.length && !k : m === 2 || (m === 3 && ins === 1 && !P.s.length && !k);
+  const pr = P.s.length ? sinP ? [prefijo(P.s.filter(e => e.loc === 'N')), prefijo(prop, 1)].filter(Boolean).join('') : prefijo(P.s) : '', mu = MUL[k === 1 ? 0 : k] ?? sinNom(), locs = P.g.join(',');
+  const base = P.b ? 'bencen' : tallo(P.r ? 'ciclo' : '', m, d, t, sinU); let s, ini = '', fin = '';
+  const suf = (x) => sinG && k === 1 ? base + x : k === 1 ? `${base}-${locs}-${x}` : `${base}o-${locs}-${mu}${x}`;
+  const sufC = (x) => base + 'o' + (k > 1 || P.g[0] !== 1 || prop.length > 0 && ins ? `-${locs}-` : '') + mu + x; // –COOH y parecidos fuera del anillo
+  const sufF = (x, cons) => base + (k > 1 || cons ? 'o' : '') + mu + x;
+  if (!clase) s = base + 'o';
+  else if (clase === 'cetona') s = suf('ona'); else if (clase === 'alcohol') s = P.b && k === 1 ? 'fenol' : suf('ol'); else if (clase === 'amina') s = P.b && k === 1 ? 'anilina' : suf('amina');
+  else if (clase === 'acido') { ini = 'ácido '; s = P.r ? P.b && k === 1 ? 'benzoico' : sufC('carboxílico') : sufF('oico').replace('odioico', 'odioico'); if (!P.r && k === 2) s = base + 'odioico'; }
+  else if (clase === 'ester') {
+    s = P.r ? P.b && k === 1 ? 'benzoato' : sufC('carboxilato') : k === 2 ? base + 'odioato' : base + 'oato'; const r = P.gs.map(x => { const O = vec(x, 'O', 1)[0]; return sust(ady[O].find(v => v.j !== x).j, O).s; }), un = [...new Set(r)].sort((a, b) => clave(a) < clave(b) ? -1 : 1); if (k > 2 && un.length > 1) sinNom(); if (un.some(x => /^acetil$|oil$/.test(x))) sinNom();
+    fin = ' de ' + (un.length === 1 ? (k > 1 ? (/^\d|\(/.test(un[0]) ? `${MULC[k]}(${un[0]}o)` : MUL[k] + un[0] + 'o') : un[0] + 'o') : un.map(x => x + 'o').join(' y '));
+  } else if (clase === 'amida') s = P.r ? P.b && k === 1 ? 'benzamida' : sufC('carboxamida') : sufF('amida'); else if (clase === 'nitrilo') s = P.r ? P.b && k === 1 ? 'benzonitrilo' : sufC('carbonitrilo') : sufF('nitrilo', 1); else s = P.r ? P.b && k === 1 ? 'benzaldehído' : sufC('carbaldehído') : sufF('al');
+  const num = {}; P.l.forEach((a, i) => num[a] = i + 1);
+  const es = []; P.l.forEach((a, i) => { if (RS[a]) es.push([i + 1, RS[a]]); const b = P.l[i + 1]; if (b !== undefined && !P.r && EZ[a + ',' + b]) es.push([i + 1, EZ[a + ',' + b]]); }); if (P.r && es.length && !prop.length) es.length = 0;
+  return { s: ini + (es.length ? `(${es.map(e => e.join('')).join(',')})-` : '') + pega(pr, s) + fin, num };
+}
+function deMol(mol) { // molécula de OpenChemLib -> datos para nombrar
+  mol.ensureHelperArrays(M.cHelperCIP); const ix = [], el = [], H = [], q = [], ady = [], RS = {}, EZ = {}; for (let i = 0; i < mol.getAllAtoms(); i++) { if (mol.getAtomicNo(i) === 1) { if (mol.getAtomMass(i)) return null; ix[i] = -1; continue; } if (mol.getAtomMass(i) || mol.getAtomRadical(i)) return null; ix[i] = el.length; el.push(mol.getAtomLabel(i)); H.push(mol.getAllHydrogens(i)); q.push(mol.getAtomCharge(i)); ady.push([]); const c = mol.getAtomCIPParity(i); if (c === 1 || c === 2) RS[ix[i]] = c === 1 ? 'R' : 'S'; }
+  for (let b = 0; b < mol.getAllBonds(); b++) { const a = ix[mol.getBondAtom(0, b)], c = ix[mol.getBondAtom(1, b)], o = mol.getBondOrder(b); if (a < 0 || c < 0) continue; if (![1, 2, 3].includes(o)) return null; ady[a].push({ j: c, o }); ady[c].push({ j: a, o }); const z = mol.getBondCIPParity(b); if (o === 2 && (z === 1 || z === 2)) EZ[a + ',' + c] = EZ[c + ',' + a] = z === 1 ? 'E' : 'Z'; }
+  return el.length && el.length <= 70 ? { el, H, q, ady, RS, EZ, ix } : null;
+}
+
+function nomSis(mol) { try { const d = deMol(mol); if (!d) return null; const r = nombreSis(d), num = {}; d.ix.forEach((k, i) => { if (r.num[k]) num[i] = r.num[k]; }); return { s: r.s, num }; } catch { return null; } } // num: átomo de mol -> número
+const nombreMol = mol => nombreDe(mol) || nomSis(mol)?.s || null; // primero el banco, luego el sistemático
+function cadenaPral() { // numera la cadena o el anillo principal según el nombre
+  const c = objetivo(); if (!c) return; const p = P(); let n = 0, igual = 1; const pon = [];
+  for (const q of c) { const r = aOCL(p, q, false), s = r.comod ? null : nomSis(r.mol); if (!s) continue; n++; for (const i of q) { const v = s.num[r.mp[i]]; pon.push([i, v]); if ((p.a[i].n || 0) !== (v || 0) || (v && p.a[i].nt !== undefined)) igual = 0; } }
+  if (!n) return avisar('No sé numerar esta molécula: hazlo a mano con el botón #');
+  for (const [i, v] of pon) { const a = p.a[i]; for (const k of ['n', 'np', 'ns', 'nf', 'nt']) delete a[k]; if (v && !igual) a.n = v; }
+  hecho(); avisar(igual ? 'Se quitaron los números' : n < c.length ? 'Alguna molécula no se pudo numerar: hazlo a mano con el botón #' : 'Cadena principal numerada. Repite para quitar los números');
+}
+
 // Generado por herramientas/elementos.py. Datos: librería mendeleev 1.4.0 (licencia MIT). No editar a mano.
 // nombre, masa, estados de oxidación, electronegatividad, configuración, capas, fusión °C, ebullición °C, densidad g/cm³, ionización eV, año, familia, radiactivo, isótopos [A, %], radio covalente pm, afinidad electrónica kJ/mol
 const ELEM = [
@@ -1464,7 +1622,7 @@ const MENUS = [
   ['Objeto', [['frente', 'Traer al frente', '', sinSel], ['atras', 'Enviar atrás', '', sinSel], 0, ['agrupar', 'Agrupar', 'Ctrl+G', () => sel.size < 2], ['desagrupar', 'Desagrupar', '', () => ![...sel].some(k => item(P(), k)?.g)], 0, ['voltx', 'Voltear en horizontal', '', sinGir], ['volty', 'Voltear en vertical', '', sinGir], ['gira90', 'Girar 90°', '', sinGir], 0, ...[['alizq', 'Alinear a la izquierda'], ['alcen', 'Centrar en columna'], ['alder', 'Alinear a la derecha'], ['alsup', 'Alinear arriba'], ['almed', 'Centrar en fila'], ['alinf', 'Alinear abajo']].map(([c, t]) => [c, t, '', () => unidades().length < 2]), ['aldist', 'Repartir en horizontal', '', () => unidades().length < 3], ['alrep', 'Repartir en vertical', '', () => unidades().length < 3], 0, ['ednodos', 'Editar nodos'], ['nodomas', 'Agregar nodo', '', () => sinPoli()], ['nodomen', 'Quitar nodo', '', () => sinPoli()], ['suavizar', 'Suavizar o hacer recta', '', () => sinPoli()], ['cerrarp', 'Cerrar o abrir la figura', '', () => sinPoli()], ['apoli', 'Convertir en línea con nodos', '', () => ![...sel].some(k => CONV.includes(item(P(), k)?.t))], ['unirl', 'Unir líneas', '', () => abiertas().length < 2]]],
   ['Plantillas', [['vermol', 'Ventana de plantillas…', 'F8'], ['guardarplan', 'Guardar lo elegido como plantilla…', '', sinSel], 0, ['radicales', 'Radicales y grupos…', 'F6'], ['botonesgr', 'Botones de la barra derecha…'], ['periodica', 'Tabla periódica…', 'F7'], 0, ['verejer', 'Generar ejercicios']]],
   ['Opciones', [['alumno', 'Versión del alumno (sin respuestas)', '', null, () => vista === 'alumno'], 0, ['oreglas', 'Reglas en milímetros', '', null, () => U.reglas], ['omargen', 'Guías de margen', '', null, () => U.margen], ['ogrid', 'Cuadrícula de 5 mm', 'Ctrl+Mayús+G', null, () => U.grid], ['oiman', 'Ajustar a la cuadrícula', 'Ctrl+Q', null, () => U.iman], ['opanel', 'Panel de la derecha', 'F4', null, () => U.panel], 0, ['estilov', 'Estilo de las moléculas…'], 0, ['botonesat', 'Botones de la barra de átomos…'], ['guardaresp', 'Guardar mi espacio de trabajo'], ['volveresp', 'Volver a mi espacio guardado', '', () => !localStorage.getItem('quimalia-espacio')], ['restablecer', 'Espacio de trabajo inicial']]],
-  ['Complementos', [['ver3d', 'Ver en 3D…', '', () => sinMol()], ['taut', 'Tautómeros…', '', () => sinMol()], ['buscar', 'Buscar esta estructura…', '', () => sinMol()], ['nombrar', 'Escribir el nombre debajo', '', () => sinMol()], ['codigos', 'Códigos SMILES e InChI…'], ['aminos', 'Armar un péptido…'], 0, ['condic', 'Condiciones de la flecha…', '', () => !flechas(P()).length], ['tabreac', 'Cálculos de la reacción…', '', () => !flechas(P()).length], ['polim', 'Corchetes con n: polímeros'], 0, ['pubchem', 'Buscar en PubChem (internet)', '', sinAt], ['propiedades', 'Calcular LogP y propiedades…', '', sinAt], ['rs', 'Mostrar R/S en carbonos quirales', '', null, () => D.rs], ['ez', 'Mostrar E/Z en dobles enlaces', '', null, () => D.ez], 0, ['ketcher', 'Abrir Ketcher']]],
+  ['Complementos', [['ver3d', 'Ver en 3D…', '', () => sinMol()], ['taut', 'Tautómeros…', '', () => sinMol()], ['buscar', 'Buscar esta estructura…', '', () => sinMol()], ['nombrar', 'Escribir el nombre debajo', '', () => sinMol()], ['cadena', 'Numerar la cadena principal', '', () => sinMol()], ['codigos', 'Códigos SMILES e InChI…'], ['aminos', 'Armar un péptido…'], 0, ['condic', 'Condiciones de la flecha…', '', () => !flechas(P()).length], ['tabreac', 'Cálculos de la reacción…', '', () => !flechas(P()).length], ['polim', 'Corchetes con n: polímeros'], 0, ['pubchem', 'Buscar en PubChem (internet)', '', sinAt], ['propiedades', 'Calcular LogP y propiedades…', '', sinAt], ['rs', 'Mostrar R/S en carbonos quirales', '', null, () => D.rs], ['ez', 'Mostrar E/Z en dobles enlaces', '', null, () => D.ez], 0, ['ketcher', 'Abrir Ketcher']]],
   ['Ayuda', [['guia', 'Primeros pasos'], ['atajos', 'Atajos del teclado'], 0, ['acerca', 'Acerca de Quimalia']]]
 ];
 const ACC = { // acción: título (el ícono está en iconos.js; si no hay, se usa el texto)
@@ -1513,7 +1671,7 @@ function estereo(p) {
 }
 function propiedades() {
   const p = P(), at = [...componente(p, atomosSel())], f = formulaDe(p, at); if (!f) return mensaje('No se puede calcular', 'La estructura tiene R, X, Ar, A, Q, listas o etiquetas propias.');
-  const { mol, comod } = aOCL(p, at); if (comod) return mensaje('No se puede calcular', 'La estructura tiene un enlace de posición variable: puede ser más de un compuesto.'); const nom = nombreDe(mol), smi = mol.toIsomericSmiles(), mf = mol.getMolecularFormula(), n = v => v.toFixed(2).replace('.', ','), cuenta = {}, e = estereo(p); let logP = null, pr = null; try { pr = new OCL.MoleculeProperties(mol); logP = pr.logP; } catch { }
+  const { mol, comod } = aOCL(p, at); if (comod) return mensaje('No se puede calcular', 'La estructura tiene un enlace de posición variable: puede ser más de un compuesto.'); const nom = nombreMol(mol), smi = mol.toIsomericSmiles(), mf = mol.getMolecularFormula(), n = v => v.toFixed(2).replace('.', ','), cuenta = {}, e = estereo(p); let logP = null, pr = null; try { pr = new OCL.MoleculeProperties(mol); logP = pr.logP; } catch { }
   for (const [, el, c] of f.txt.replace(/\^\{.*$/, '').matchAll(/([A-Z][a-z]?)(\d*)/g)) cuenta[el] = +(c || 1);
   const q = Object.entries(e.a).filter(([i]) => at.includes(i)).map(([i, v]) => numTxt(p.a[i]) + v), fila = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`;
   dialogo(`<h2>Propiedades de la estructura</h2><dl>${nom ? fila('Nombre', esc(nom)) : ''}${fila('Fórmula molecular', tramos(f.txt, true).map(t => t.m ? `<su${t.m > 0 ? 'p' : 'b'}>${esc(t.s)}</su${t.m > 0 ? 'p' : 'b'}>` : esc(t.s)).join(''))}${fila('Masa molar', kg(f.masa) + ' g/mol')}${fila('Masa monoisotópica', mf.absoluteWeight.toFixed(4).replace('.', ',') + ' u')}${fila('Composición', Object.entries(cuenta).map(([el, c]) => `${el} ${n(peso(el) * c / f.masa * 100)} %`).join('<br>'))}${q.length ? fila('Centros quirales', q.join(', ')) : ''}${pr ? fila('Donadores de puente de H', pr.donorCount) + fila('Aceptores de puente de H', pr.acceptorCount) + fila('LogP estimado', n(logP)) : ''}${fila('SMILES', esc(smi))}</dl><p class="nota">El LogP es una estimación por cálculo, no un dato medido.</p><div class="pie"><button id="pp1">Copiar datos</button><button id="pp0" class="pri">Cerrar</button></div>`);
@@ -1564,7 +1722,7 @@ const cmdEspacio = {
   atajos() { dialogo(`<h2>Atajos del teclado</h2><div class="atajos">${[['Esc', 'Seleccionar, o terminar el dibujo continuo'], ['Clic derecho', 'Cambia entre dibujar y seleccionar'], ['C N O S P F H I B L', 'Cambian el átomo bajo el puntero (B: Br, L: Cl)'], ['1 2 3', 'Enlace simple, doble o triple bajo el puntero'], ['+ −', 'Carga del átomo bajo el puntero'], ['Flechas', 'Mueven lo seleccionado (con Mayús, más)'], ['Supr', 'Eliminar'], ['Ctrl+Z / Ctrl+Y', 'Deshacer / rehacer'], ['Ctrl+D', 'Duplicar'], ['Ctrl+rueda', 'Acercar o alejar'], ['Tab', 'Cambia de lado o de unión el anillo que vas a poner'], ['F4', 'Mostrar u ocultar el panel'], ['F6 / F7 / F8', 'Radicales / tabla periódica / moléculas'], ['F9', 'Ordenar estructura'], ['Alt+P', 'Propiedades'], ['Re Pág / Av Pág', 'Cambiar de hoja']].map(([a, b]) => `<kbd>${a}</kbd><span>${b}</span>`).join('')}</div><div class="pie"><button class="pri" id="g0">Cerrar</button></div>`); $('#g0').onclick = () => dlg.close(); }
 };
 const MARCA = { lazo: () => U.lazo, rs: () => D.rs, ez: () => D.ez, ogrid: () => U.grid, oiman: () => U.iman, numerar: () => tool.t === 'num', sombra: () => estAct('sh') }, APAGA = Object.fromEntries(MENUS.flatMap(m => m[1]).filter(o => o && o[3]).map(o => [o[0], o[3]]));
-APAGA.lazo = () => vaciaU(); for (const c of ['taut', 'ver3d', 'buscar', 'nombrar', 'desplegar', 'instante']) APAGA[c] = () => sinMol(); APAGA.condic = APAGA.tabreac = () => (enInf() && !dd) || !flechas(P()).length;
+APAGA.lazo = () => vaciaU(); for (const c of ['taut', 'ver3d', 'buscar', 'nombrar', 'cadena', 'desplegar', 'instante']) APAGA[c] = () => sinMol(); APAGA.condic = APAGA.tabreac = () => (enInf() && !dd) || !flechas(P()).length;
 function botones() {
   $$('.barra [data-cmd],.tira [data-cmd],#festado>[data-cmd]').forEach(b => { const c = b.dataset.cmd; b.disabled = !!APAGA[c]?.(); if (MARCA[c]) { const o = !!MARCA[c](); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); } });
   const z = $('#zsel'), v = Math.round(zoom * 100) + '%'; z.options[0].textContent = v; z.selectedIndex = 0;
@@ -1883,9 +2041,9 @@ function pideProps(i) {
   $('#pn0').onclick = () => dlg.close(); $('#pn1').onclick = () => { const v = q => $(q).value, n = q => v(q) === '' ? undefined : +v(q), m = v('#pm').trim(), r = { val: n('#pv1'), q: n('#pq'), iso: n('#pi'), nt: m || undefined, el: a.el }, rep = $('#pr').checked; dlg.close(); if (m === numTxt(a) && !a.nt) { const g = { n: a.n, np: a.np, ns: a.ns, nf: a.nf }; ponProps(a, { ...r, nt: undefined }); for (const k in g) if (g[k] !== undefined) a[k] = g[k]; } else ponProps(a, r); if (rep) { usar({ t: 'prop', v: r }); avisar('Haz clic en los átomos que quieras cambiar igual'); } hecho(); };
 }
 function pideNumeros() {
-  dialogo(`<h2>Numerar átomos</h2><div class="tres"><label class="campo"><span>Texto antes</span><input id="na" maxlength="4" value="${esc(NUM.np)}" placeholder="C"></label><label class="campo"><span>Número</span><select id="nf">${FNUM.map((f, i) => `<option value="${i}"${i === NUM.nf ? ' selected' : ''}>${[1, 2, 3].map(f).join(', ')}…</option>`).join('')}</select></label><label class="campo"><span>Texto después</span><input id="nd" maxlength="4" value="${esc(NUM.ns)}" placeholder="′"></label></div><label class="campo"><span>Empezar en</span><input id="ne" type="number" min="1" max="999" value="${NUM.ini}"></label><p class="nota" id="nv"></p><div class="pie"><button id="nn">Cancelar</button><button id="ny" class="pri">Aceptar</button></div>`);
+  dialogo(`<h2>Numerar átomos</h2><div class="tres"><label class="campo"><span>Texto antes</span><input id="na" maxlength="4" value="${esc(NUM.np)}" placeholder="C"></label><label class="campo"><span>Número</span><select id="nf">${FNUM.map((f, i) => `<option value="${i}"${i === NUM.nf ? ' selected' : ''}>${[1, 2, 3].map(f).join(', ')}…</option>`).join('')}</select></label><label class="campo"><span>Texto después</span><input id="nd" maxlength="4" value="${esc(NUM.ns)}" placeholder="′"></label></div><label class="campo"><span>Empezar en</span><input id="ne" type="number" min="1" max="999" value="${NUM.ini}"></label><p class="nota" id="nv"></p><div class="pie"><button id="nc" title="Busca la cadena principal y la numera sola">Numerar cadena principal</button><button id="nn">Cancelar</button><button id="ny" class="pri">Aceptar</button></div>`);
   const lee = () => ({ np: $('#na').value.trim(), ns: $('#nd').value.trim(), nf: +$('#nf').value, ini: Math.max(1, Math.min(999, Math.round(+$('#ne').value) || 1)) }), pinta = () => { const v = lee(); $('#nv').textContent = 'Quedará así: ' + [0, 1, 2].map(k => v.np + FNUM[v.nf](v.ini + k) + v.ns).join(', ') + '. Haz clic en los átomos en orden; otro clic quita el número.'; };
-  dlg.oninput = pinta; pinta(); const ok = () => { Object.assign(NUM, lee()); dlg.oninput = null; dlg.close(); usar({ t: 'num' }); todo(); }; $('#nn').onclick = () => { dlg.oninput = null; dlg.close(); }; $('#ny').onclick = ok; dlg.querySelectorAll('input').forEach(t => t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }); $('#ny').focus();
+  dlg.oninput = pinta; pinta(); const ok = () => { Object.assign(NUM, lee()); dlg.oninput = null; dlg.close(); usar({ t: 'num' }); todo(); }; $('#nn').onclick = () => { dlg.oninput = null; dlg.close(); }; $('#nc').disabled = sinMol(); $('#nc').onclick = () => { dlg.oninput = null; dlg.close(); cadenaPral(); }; $('#ny').onclick = ok; dlg.querySelectorAll('input').forEach(t => t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }); $('#ny').focus();
 }
 
 // ===== Posición (girar, agrandar, girar en 3D, lazo) y formas de dibujar (normal, continuo, cadenas) =====
@@ -2186,7 +2344,7 @@ function codigos() {
   if (m) { const e = $('#q2'); aInchi(m.toMolfile()).then(s => { e.value = s; e.nextElementSibling.disabled = false; }).catch(() => { e.placeholder = 'No se pudo calcular en este navegador'; }); }
 }
 function nombrar() {
-  const c = objetivo(); if (!c) return; const p = P(); let sin = 0; for (const q of c) { const f = formulaDe(p, q), r = aOCL(p, q), nom = r.comod ? null : nombreDe(r.mol); if (!nom) sin++; if (!nom && !f) continue; const s = nom || f.txt, b = cajaAt(p, q), x = (b[0] + b[2]) / 2, y = b[3] + 12, ya = Object.values(p.o).some(o => o.t === 'text' && o.s === s && Math.abs(o.y - y) < 14 && o.x < x && o.x + ancho(s, 13) > x); if (!ya) p.o[nid()] = { t: 'text', s, size: 13, x: x - anchoT(tramos(s, !nom), 13) / 2, y, ...(nom ? {} : { chem: 1 }) }; } hecho(); if (sin) avisar('Su nombre no está en el banco de Quimalia: se escribió la fórmula');
+  const c = objetivo(); if (!c) return; const p = P(); let sin = 0; for (const q of c) { const f = formulaDe(p, q), r = aOCL(p, q), nom = r.comod ? null : nombreMol(r.mol); if (!nom) sin++; if (!nom && !f) continue; const s = nom || f.txt, b = cajaAt(p, q), x = (b[0] + b[2]) / 2, y = b[3] + 12, ya = Object.values(p.o).some(o => o.t === 'text' && o.s === s && Math.abs(o.y - y) < 14 && o.x < x && o.x + ancho(s, 13) > x); if (!ya) p.o[nid()] = { t: 'text', s, size: 13, x: x - anchoT(tramos(s, !nom), 13) / 2, y, ...(nom ? {} : { chem: 1 }) }; } hecho(); if (sin) avisar('No sé nombrar esta molécula: se escribió la fórmula');
 }
 // --- péptidos ---
 const AAS = () => RADL.filter(r => r.g.startsWith('Amino')), UNA = 'Gly G Ala A Val V Leu L Ile I Pro P Phe F Tyr Y Trp W Ser S Thr T Cys C Met M Asn N Gln Q Asp D Glu E Lys K Arg R His H'.split(' ');
@@ -2199,7 +2357,7 @@ function peptidos() {
   const ok = () => { if (!f) return; dlg.close(); insertar(f, { esc: Math.min(1, (W() - 80) / f.w) }); }; $('#p1').onclick = ok; $('#pe').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } };
 }
 const conFlecha = f => { const i = flechaU(); if (i) return f(i); const n = flechas(P()).length; if (!n) return avisar('Dibuja primero la flecha de la reacción'); if (f === pideCond) { usar({ t: 'cond' }); todo(); return avisar('Haz clic en la flecha que quieres completar'); } avisar('Hay varias flechas: elige una con la flecha de Seleccionar'); };
-const cmdEstr = { taut: verTaut, ver3d: ver3D, buscar: buscarEst, nombrar, codigos, polim: polimero, condic() { conFlecha(pideCond); }, tabreac() { conFlecha(tablaReac); }, aminos() { conHerr(); peptidos(); } };
+const cmdEstr = { taut: verTaut, ver3d: ver3D, buscar: buscarEst, nombrar, cadena: cadenaPral, codigos, polim: polimero, condic() { conFlecha(pideCond); }, tabreac() { conFlecha(tablaReac); }, aminos() { conHerr(); peptidos(); } };
 const sinMol = () => enInf() ? !dd || !Object.keys(P().a).length : !Object.keys(P().a).length;
 
 // --- barra ---
@@ -3240,7 +3398,7 @@ function panelSel() {
   } else {
     if (at.length) {
       const f = formulaDe(p, at), c = new Set(at), ent = componente(p, at).size === at.length, comps = []; const v = new Set(at); while (v.size) { const q = componente(p, [v.values().next().value]); comps.push(q); q.forEach(i => v.delete(i)); }
-      let nom = null, smi = ''; if (ent && f) try { const r = aOCL(p, at), m = r.mol; if (!r.comod) { if (comps.length === 1) nom = nombreDe(m); smi = m.toIsomericSmiles(); } } catch { }
+      let nom = null, smi = ''; if (ent && f) try { const r = aOCL(p, at), m = r.mol; if (!r.comod) { if (comps.length === 1) nom = nombreMol(m); smi = m.toIsomericSmiles(); } } catch { }
       const g = grafo(p), mal = at.filter(i => valencia(p.a[i], suma(g, i)).mal);
       h += `<h3>${at.length === 1 && !ent ? 'Átomo' : ent ? (comps.length > 1 ? comps.length + ' moléculas' : 'Molécula') : 'Fragmento'}</h3>`;
       if (mal.length) h += `<p class="aviso">Revisa los átomos marcados con un círculo punteado: ${[...new Set(mal.map(i => p.a[i].el))].join(', ')} tiene más enlaces de los que permite su carga.</p>`;
@@ -3301,8 +3459,8 @@ const cmd = {
   mol() { const at = atomosSel(); if (!at.length) return mensaje('Selecciona una molécula', 'Con la herramienta Seleccionar, haz clic en la molécula que quieres exportar.'); const r = aOCL(P(), at); if (r.comod) return mensaje('No se puede exportar', 'Las moléculas con R, X, A, Q, listas o etiquetas propias no se pueden guardar como MOL.'); if (at.some(i => GRUPOS[P().a[i].el])) r.mol.inventCoordinates(); bajar(new Blob([r.mol.toMolfile()], { type: 'chemical/x-mdl-molfile' }), nomArch('.mol')); },
   imprimir() { prepararImpresion(); window.print(); }, zmas() { zoom = Math.min(4, zoom * 1.2); todo(); }, zmenos() { zoom = Math.max(.3, zoom / 1.2); todo(); }, zfit() { ajustar(); todo(); },
   smiles() { const s = $('#ps').value.trim(); if (!s) return; try { const f = deSmiles(s); if (!f.at.length) throw 0; insertar(f); } catch { avisar('Ese código SMILES no es válido'); } },
-  ordenar() { ordenar(P(), atomosSel()); hecho(); }, hs: mostrarH, voltx() { voltear(true); }, volty() { voltear(false); }, girai() { cmd.gira(-1); }, girad() { cmd.gira(1); }, gira(s) { const t = s * Math.PI / 6, c = Math.cos(t), n = Math.sin(t); transformar((x, y) => [x * c - y * n, x * n + y * c], s * 30); hecho(); },
-  rotular() { const p = P(), at = atomosSel(), nom = nombreDe(aOCL(p, at).mol), s = nom || formulaDe(p, at).txt, c = unir(at.map(i => caja(p, 'a' + i))), n = nid(); p.o[n] = { t: 'text', s, size: 13, x: (c[0] + c[2]) / 2 - anchoT(tramos(s, !nom), 13) / 2, y: c[3] + 12, ...(nom ? {} : { chem: 1 }) }; hecho(); },
+  ordenar() { const r = ordenar(P(), atomosSel()); hecho(); if (r) avisar(r[1] > 1 ? `Forma ${r[0]} de ${r[1]}. Pulsa otra vez para ver otra` : r[1] ? 'Molécula ordenada' : 'Moléculas ordenadas. Pulsa otra vez para ver otra forma'); }, hs: mostrarH, voltx() { voltear(true); }, volty() { voltear(false); }, girai() { cmd.gira(-1); }, girad() { cmd.gira(1); }, gira(s) { const t = s * Math.PI / 6, c = Math.cos(t), n = Math.sin(t); transformar((x, y) => [x * c - y * n, x * n + y * c], s * 30); hecho(); },
+  rotular() { const p = P(), at = atomosSel(), nom = nombreMol(aOCL(p, at).mol), s = nom || formulaDe(p, at).txt, c = unir(at.map(i => caja(p, 'a' + i))), n = nid(); p.o[n] = { t: 'text', s, size: 13, x: (c[0] + c[2]) / 2 - anchoT(tramos(s, !nom), 13) / 2, y: c[3] + 12, ...(nom ? {} : { chem: 1 }) }; hecho(); },
   edfig() { editarFig([...sel][0].slice(1)); }, edtexto() { editarTexto([...sel][0].slice(1)); }, duplicar() { const a = porta; copiar(); pegar(); porta = a; }, eliminar() { borrar(P(), sel); sel.clear(); hecho(); }, generar,
   enunciado() { const p = P(), y = fondo(p) + 22; editarTexto(null, { x: 50, y: Math.min(y, H() - 60), num: 1 }); },
   encabezado() { const p = P(), c = claves(p); if (Object.values(p.o).some(o => o.s === 'Práctica de Química' && o.size === 22)) return avisar('Esta hoja ya tiene encabezado'); if (c.length) { const t = unir(c.map(k => caja(p, k, 9)))[1]; if (t < 125) { const f = new Map(); for (const k of c) if (k[0] !== 'b') { const i = item(p, k); f.set(i, { ...i }); } mover(f, 0, 125 - t); } } const y0 = 36; p.o[nid()] = { t: 'text', s: 'Práctica de Química', size: 22, b: 1, x: W() / 2 - ancho('Práctica de Química', 22, true) / 2, y: y0 }; for (const [s, x, a] of [['Nombre:', 50, .62], ['Fecha:', W() * .66, 1]]) { p.o[nid()] = { t: 'text', s, size: 13, x, y: y0 + 46 }; p.o[nid()] = { t: 'line', x1: x + ancho(s, 13) + 6, y1: y0 + 62, x2: a === 1 ? W() - 50 : W() * a, y2: y0 + 62 }; } hecho(); if (fondo(p) > H()) avisar('El contenido se salió de la hoja; mueve una parte a otra hoja'); }
@@ -3384,5 +3542,5 @@ window.quimalia = {
   abrir(j) { if (j?.app !== 'quimalia' || !j.doc) throw new Error('No es un objeto de Quimalia'); const d = sanear(j.doc); U.dib = 0; vistaU(); archivo = null; cargar(d); }
 };
 if (innerWidth > 860 && localStorage.getItem('quimalia-estilo') === null) ventEs(1); // solo la primera vez
-window.__ed = { ventEs, estHoja, AT, ALQ, FUNP, FUNO, FUNM, condensa, fragRad, ION, SISL, valencia, suma, grafo, ALQL, vistaAlq, fusiones, tautomeros, hacer3, aInchi, balancea, especies, smiPep, leePep, get trazo() { return trazo; }, contorno,  FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U, textoCita, formatoRef, get pagsI() { return pagsI; }, revisa };
+window.__ed = { ventEs, estHoja, AT, ALQ, FUNP, FUNO, FUNM, condensa, fragRad, ION, SISL, valencia, suma, grafo, ALQL, vistaAlq, fusiones, tautomeros, hacer3, aInchi, balancea, especies, smiPep, leePep, get trazo() { return trazo; }, contorno,  FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, nombreMol, nomSis, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U, textoCita, formatoRef, get pagsI() { return pagsI; }, revisa };
 </script></body></html>

@@ -184,17 +184,38 @@ function poner(p, f, cx, cy, { esc: e = 1, sol: so } = {}) {
   for (const b of f.bo) { const i = nid(); p.b[i] = { ...b, a: ids[b.a], b: ids[b.b] }; if (so) p.b[i].sol = 1; }
   return ids;
 }
-function ordenar(p, ids) { // recalcula la posición de cada molécula
-  const pend = new Set([...ids].map(String));
+const _formas = new Map(); // las formas ya calculadas de cada molécula
+function formasDe(p, c) { // distribuciones de una molécula: la normal y luego en espejo, con partes volteadas y giradas
+  const { mol, mp } = aOCL(p, c, false); for (const i of c) mol.setAtomMapNo(mp[i], +c.indexOf(i) + 1, false);
+  mol.ensureHelperArrays(M.cHelperCIP); mol.inventCoordinates();
+  const inv = {}; for (let k = 0; k < mol.getAllAtoms(); k++) inv[k] = c[mol.getAtomMapNo(k) - 1];
+  const f = deOCL(mol), en = new Set(c.map(String)), g = grafo(p), L = largoM(p, c) || BL, e = L / BL, bs = Object.keys(p.b).filter(i => en.has(String(p.b[i].a)));
+  const base = { at: {}, bo: {} }; f.at.forEach((a, k) => base.at[inv[k]] = [a.x * e, a.y * e]);
+  for (const i of bs) { const b = p.b[i], k = f.bo.find(x => (inv[x.a] == b.a && inv[x.b] == b.b) || (inv[x.a] == b.b && inv[x.b] == b.a)); base.bo[i] = k && b.o === 1 && (!b.st || CUNA(b.st)) ? [k.st, +inv[k.a], +inv[k.b]] : [b.st, b.a, b.b]; }
+  const esp = (v, mov, x, y, t) => { const r = { at: { ...v.at }, bo: { ...v.bo } }, C = Math.cos(2 * t), S = Math.sin(2 * t); for (const i of mov) { const [X, Y] = [v.at[i][0] - x, v.at[i][1] - y]; r.at[i] = [x + X * C + Y * S, y + X * S - Y * C]; } for (const i of bs) { const [st, a, b] = v.bo[i]; if (CUNA(st) && mov.has(String(a))) r.bo[i] = [otraC(st), a, b]; } return r; };
+  const gira = (v, t) => ({ at: Object.fromEntries(c.map(i => [i, [v.at[i][0] * Math.cos(t) - v.at[i][1] * Math.sin(t), v.at[i][0] * Math.sin(t) + v.at[i][1] * Math.cos(t)]])), bo: v.bo });
+  const centra = v => { const xs = c.map(i => v.at[i][0]), ys = c.map(i => v.at[i][1]), x = (Math.min(...xs) + Math.max(...xs)) / 2, y = (Math.min(...ys) + Math.max(...ys)) / 2; return { at: Object.fromEntries(c.map(i => [i, [v.at[i][0] - x, v.at[i][1] - y]])), bo: v.bo }; };
+  const R = anillos(p, g), lado = (u, v) => { const s = new Set([String(v)]), q = [v]; while (q.length) for (const x of g[q.pop()]) if (String(x.n) !== String(u) && !s.has(String(x.n))) { s.add(String(x.n)); q.push(x.n); } return s; };
+  const partes = bs.filter(i => p.b[i].o === 1 && !R[i]).map(i => { const b = p.b[i]; let m = lado(b.a, b.b), [u, v] = [b.a, b.b]; if (m.size > c.length / 2) { m = lado(b.b, b.a); [u, v] = [v, u]; } return { u, v, m }; }).filter(x => x.m.size > 1).sort((a, b) => b.m.size - a.m.size);
+  const voltea = (w, x) => { const [X, Y] = w.at[x.u], [Z, T] = w.at[x.v]; return esp(w, x.m, X, Y, Math.atan2(T - Y, Z - X)); };
+  const todo = new Set(c.map(String)), G = Math.PI / 6, cand = [base, esp(base, todo, 0, 0, 0)], uno = partes.slice(0, 7).map(x => voltea(base, x)), r30 = gira(base, G);
+  for (let k = 0; k < Math.max(uno.length, 3); k++) { if (uno[k]) cand.push(uno[k]); const r = [r30, gira(base, 3 * G), esp(base, todo, 0, 0, Math.PI / 2)][k]; if (r) cand.push(r); } for (let a = 0; a < Math.min(3, uno.length); a++) for (let b = a + 1; b < Math.min(4, uno.length); b++) cand.push(voltea(uno[a], partes[b])); uno.slice(0, 3).forEach(v => cand.push(gira(v, 3 * G)));
+  const choca = v => { for (let a = 0; a < c.length; a++) for (let b = 0; b < a; b++) { if (g[c[a]].some(x => x.n == c[b])) continue; if (Math.hypot(v.at[c[a]][0] - v.at[c[b]][0], v.at[c[a]][1] - v.at[c[b]][1]) < L * .75) return 1; }
+    const s = bs.map(i => p.b[i]), lz = (P, Q, R) => (Q[0] - P[0]) * (R[1] - P[1]) - (Q[1] - P[1]) * (R[0] - P[0]); for (let a = 0; a < s.length; a++) for (let b = 0; b < a; b++) { const q = s[a], r = s[b]; if (q.a == r.a || q.a == r.b || q.b == r.a || q.b == r.b) continue; const A = v.at[q.a], B = v.at[q.b], C = v.at[r.a], E = v.at[r.b]; if (lz(A, B, C) * lz(A, B, E) < 0 && lz(C, E, A) * lz(C, E, B) < 0) return 1; } return 0; };
+  const firma = v => { const P = i => v.at[i].map(n => Math.round(n / L * 4)).join(':'); return [...c.map(i => p.a[i].el + (p.a[i].q || '') + P(i)), ...bs.map(i => { const [st, a, b] = v.bo[i]; return p.b[i].o + (st || '') + (CUNA(st) ? P(a) + '>' + P(b) : [P(a), P(b)].sort().join('-')); })].sort().join('|'); };
+  const vis = new Set(), sal = []; for (const w of cand) { const v = centra(w), k = firma(v); if (vis.has(k) || (sal.length && choca(v))) continue; vis.add(k); sal.push(v); if (sal.length === 12) break; } return sal;
+}
+function ordenar(p, ids) { // pone la molécula ordenada; si ya lo está, pasa a otra de sus formas
+  const pend = new Set([...ids].map(String)); let va = null;
   while (pend.size) {
-    const c = [...componente(p, [pend.values().next().value])]; c.forEach(i => pend.delete(i)); if (c.length < 2) continue; if (Object.values(p.b).some(b => b.pv && c.includes(String(b.a)))) { setTimeout(avisar, 0, 'No se ordena la molécula que tiene un enlace de posición variable'); continue; }
-    const { mol, mp } = aOCL(p, c, false); for (const i of c) mol.setAtomMapNo(mp[i], +c.indexOf(i) + 1, false);
-    mol.ensureHelperArrays(M.cHelperCIP); mol.inventCoordinates();
-    const inv = {}; for (let k = 0; k < mol.getAllAtoms(); k++) inv[k] = c[mol.getAtomMapNo(k) - 1];
-    const f = deOCL(mol), xs = c.map(i => p.a[i].x), ys = c.map(i => p.a[i].y), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-    f.at.forEach((a, k) => { p.a[inv[k]].x = cx + a.x; p.a[inv[k]].y = cy + a.y; delete p.a[inv[k]].z; });
-    for (const b of Object.values(p.b)) { const k = f.bo.find(e => (inv[e.a] == b.a && inv[e.b] == b.b) || (inv[e.a] == b.b && inv[e.b] == b.a)); if (k && b.o === 1 && (!b.st || CUNA(b.st))) { b.st = k.st; b.a = +inv[k.a]; b.b = +inv[k.b]; } }
+    const c = [...componente(p, [pend.values().next().value])].map(String).sort((a, b) => a - b); c.forEach(i => pend.delete(i)); if (c.length < 2) continue; if (Object.values(p.b).some(b => b.pv && c.includes(String(b.a)))) { setTimeout(avisar, 0, 'No se ordena la molécula que tiene un enlace de posición variable'); continue; }
+    const xs = c.map(i => p.a[i].x), ys = c.map(i => p.a[i].y), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, L = largoM(p, c) || BL, en = new Set(c), bs = Object.keys(p.b).filter(i => en.has(String(p.b[i].a)));
+    const cl = L.toFixed(1) + aOCL(p, c, false).mol.getIDCode() + c.join() + bs.map(i => i + p.b[i].o).join(), ahora = l => l.findIndex(v => c.every(i => !p.a[i].z && Math.hypot(p.a[i].x - cx - v.at[i][0], p.a[i].y - cy - v.at[i][1]) < L * .04) && bs.every(i => CUNA(v.bo[i][0]) ? p.b[i].st === v.bo[i][0] && p.b[i].a == v.bo[i][1] : !CUNA(p.b[i].st)));
+    let l = _formas.get(cl); if (!l) { l = formasDe(p, c); if (_formas.size > 60) _formas.clear(); _formas.set(cl, l); } const k = (ahora(l) + 1) % l.length, v = l[k]; va = va ? [0, 0] : [k + 1, l.length];
+    for (const i of c) { p.a[i].x = cx + v.at[i][0]; p.a[i].y = cy + v.at[i][1]; delete p.a[i].z; }
+    for (const i of bs) { const [st, a, b] = v.bo[i]; p.b[i].st = st; p.b[i].a = a; p.b[i].b = b; }
   }
+  return va;
 }
 function anillos(p, g) { // anillo más pequeño de cada enlace
   const R = {};
@@ -216,10 +237,10 @@ function etiqueta0(p, i, g, { ca, t: tz, b: bo }) { // qué símbolo se escribe 
   let ver = a.el !== 'C' || a.ver || a.iso || !vs.length || (vs.length === 2 && vs.every(e => e.b.o === 2)) || ca === 'todo' || (ca === 'term' && vs.length === 1); if (a.oc && a.el === 'C' && !a.iso && vs.length && !(vs.length === 2 && vs.every(e => e.b.o === 2))) ver = false; // oculto a mano
   if (a.el === 'C' && a.q && vs.length && !ver) ver = false;
   const dirs = vs.map(e => Math.atan2(p.a[e.n].y - a.y, p.a[e.n].x - a.x));
-  const der = dirs.some(t => Math.cos(t) > .35), izq = dirs.some(t => Math.cos(t) < -.35);
+  const nd = dirs.filter(t => Math.cos(t) > .09).length, ni = dirs.filter(t => Math.cos(t) < -.09).length;
   if (!ver) return { ver, dirs, occ: [...dirs], rect: null };
-  const pega = u => dirs.some(t => difA(t, u) < .4), corr = h && der && izq && (a.el === 'C' || ca === 'todo'); // en la cadena, CH₂ de corrido; arriba o abajo solo si un enlace horizontal lo taparía
-  const lado = !der ? 'd' : !izq ? 'i' : corr && !pega(0) ? 'd' : corr && !pega(Math.PI) ? 'i' : 'v', sh = h ? 'H' + (h > 1 ? h : '') : '';
+  const pega = u => dirs.some(t => difA(t, u) < .4), corr = h && nd && ni; // como en ChemSketch: el H va a la derecha, y a la izquierda si hay más enlaces a la derecha
+  const q0 = nd > ni ? 'i' : 'd', tapa = l => pega(l === 'd' ? 0 : Math.PI), lado = !tapa(q0) ? q0 : !tapa(q0 === 'd' ? 'i' : 'd') ? (q0 === 'd' ? 'i' : 'd') : 'v', sh = h ? 'H' + (h > 1 ? h : '') : '';
   let T, arriba = 0, ex = null;
   const solo = !vs.length && ['O', 'S', 'Se', 'F', 'Cl', 'Br', 'I'].includes(a.el) && !a.q;
   if (gr && (gr.com || gr.cen)) T = { s: gr.d, m: 'mid' };
