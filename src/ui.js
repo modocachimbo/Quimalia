@@ -116,12 +116,13 @@ $('#t-ejer').innerHTML = `<h3>Generar un ejercicio</h3><label class="campo"><spa
 $('#ec').onchange = () => opcEjer($('#eo'), $('#et'), $('#ec'), $('#en'));
 function fondo(p) { const n = numeros(), c = unir(claves(p).map(k => caja(p, k, n.get(item(p, k))))); return c ? c[3] : 30; }
 function sacaEjer(cat, n) { // compuestos al azar del tema
-  if (temaArm(cat)) return (cat === '*gr' ? ejerGrupos(n) : ejerRadic(n)).map(e => ({ ...e, f: segunTipo(e.f), arm: 1 }));
+  if (cat === '*in') return ejerInorg(n); if (cat === '*ec') return ejerEcu(n); if (temaArm(cat)) return (cat === '*gr' ? ejerGrupos(n) : ejerRadic(n)).map(e => ({ ...e, f: segunTipo(e.f), arm: 1 }));
   let l = BANCO.filter(b => cat ? b.cat === cat : !['Inorgánicos', 'Aminoácidos', 'Biomoléculas y fármacos', 'Heterociclos'].includes(b.cat)); l = l.map(b => ({ b, f: deSmiles(b.smi) })).filter(e => e.f.at.length <= 16);
   for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l.slice(0, n);
 }
-const canEjer = v => Math.max(1, Math.min(24, Math.round(+v) || 6)), avEjer = (n, m, cat) => temaArm(cat) ? n ? `Ejercicio agregado con ${n} compuesto${n > 1 ? 's' : ''}` : 'No salió ninguna molécula con esos grupos. Prueba otra dificultad' : n < m ? `Este tema solo tiene ${n} compuestos adecuados; se usaron todos` : 'Ejercicio agregado';
-function celdaEjer(p, tipo, { b, f }, k, x, y, cw, dh = 0, dt = 0) { // un compuesto con su letra, su espacio y su respuesta
+const canEjer = v => Math.max(1, Math.min(24, Math.round(+v) || 6)), avEjer = (n, m, cat) => temaArm(cat) ? n ? `Ejercicio agregado con ${n} ${cat === '*ec' ? n > 1 ? 'ecuaciones' : 'ecuación' : n > 1 ? 'compuestos' : 'compuesto'}` : 'No salió ninguna molécula con esos grupos. Prueba otra dificultad' : n < m ? `Este tema solo tiene ${n} compuestos adecuados; se usaron todos` : 'Ejercicio agregado';
+function celdaEjer(p, tipo, q0, k, x, y, cw, dh = 0, dt = 0) { // un compuesto con su letra, su espacio y su respuesta
+  if (q0.tx) return celdaTx(p, tipo, q0, k, x, y, cw, dt); const { b, f } = q0;
   const T = o => { p.o[nid()] = { t: 'text', size: 13, ...o }; }, e = Math.min(1, (cw - 62) / (f.w || 1), (86 + dh) / (f.h || 1)); T({ s: String.fromCharCode(97 + k) + ')', x, y, b: 1 });
   const lin = (yy, x0 = x + 4) => p.o[nid()] = { t: 'line', x1: x0, y1: yy, x2: x + cw - 16, y2: yy };
   if (tipo === 'dibujar') { T({ s: b.nombre, x: x + 20, y, w: cw - 34 }); p.o[nid()] = { t: 'rect', x1: x + 4, y1: y + 38 + dt, x2: x + cw - 14, y2: y + 162 + dh + dt }; poner(p, f, x + cw / 2 - 5, y + 100 + dh / 2 + dt, { esc: e, sol: 1 }); return; }
@@ -242,4 +243,4 @@ window.quimalia = {
 };
 if (innerWidth > 860 && localStorage.getItem('quimalia-estilo') === null) ventEs(1); // solo la primera vez
 Promise.all(['Poppins', 'Angosta'].flatMap(f => ['400', '700'].map(w => document.fonts.load(w + ' 12px ' + f)))).then(() => todo()).catch(() => { });
-window.__ed = { EJ, EJG, ejerGrupos, ejerRadic, planEjer, ponTipo, aTipo, estTipo, cadEst, ventEs, estHoja, AT, ALQ, FUNP, FUNO, FUNM, condensa, fragRad, ION, SISL, valencia, suma, grafo, ALQL, vistaAlq, fusiones, tautomeros, hacer3, aInchi, balancea, especies, smiPep, leePep, get trazo() { return trazo; }, contorno,  FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, nombreMol, nomSis, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U, textoCita, formatoRef, get pagsI() { return pagsI; }, revisa };
+window.__ed = { EJ, EJG, ejerGrupos, ejerRadic, ejerInorg, ejerEcu, REAC, masaTx, planEjer, ponTipo, aTipo, estTipo, cadEst, ventEs, estHoja, AT, ALQ, FUNP, FUNO, FUNM, condensa, fragRad, ION, SISL, valencia, suma, grafo, ALQL, vistaAlq, fusiones, tautomeros, hacer3, aInchi, balancea, especies, smiPep, leePep, get trazo() { return trazo; }, contorno,  FIG, dibujaFig, M, deOCL, BANCO, get D() { return D; }, get sel() { return sel; }, P, aOCL, poner, deSmiles, formulaDe, nombreDe, nombreMol, nomSis, GRUPOS, AT, FNUM, ordenar, sanear, cargar, todo, prepararImpresion, RADL, ponerRad, estereo, U, textoCita, formatoRef, get pagsI() { return pagsI; }, revisa };
